@@ -16,6 +16,7 @@ import { findOrCreatePartyForOrder } from "@/lib/services/purchasing/party";
 import { getOrCreateItemSettings } from "@/lib/services/catalog/item-settings";
 import { decrementStockForSale } from "@/lib/services/inventory/stock";
 import { recordFeatureUsage } from "@/lib/services/subscription/subscription-usage";
+import { logBusinessEvent, setMonitoringUserContext } from "@/lib/services/monitoring";
 import type { Prisma } from "@/generated/prisma/client";
 
 // GET — the owner order management list (brief §2/§12–§18): server-side
@@ -90,6 +91,7 @@ export async function POST(request: Request) {
   try {
     // Creating an order is new paid activity — requires an active subscription.
     const session = await requireAdminSession({ requireActiveSubscription: true });
+    setMonitoringUserContext({ id: session.adminId, shopId: session.shopId, role: "admin" });
     const body = await request.json();
     const input = createManualOrderSchema.parse(body);
 
@@ -320,6 +322,14 @@ export async function POST(request: Request) {
       currency: shop.currency,
       orderId: order.id,
     }).catch(() => {});
+
+    logBusinessEvent("Order created", "info", {
+      orderId: order.id,
+      shopId: shop.id,
+      billNumber: order.billNumber,
+      grandTotal: bill.grandTotal,
+      paymentMethod: input.paymentMethod,
+    });
 
     createNotification(shop.id, {
       type: "NEW_ORDER",

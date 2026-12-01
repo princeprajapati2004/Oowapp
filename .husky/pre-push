@@ -1,0 +1,17 @@
+echo "Running pre-push checks (fast ones only — see .husky/pre-push's own comment for why)..."
+
+# Deliberately NOT `npm run test:all` + `npm run build` here, unlike
+# Docs/PHASE_1_AND_2.md's literal example. tests/integration and tests/e2e
+# each spawn a full `next build && next start` (see Docs/TESTING.md) —
+# together with the production build itself that's 5-10+ minutes on every
+# single `git push`, which would make this hook actively avoided rather than
+# useful. .github/workflows/test.yml and build.yml already run that exact
+# full suite server-side on every push to main — this hook catches the fast,
+# cheap-to-catch-locally stuff (typecheck, unit tests) before it ever leaves
+# your machine; CI is still the real gate for the expensive suite.
+
+echo "Checking TypeScript..."
+npx tsc --noEmit
+
+echo "Running unit tests..."
+npm run test

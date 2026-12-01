@@ -1,0 +1,36 @@
+version: 2
+updates:
+  # NPM dependencies
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "daily"
+      time: "03:00"
+    allow:
+      - dependency-type: "direct"
+    reviewers:
+      - "princeprajapati2004"
+    commit-message:
+      prefix: "chore(deps):"
+      prefix-development: "chore(deps-dev):"
+    pull-request-branch-name:
+      separator: "/"
+    # Production runtime dependencies for a live payment-processing app
+    # (Razorpay, Prisma, bcrypt, jose, Next itself, ...) are never
+    # auto-mergeable (see dependabot-auto-merge.yml) and a routine version
+    # bump PR for them is still useful, but grouping them separately from
+    # dev tooling keeps the PR list scannable — which ones need a human to
+    # actually look, versus which are test/lint tooling.
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+      development-dependencies:
+        dependency-type: "development"
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    reviewers:
+      - "princeprajapati2004"

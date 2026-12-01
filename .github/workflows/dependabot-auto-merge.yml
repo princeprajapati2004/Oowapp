@@ -1,0 +1,41 @@
+name: Auto-merge Dependabot PRs
+
+# Deliberately narrow: only patch-level dev-dependency bumps auto-merge, and
+# only after test.yml/lint.yml/build.yml have all already passed on the PR
+# (branch protection enforcing that is a repo setting this workflow can't
+# set for you — configure required status checks on `main` for this to be
+# a real gate, not just an auto-click). Production dependencies for a live
+# payment-processing app (razorpay, prisma, next, jose, bcryptjs, ...) and
+# any minor/major bump, for anything, always wait for a human. See
+# Docs/SECURITY.md's Dependency Management section for why this is scoped
+# this conservatively rather than the broader "merge everything" the doc's
+# own example shows.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    runs-on: ubuntu-latest
+    if: github.actor == 'dependabot[bot]'
+    steps:
+      - name: Fetch Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: Approve and auto-merge (patch-level dev-dependencies only)
+        if: |
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' &&
+          steps.metadata.outputs.dependency-type == 'direct:development'
+        run: |
+          gh pr review --approve "$PR_URL"
+          gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

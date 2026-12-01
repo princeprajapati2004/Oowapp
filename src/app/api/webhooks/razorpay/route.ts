@@ -8,6 +8,7 @@ import { buildSubscriptionReceiptTemplate } from "@/lib/services/notifications/e
 import { formatCurrency } from "@/lib/utils/currency";
 import { handleApiError } from "@/lib/middleware/api-utils";
 import { db } from "@/lib/database/db";
+import { logBusinessEvent } from "@/lib/services/monitoring";
 
 interface RazorpayWebhookPayload {
   event: string;
@@ -67,9 +68,21 @@ export async function POST(request: Request) {
     // an unrelated row instead of finding nothing).
     if (body.event === "payment.captured" && payment?.order_id) {
       await activateFromWebhook({ gatewayOrderId: payment.order_id, gatewayPaymentId: payment.id });
+      logBusinessEvent("Payment successful", "info", {
+        paymentId: payment.id,
+        orderId: payment.order_id,
+        amount: payment.amount,
+        currency: payment.currency,
+      });
     } else if (body.event === "payment.failed" && payment?.order_id) {
       const transaction = await db.subscriptionTransaction.findFirst({ where: { gatewayOrderId: payment.order_id } });
       if (transaction) await markTransactionFailed(transaction.id);
+      logBusinessEvent("Payment failed", "warning", {
+        paymentId: payment.id,
+        orderId: payment.order_id,
+        amount: payment.amount,
+        currency: payment.currency,
+      });
     } else if (body.event === "subscription.charged" && subscription && payment) {
       const result = await recordRecurringCharge({
         razorpaySubscriptionId: subscription.id,
