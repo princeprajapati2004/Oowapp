@@ -2198,6 +2198,7 @@ hasFeature() check at API route
 
 ---
 
-**Document Generated:** 2024-12-01  
-**Next Review:** 2025-03-01 (quarterly)  
+**Document Generated:** 2026-12-01  
+**Last Updated:** 2026-12-01 (file/folder structure refactoring — see `Docs/FILE_STRUCTURE.md`)  
+**Next Review:** 2026-03-01 (quarterly)  
 **Maintainer:** Oowapp Development Team
