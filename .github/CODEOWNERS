@@ -1,0 +1,22 @@
+# Who reviews what. GitHub only auto-requests a review from logins/teams
+# that actually exist on this repo — update the username below to whoever
+# should own each area if @princeprajapati2004 isn't the right owner.
+
+# Backend services
+src/lib/services/            @princeprajapati2004
+src/app/api/                 @princeprajapati2004
+
+# Database/migrations
+prisma/                      @princeprajapati2004
+
+# Frontend
+src/components/              @princeprajapati2004
+src/app/                     @princeprajapati2004
+
+# CI/CD and deployment
+.github/                     @princeprajapati2004
+deploy.sh                    @princeprajapati2004
+
+# Configuration
+*.json                       @princeprajapati2004
+.env.example                 @princeprajapati2004

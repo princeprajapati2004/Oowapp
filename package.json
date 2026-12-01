@@ -19,7 +19,16 @@
     "backfill:order-parties": "npx tsx scripts/backfill-order-parties.ts",
     "bridge": "node bridge/server.mjs",
     "print-agent": "node print-agent/index.mjs",
-    "print-agent:diagnose": "node print-agent/index.mjs diagnose"
+    "print-agent:diagnose": "node print-agent/index.mjs diagnose",
+    "test": "vitest run tests/unit",
+    "test:watch": "vitest watch tests/unit",
+    "test:coverage": "vitest run tests/unit --coverage",
+    "test:ui": "vitest --ui",
+    "test:integration": "vitest run --config vitest.integration.config.mts",
+    "test:e2e": "playwright test",
+    "test:e2e:debug": "playwright test --debug",
+    "test:e2e:ui": "playwright test --ui",
+    "test:all": "npm run test && npm run test:integration && npm run test:e2e"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -57,7 +66,10 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^20",
     "@types/nodemailer": "^6.4.17",
     "@types/pg": "^8.20.0",
@@ -67,10 +79,17 @@
     "@types/w3c-web-usb": "^1.0.14",
     "@types/web-bluetooth": "^0.0.21",
     "@types/web-push": "^3.6.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/ui": "^5.1.2",
     "dotenv": "^17.4.2",
     "eslint": "^9",
     "eslint-config-next": "^16.3.0",
+    "jsdom": "^31.0.1",
+    "msw": "^3.0.8",
+    "playwright": "^1.65.1",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }

@@ -1,0 +1,43 @@
+name: Deploy to Production
+
+# Deliberately workflow_dispatch (manual, click "Run workflow" in the Actions
+# tab) rather than `on: push: branches: [main]`. deploy.sh pushes straight to
+# the live production server (103.191.208.56) over SSH — auto-deploying on
+# every merge is a decision for whoever owns that server to opt into
+# explicitly, not something to wire up as "on by default" from a docs-driven
+# pass. See Docs/TESTING.md / the restructuring PR notes for context.
+#
+# Also requires a DEPLOY_SSH_KEY repository secret (the private key for
+# oowapp_i1@103.191.208.56) that does not exist yet — this workflow will fail
+# at the "Set up SSH" step until one is added. No deploy can happen from CI
+# until that secret is deliberately configured.
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - run: npm ci --legacy-peer-deps
+
+      - name: Run full test suite (quality gate)
+        run: npm run test:all
+        env:
+          DATABASE_URL: "postgresql://test:test@localhost:5433/oowapp_test"
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p 22 103.191.208.56 >> ~/.ssh/known_hosts
+
+      - name: Deploy
+        run: ./deploy.sh
