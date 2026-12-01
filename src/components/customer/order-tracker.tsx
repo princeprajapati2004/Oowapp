@@ -30,12 +30,12 @@ import { PaymentOptions } from "@/components/customer/payment-options";
 import { RateOrderWidget, type OrderReview } from "@/components/customer/rate-order-widget";
 import { formatCurrency } from "@/lib/utils/currency";
 import { generateInvoicePdf, type InvoicePdfItem } from "@/lib/utils/invoice-pdf";
-import { mergeLineItems } from "@/lib/services/billing";
+import { mergeLineItems } from "@/lib/services/orders/billing";
 import { cn } from "@/lib/utils";
 import { api, ApiError } from "@/lib/api-client";
 import { useOrderEvents, type OrderEventOrder, type TableSessionEventPayload } from "@/lib/hooks/use-order-events";
-import type { BillTotals } from "@/lib/services/billing";
-import type { CustomerReturnDetailPayload } from "@/lib/services/return-request";
+import type { BillTotals } from "@/lib/services/orders/billing";
+import type { CustomerReturnDetailPayload } from "@/lib/services/returns/return-request";
 import { OrderReturnsSection } from "@/components/customer/order-returns-section";
 
 type TaxLine = { id: string; name: string; amount: number };

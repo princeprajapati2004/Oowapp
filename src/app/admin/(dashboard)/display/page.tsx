@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { listDisplaysForShop, toDisplayPayload } from "@/lib/services/display";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { listDisplaysForShop, toDisplayPayload } from "@/lib/services/display/display";
 import { DisplayManagementClient } from "@/components/admin/display/display-management-client";
 
 export default async function DisplayManagementPage() {

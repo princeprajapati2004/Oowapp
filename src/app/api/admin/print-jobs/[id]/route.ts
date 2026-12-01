@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { printJobUpdateSchema } from "@/lib/validation/printer";
-import { updatePrintJobStatus, getPrintJob } from "@/lib/services/print-job";
+import { updatePrintJobStatus, getPrintJob } from "@/lib/services/print/print-job";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {

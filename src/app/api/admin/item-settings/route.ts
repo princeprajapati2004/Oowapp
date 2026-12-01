@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { getOrCreateItemSettings, updateItemSettings } from "@/lib/services/item-settings";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { getOrCreateItemSettings, updateItemSettings } from "@/lib/services/catalog/item-settings";
 import { itemSettingsSchema } from "@/lib/validation/item-settings";
 
 export async function GET() {

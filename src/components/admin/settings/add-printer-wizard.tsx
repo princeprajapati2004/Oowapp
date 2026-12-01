@@ -18,7 +18,7 @@ import { PrinterAdapterError } from "@/lib/printing/adapters/types";
 import { setBridgeCredentials } from "@/lib/printing/bridge-token-store";
 import { fetchPrintAgents, generateAgentPairingCode, type PrintAgentDTO } from "@/lib/printing/agent-client";
 import { PRINT_FORMATS, type PrintFormat } from "@/lib/types/print";
-import { CONNECTION_TYPE_LABELS } from "@/lib/printer-status";
+import { CONNECTION_TYPE_LABELS } from "@/lib/status/printer-status";
 import type { PrinterConnectionType } from "@/generated/prisma/enums";
 
 interface WizardProps {

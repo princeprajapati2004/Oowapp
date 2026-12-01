@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { printJobCreateSchema } from "@/lib/validation/printer";
-import { listPrintJobs, createPrintJob } from "@/lib/services/print-job";
+import { listPrintJobs, createPrintJob } from "@/lib/services/print/print-job";
 
 export async function GET() {
   try {

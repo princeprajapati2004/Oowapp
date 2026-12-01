@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { getCustomerSession } from "@/lib/customer-session";
+import { db } from "@/lib/database/db";
+import { getCustomerSession } from "@/lib/middleware/customer-session";
 import { toOrderEvent } from "@/lib/server/order-events";
 
 // Authoritative, cross-device order history for a logged-in customer —

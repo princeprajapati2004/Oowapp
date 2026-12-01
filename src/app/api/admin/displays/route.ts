@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { checkRateLimit } from "@/lib/rate-limit";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { listDisplaysForShop, createDisplay, toDisplayPayload, DISPLAY_TYPES } from "@/lib/services/display";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { listDisplaysForShop, createDisplay, toDisplayPayload, DISPLAY_TYPES } from "@/lib/services/display/display";
 
 const createDisplaySchema = z.object({
   name: z.string().trim().min(1).max(80),

@@ -14,7 +14,7 @@ import { ReportSelect } from "@/components/admin/reports/report-select";
 import { PartyFormDialog } from "@/components/admin/party-form-dialog";
 import { api, ApiError } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
-import { PAYMENT_METHODS } from "@/lib/order-status";
+import { PAYMENT_METHODS } from "@/lib/status/order-status";
 
 interface Product {
   id: string;

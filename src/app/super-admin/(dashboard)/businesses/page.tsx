@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Building2, Search } from "lucide-react";
-import { PlatformAnalyticsService } from "@/lib/services/platform-analytics";
-import { getLatestSubscriptionsByAdminIds } from "@/lib/services/subscription";
+import { PlatformAnalyticsService } from "@/lib/services/analytics/platform-analytics";
+import { getLatestSubscriptionsByAdminIds } from "@/lib/services/subscription/subscription";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { formatDate } from "@/lib/utils/date";
 

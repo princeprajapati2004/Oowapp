@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import { getPublicShopBundle } from "@/lib/services/shop";
+import { getPublicShopBundle } from "@/lib/services/business/shop";
 import { serializeTaxes } from "@/lib/serialize";
-import { resolveCustomerIdentity, resolveActiveTableSession } from "@/lib/services/customer-order-session";
-import { db } from "@/lib/db";
+import { resolveCustomerIdentity, resolveActiveTableSession } from "@/lib/services/orders/customer-order-session";
+import { db } from "@/lib/database/db";
 import { CurrentOrderPage } from "@/components/customer/current-order-page";
 import type { CustomerTax } from "@/lib/types/customer";
 

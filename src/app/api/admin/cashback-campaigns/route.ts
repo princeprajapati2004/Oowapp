@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { cashbackCampaignSchema } from "@/lib/validation/cashback-campaign";
-import { listCashbackCampaigns, createCashbackCampaign } from "@/lib/services/cashback-campaign";
+import { listCashbackCampaigns, createCashbackCampaign } from "@/lib/services/pricing/cashback-campaign";
 import { serializeCashbackCampaigns, serializeCashbackCampaign } from "@/lib/serialize";
 
 export async function GET() {

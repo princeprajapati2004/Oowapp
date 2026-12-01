@@ -1,6 +1,6 @@
-import { requireAgentSession } from "@/lib/agent-auth";
+import { requireAgentSession } from "@/lib/middleware/agent-auth";
 import { createOrderEventStream } from "@/lib/server/order-events";
-import { handleApiError } from "@/lib/api-utils";
+import { handleApiError } from "@/lib/middleware/api-utils";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

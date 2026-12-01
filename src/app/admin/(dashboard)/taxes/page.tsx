@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { listTaxes } from "@/lib/services/tax";
-import { listCategories } from "@/lib/services/category";
-import { getShopById } from "@/lib/services/shop";
+import { getAdminSession } from "@/lib/middleware/session";
+import { listTaxes } from "@/lib/services/pricing/tax";
+import { listCategories } from "@/lib/services/catalog/category";
+import { getShopById } from "@/lib/services/business/shop";
 import { serializeTaxes } from "@/lib/serialize";
 import { TaxesManager } from "@/components/admin/taxes-manager";
 

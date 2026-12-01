@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { notificationBulkActionSchema } from "@/lib/validation/notification";
-import { listNotifications, countUnread, markAllRead, clearAll } from "@/lib/services/notification";
+import { listNotifications, countUnread, markAllRead, clearAll } from "@/lib/services/notifications/notification";
 
 export async function GET() {
   try {

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { actionButtonBase, orderDetailColors } from "./order-detail-theme";
-import type { OrderStatus, PaymentStatus } from "@/lib/order-status";
+import type { OrderStatus, PaymentStatus } from "@/lib/status/order-status";
 
 /**
  * Button copy/color/icon for whichever status a "advance the order" click

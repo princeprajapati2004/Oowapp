@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { db } from "@/lib/db";
+import { getAdminSession } from "@/lib/middleware/session";
+import { db } from "@/lib/database/db";
 import { StaffManager } from "@/components/admin/staff-manager";
 
 export default async function StaffPage() {

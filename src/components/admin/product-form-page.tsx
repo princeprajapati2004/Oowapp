@@ -16,13 +16,13 @@ import { ProductImageManager } from "@/components/admin/product-image-manager";
 import { BarcodeScanButton } from "@/components/admin/barcode-scan-button";
 import { ProductPartyPrices } from "@/components/admin/product-party-prices";
 import { api, ApiError } from "@/lib/api-client";
-import { isFoodBusiness, type BusinessType } from "@/lib/business-types";
+import { isFoodBusiness, type BusinessType } from "@/lib/config/business-types";
 import { formatCurrency } from "@/lib/utils/currency";
-import { computeUnitProfit } from "@/lib/services/profit";
-import { applyOffer } from "@/lib/services/pricing";
+import { computeUnitProfit } from "@/lib/services/analytics/profit";
+import { applyOffer } from "@/lib/services/pricing/pricing";
 import { cn } from "@/lib/utils";
 import type { Category } from "@/generated/prisma/client";
-import type { listProducts } from "@/lib/services/product";
+import type { listProducts } from "@/lib/services/catalog/product";
 import type { ItemSettingsInput } from "@/lib/validation/item-settings";
 import type { ProductRow } from "@/components/admin/products-manager";
 

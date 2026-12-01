@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireCustomerSession } from "@/lib/customer-session";
-import { getWalletSummary } from "@/lib/services/wallet";
+import { requireCustomerSession } from "@/lib/middleware/customer-session";
+import { getWalletSummary } from "@/lib/services/payment/wallet";
 import { serializeWalletTransactions } from "@/lib/serialize";
-import { handleApiError } from "@/lib/api-utils";
+import { handleApiError } from "@/lib/middleware/api-utils";
 
 export async function GET() {
   try {

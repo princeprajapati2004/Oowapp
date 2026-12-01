@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { EmptyState } from "@/components/shared/empty-state";
 import { formatCurrency } from "@/lib/utils/currency";
 import { cn } from "@/lib/utils";
-import { getStoredOrders } from "@/lib/order-history-storage";
+import { getStoredOrders } from "@/lib/utils/order-history-storage";
 import type { OrderEventOrder } from "@/lib/hooks/use-order-events";
 
 const STATUS_LABELS: Record<string, string> = {

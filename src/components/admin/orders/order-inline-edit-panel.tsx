@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { api, ApiError } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
-import { PAYMENT_METHODS, deriveOrderType } from "@/lib/order-status";
+import { PAYMENT_METHODS, deriveOrderType } from "@/lib/status/order-status";
 import type { AdminOrderEventOrder } from "@/lib/server/order-events";
 import type { Product } from "@/lib/types/manual-order";
 

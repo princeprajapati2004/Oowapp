@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireSuperAdminSession } from "@/lib/session";
+import { requireSuperAdminSession } from "@/lib/middleware/session";
 import {
   getBusinessById,
   suspendBusiness,
   activateBusiness,
   softDeleteBusiness,
-} from "@/lib/services/business-management";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { handleApiError } from "@/lib/api-utils";
+} from "@/lib/services/business/business-management";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { handleApiError } from "@/lib/middleware/api-utils";
 
 const patchSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("suspend"), reason: z.string().min(1, "Reason is required") }),

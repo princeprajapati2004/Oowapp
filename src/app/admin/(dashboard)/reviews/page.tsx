@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { listOwnerReviews, getShopRatingSummary } from "@/lib/services/review";
+import { getAdminSession } from "@/lib/middleware/session";
+import { listOwnerReviews, getShopRatingSummary } from "@/lib/services/loyalty/review";
 import { ReviewsManager } from "@/components/admin/reviews-manager";
 
 export default async function AdminReviewsPage() {

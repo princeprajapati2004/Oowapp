@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { partySchema } from "@/lib/validation/party";
-import { listPartiesWithBalances, createParty } from "@/lib/services/party";
-import { recordFeatureUsage } from "@/lib/services/subscription-usage";
+import { listPartiesWithBalances, createParty } from "@/lib/services/purchasing/party";
+import { recordFeatureUsage } from "@/lib/services/subscription/subscription-usage";
 
 export async function GET() {
   try {

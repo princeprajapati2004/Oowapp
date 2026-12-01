@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError, NotFoundError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError, NotFoundError } from "@/lib/middleware/api-utils";
 import { validateCouponSchema } from "@/lib/validation/subscription-coupon";
-import { validateAndPriceCoupon } from "@/lib/services/subscription-coupon";
-import { db } from "@/lib/db";
+import { validateAndPriceCoupon } from "@/lib/services/subscription/subscription-coupon";
+import { db } from "@/lib/database/db";
 
 function priceForCycle(plan: { monthlyPrice: unknown; annualPrice: unknown }, cycle: "MONTHLY" | "ANNUAL"): number | null {
   const raw = cycle === "ANNUAL" ? plan.annualPrice : plan.monthlyPrice;

@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { handleApiError } from "@/lib/api-utils";
+import { db } from "@/lib/database/db";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { sendLoginOtpSchema } from "@/lib/validation/auth";
-import { sendLoginOtp, canResendOtp } from "@/lib/services/email-otp";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { sendLoginOtp, canResendOtp } from "@/lib/services/notifications/email-otp";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
 
 export async function POST(request: Request) {
   try {

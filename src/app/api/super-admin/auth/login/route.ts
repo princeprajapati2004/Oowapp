@@ -1,16 +1,16 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { z } from "zod";
-import { db } from "@/lib/db";
+import { db } from "@/lib/database/db";
 import {
   verifyPassword,
   signSuperAdminSession,
   SA_SESSION_COOKIE,
   SESSION_DURATION_SECONDS,
-} from "@/lib/auth";
-import { handleApiError } from "@/lib/api-utils";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { checkRateLimit } from "@/lib/rate-limit";
+} from "@/lib/middleware/auth";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
 
 const loginSchema = z.object({
   email: z.string().email(),

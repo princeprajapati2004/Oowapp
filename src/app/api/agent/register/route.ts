@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { handleApiError } from "@/lib/api-utils";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
 import { agentRegisterSchema } from "@/lib/validation/print-agent";
-import { registerAgent } from "@/lib/services/print-agent";
+import { registerAgent } from "@/lib/services/print/print-agent";
 
 export async function POST(request: Request) {
   try {

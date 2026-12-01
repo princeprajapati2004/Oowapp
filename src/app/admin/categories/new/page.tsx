@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
+import { getAdminSession } from "@/lib/middleware/session";
 import { CategoryFormPage } from "@/components/admin/category-form-page";
 
 // Deliberately outside the (dashboard) route group — full-screen, sidebar-free

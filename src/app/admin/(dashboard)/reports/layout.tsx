@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { isFeatureEnabled } from "@/lib/services/feature-permission";
+import { getAdminSession } from "@/lib/middleware/session";
+import { isFeatureEnabled } from "@/lib/services/business/feature-permission";
 import { FeatureLockedState } from "@/components/admin/feature-locked-state";
 
 // Applies to every route under /admin/reports/** — a nav-hidden link is not

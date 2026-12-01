@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ClipboardList } from "lucide-react";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { searchOrders } from "@/lib/services/order-search";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { searchOrders } from "@/lib/services/orders/order-search";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/shared/empty-state";
 import { OrdersListView } from "@/components/admin/orders/orders-list-view";

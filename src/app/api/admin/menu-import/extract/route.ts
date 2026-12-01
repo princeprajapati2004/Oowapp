@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { db } from "@/lib/db";
-import { parseSpreadsheet, findDuplicateProductIds, type MenuImportItem } from "@/lib/services/menu-import";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { db } from "@/lib/database/db";
+import { parseSpreadsheet, findDuplicateProductIds, type MenuImportItem } from "@/lib/services/catalog/menu-import";
 
 const MAX_SIZE = 10 * 1024 * 1024;
 

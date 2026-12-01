@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireCustomerSession } from "@/lib/customer-session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireCustomerSession } from "@/lib/middleware/customer-session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { createReviewSchema } from "@/lib/validation/review";
-import { createReview } from "@/lib/services/review";
+import { createReview } from "@/lib/services/loyalty/review";
 
 export async function POST(request: Request) {
   try {

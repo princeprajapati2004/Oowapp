@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireShopActor } from "@/lib/shop-actor";
-import { handleApiError } from "@/lib/api-utils";
-import { db } from "@/lib/db";
-import { buildTableBoard } from "@/lib/services/table-session";
+import { requireShopActor } from "@/lib/middleware/shop-actor";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { db } from "@/lib/database/db";
+import { buildTableBoard } from "@/lib/services/orders/table-session";
 
 export async function GET() {
   try {

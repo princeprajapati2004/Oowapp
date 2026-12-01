@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { db } from "@/lib/database/db";
 import { registerStartSchema } from "@/lib/validation/auth";
-import { handleApiError } from "@/lib/api-utils";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { sendVerificationOtp } from "@/lib/services/email-otp";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { sendVerificationOtp } from "@/lib/services/notifications/email-otp";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
 
 export async function POST(request: Request) {
   try {

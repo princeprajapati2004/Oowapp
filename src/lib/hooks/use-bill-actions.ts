@@ -8,7 +8,7 @@
  */
 import { useState } from "react";
 import { toast } from "sonner";
-import { STATUS_LABELS, type OrderStatus } from "@/lib/order-status";
+import { STATUS_LABELS, type OrderStatus } from "@/lib/status/order-status";
 import { formatCurrency } from "@/lib/utils/currency";
 import { deriveBillFigures, isOrderPaid } from "@/lib/utils/bill-figures";
 import type { PrintFormat } from "@/lib/types/print";

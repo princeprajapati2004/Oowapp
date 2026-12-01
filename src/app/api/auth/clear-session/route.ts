@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { SESSION_COOKIE } from "@/lib/auth";
+import { SESSION_COOKIE } from "@/lib/middleware/auth";
 
 // GET (not POST, unlike /logout): meant to be reached via redirect() from a
 // Server Component that found its session cookie carries a shopId with no

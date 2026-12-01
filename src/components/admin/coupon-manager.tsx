@@ -29,7 +29,7 @@ import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { api, ApiError } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
 import type { Category, Product } from "@/generated/prisma/client";
-import type { listCoupons } from "@/lib/services/coupon";
+import type { listCoupons } from "@/lib/services/pricing/coupon";
 import type { serializeCoupons } from "@/lib/serialize";
 
 type CouponRow = ReturnType<typeof serializeCoupons<Awaited<ReturnType<typeof listCoupons>>[number]>>[number];

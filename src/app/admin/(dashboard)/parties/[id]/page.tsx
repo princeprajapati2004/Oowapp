@@ -1,8 +1,8 @@
 import { notFound, redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { getPartyStatement } from "@/lib/services/party";
-import { NotFoundError } from "@/lib/api-utils";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { getPartyStatement } from "@/lib/services/purchasing/party";
+import { NotFoundError } from "@/lib/middleware/api-utils";
 import { PartyStatement } from "@/components/admin/party-statement";
 
 export default async function PartyStatementPage({

@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { setupAutoPay } from "@/lib/services/subscription-autopay";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { setupAutoPay } from "@/lib/services/subscription/subscription-autopay";
 
 const setupAutoPaySchema = z.object({
   planId: z.string().trim().min(1),

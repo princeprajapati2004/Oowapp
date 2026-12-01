@@ -20,8 +20,8 @@ import { api, ApiError } from "@/lib/api-client";
 import { useOrderEvents } from "@/lib/hooks/use-order-events";
 import { useChime } from "@/lib/utils/chime";
 import { cn } from "@/lib/utils";
-import { STATUS_LABELS, STATUS_BADGE_CLASS, type OrderStatus } from "@/lib/order-status";
-import { DISPLAY_TYPE_LABELS, type DisplayTypeValue, type DisplaySettings, type PublicDisplayOrder } from "@/lib/display-types";
+import { STATUS_LABELS, STATUS_BADGE_CLASS, type OrderStatus } from "@/lib/status/order-status";
+import { DISPLAY_TYPE_LABELS, type DisplayTypeValue, type DisplaySettings, type PublicDisplayOrder } from "@/lib/config/display-types";
 
 const KITCHEN_NEXT: Partial<Record<OrderStatus, OrderStatus>> = {
   PENDING: "CONFIRMED",

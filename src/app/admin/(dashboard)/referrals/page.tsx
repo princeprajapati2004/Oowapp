@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getReferralConfig, listReferrals } from "@/lib/services/referral";
-import { getShopById } from "@/lib/services/shop";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getReferralConfig, listReferrals } from "@/lib/services/loyalty/referral";
+import { getShopById } from "@/lib/services/business/shop";
 import { ReferralManager } from "@/components/admin/referral-manager";
 
 export default async function ReferralsPage() {

@@ -8,7 +8,7 @@ import { ReturnItemPicker } from "@/components/shared/return-item-picker";
 import { ReturnReasonFields } from "@/components/shared/return-reason-fields";
 import { api, ApiError } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
-import type { ReturnReason } from "@/lib/return-status";
+import type { ReturnReason } from "@/lib/status/return-status";
 import type { AdminOrderEventOrder, ReturnEventPayload } from "@/lib/server/order-events";
 
 // Client-side estimate only, for display while the owner is picking items —

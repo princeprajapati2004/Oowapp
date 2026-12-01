@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireCustomerSession } from "@/lib/customer-session";
-import { getReferralStats } from "@/lib/services/referral";
-import { handleApiError } from "@/lib/api-utils";
+import { requireCustomerSession } from "@/lib/middleware/customer-session";
+import { getReferralStats } from "@/lib/services/loyalty/referral";
+import { handleApiError } from "@/lib/middleware/api-utils";
 
 export async function GET() {
   try {

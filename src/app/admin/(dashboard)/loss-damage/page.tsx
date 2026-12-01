@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { searchLossDamageRecords, getLossDamageSummary, toLossDamagePayload } from "@/lib/services/loss-damage";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { searchLossDamageRecords, getLossDamageSummary, toLossDamagePayload } from "@/lib/services/inventory/loss-damage";
 import { LossDamageListView } from "@/components/admin/loss-damage/loss-damage-list-view";
 
 export default async function LossDamagePage() {

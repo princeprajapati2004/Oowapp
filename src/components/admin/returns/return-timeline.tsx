@@ -1,5 +1,5 @@
 import { Check, Circle } from "lucide-react";
-import { RETURN_STATUS_LABELS, type ReturnStatus } from "@/lib/return-status";
+import { RETURN_STATUS_LABELS, type ReturnStatus } from "@/lib/status/return-status";
 
 type TimelineEvent = { status: string; changedAt: string; note?: string | null };
 

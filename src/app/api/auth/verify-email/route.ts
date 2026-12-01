@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { z } from "zod";
-import { db } from "@/lib/db";
+import { db } from "@/lib/database/db";
 import {
   signSession,
   signPendingRegistration,
@@ -9,12 +9,12 @@ import {
   SESSION_DURATION_SECONDS,
   PENDING_REGISTRATION_COOKIE,
   PENDING_REGISTRATION_DURATION_SECONDS,
-} from "@/lib/auth";
-import { handleApiError } from "@/lib/api-utils";
-import { verifyOtp } from "@/lib/services/email-otp";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { checkRateLimit } from "@/lib/rate-limit";
-import { pickActiveShop } from "@/lib/services/shop";
+} from "@/lib/middleware/auth";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { verifyOtp } from "@/lib/services/notifications/email-otp";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
+import { pickActiveShop } from "@/lib/services/business/shop";
 
 const schema = z.object({
   email: z.string().email(),

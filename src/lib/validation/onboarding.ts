@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CURRENCIES } from "@/lib/currencies";
+import { CURRENCIES } from "@/lib/config/currencies";
 
 // Owner-profile fields collected during onboarding, on top of what
 // signupSchema already collected (businessName/businessType/email/whatsappNumber).

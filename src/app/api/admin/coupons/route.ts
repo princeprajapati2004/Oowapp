@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { assertFeatureEnabled } from "@/lib/services/feature-permission";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { assertFeatureEnabled } from "@/lib/services/business/feature-permission";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { couponSchema } from "@/lib/validation/coupon";
-import { listCoupons, createCoupon } from "@/lib/services/coupon";
+import { listCoupons, createCoupon } from "@/lib/services/pricing/coupon";
 import { serializeCoupons, serializeCoupon } from "@/lib/serialize";
 
 export async function GET() {

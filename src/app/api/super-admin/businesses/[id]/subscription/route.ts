@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { requireSuperAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireSuperAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { subscriptionActionSchema } from "@/lib/validation/subscription";
 import {
   getSubscriptionDetailForSuperAdmin,
@@ -11,8 +11,8 @@ import {
   suspendSubscription,
   resumeSubscription,
   expireSubscription,
-} from "@/lib/services/subscription-admin";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
+} from "@/lib/services/subscription/subscription-admin";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
 
 export async function GET(
   _request: Request,

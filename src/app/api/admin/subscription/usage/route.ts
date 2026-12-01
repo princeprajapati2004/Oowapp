@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { getUsageSnapshot } from "@/lib/services/subscription-limits";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { getUsageSnapshot } from "@/lib/services/subscription/subscription-limits";
 
 export async function GET() {
   try {

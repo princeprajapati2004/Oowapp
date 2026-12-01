@@ -12,9 +12,9 @@ import {
   deriveOrderSource,
   type OrderStatus,
   type PaymentStatus,
-} from "@/lib/order-status";
-import { ORDER_RETURN_BADGE_LABELS, ORDER_RETURN_BADGE_CLASS } from "@/lib/return-status";
-import { getPayableTotal } from "@/lib/services/billing";
+} from "@/lib/status/order-status";
+import { ORDER_RETURN_BADGE_LABELS, ORDER_RETURN_BADGE_CLASS } from "@/lib/status/return-status";
+import { getPayableTotal } from "@/lib/services/orders/billing";
 import type { AdminOrderEventOrder } from "@/lib/server/order-events";
 
 // Compact summary only — full item list, billing breakdown, payment

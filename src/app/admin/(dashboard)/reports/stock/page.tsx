@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { listCategories } from "@/lib/services/category";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { listCategories } from "@/lib/services/catalog/category";
 import { StockReportView } from "@/components/admin/reports/stock/stock-report-view";
 
 export default async function StockReportPage() {

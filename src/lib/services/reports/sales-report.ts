@@ -1,5 +1,5 @@
-import { db } from "@/lib/db";
-import { caseInsensitive } from "@/lib/db-provider";
+import { db } from "@/lib/database/db";
+import { caseInsensitive } from "@/lib/database/db-provider";
 import type { Prisma } from "@/generated/prisma/client";
 import type { OrderStatus, PaymentStatus } from "@/generated/prisma/enums";
 

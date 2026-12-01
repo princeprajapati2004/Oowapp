@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
 import {
   getDisplayForShop,
   updateDisplay,
@@ -10,7 +10,7 @@ import {
   deleteDisplay,
   toDisplayPayload,
   DISPLAY_SETTINGS_SCHEMA,
-} from "@/lib/services/display";
+} from "@/lib/services/display/display";
 
 const patchSchema = z.discriminatedUnion("action", [
   z.object({

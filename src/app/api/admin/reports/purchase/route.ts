@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { assertFeatureEnabled } from "@/lib/services/feature-permission";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { assertFeatureEnabled } from "@/lib/services/business/feature-permission";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { resolveDateRange } from "@/lib/utils/date-range";
 import { getPurchaseReportSummary, listPurchaseReportRows, type PurchaseReportFilters } from "@/lib/services/reports/purchase-report";
 

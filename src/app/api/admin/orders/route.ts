@@ -1,21 +1,21 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { db } from "@/lib/db";
-import { calculateBill, sumCharges } from "@/lib/services/billing";
-import { resolveOrCreateSession, OPEN_STATUSES } from "@/lib/services/table-session";
-import { nextBillNumber } from "@/lib/services/bill-number";
-import { sendNewOrderNotification } from "@/lib/services/push";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { db } from "@/lib/database/db";
+import { calculateBill, sumCharges } from "@/lib/services/orders/billing";
+import { resolveOrCreateSession, OPEN_STATUSES } from "@/lib/services/orders/table-session";
+import { nextBillNumber } from "@/lib/services/orders/bill-number";
+import { sendNewOrderNotification } from "@/lib/services/notifications/push";
 import { publishOrderEvent, toOrderEvent } from "@/lib/server/order-events";
-import { createNotification } from "@/lib/services/notification";
+import { createNotification } from "@/lib/services/notifications/notification";
 import { formatCurrency } from "@/lib/utils/currency";
-import { searchOrders, type OrderSourceFilter, type OrderTypeFilter } from "@/lib/services/order-search";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { findOrCreatePartyForOrder } from "@/lib/services/party";
-import { getOrCreateItemSettings } from "@/lib/services/item-settings";
-import { decrementStockForSale } from "@/lib/services/stock";
-import { recordFeatureUsage } from "@/lib/services/subscription-usage";
+import { searchOrders, type OrderSourceFilter, type OrderTypeFilter } from "@/lib/services/orders/order-search";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { findOrCreatePartyForOrder } from "@/lib/services/purchasing/party";
+import { getOrCreateItemSettings } from "@/lib/services/catalog/item-settings";
+import { decrementStockForSale } from "@/lib/services/inventory/stock";
+import { recordFeatureUsage } from "@/lib/services/subscription/subscription-usage";
 import type { Prisma } from "@/generated/prisma/client";
 
 // GET — the owner order management list (brief §2/§12–§18): server-side

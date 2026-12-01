@@ -10,10 +10,10 @@
  * unavailable — never fabricated. See the Equity section for the one place
  * this schema genuinely has no data to report.
  */
-import { db } from "@/lib/db";
-import { isOutstandingOrder, orderOutstanding } from "@/lib/services/party";
+import { db } from "@/lib/database/db";
+import { isOutstandingOrder, orderOutstanding } from "@/lib/services/purchasing/party";
 import { getCashBankReportSummary } from "@/lib/services/reports/cash-bank-report";
-import { round2 } from "@/lib/services/billing";
+import { round2 } from "@/lib/services/orders/billing";
 
 // Same "beginning of time" lower bound used by cashbook-report.ts /
 // cash-bank-report.ts — Cash/Bank on a balance sheet must be the true

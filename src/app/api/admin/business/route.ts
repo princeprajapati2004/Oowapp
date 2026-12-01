@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { getShopById, updateShopSettings } from "@/lib/services/shop";
-import { assertFeatureEnabled } from "@/lib/services/feature-permission";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { getShopById, updateShopSettings } from "@/lib/services/business/shop";
+import { assertFeatureEnabled } from "@/lib/services/business/feature-permission";
 import {
   businessInfoSchema,
   paymentSettingsSchema,

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BUSINESS_TYPES } from "@/lib/business-types";
+import { BUSINESS_TYPES } from "@/lib/config/business-types";
 
 // Registration step 1 — phone + email only. Business owner auth is OTP-only,
 // so there is no password field anywhere in this flow.

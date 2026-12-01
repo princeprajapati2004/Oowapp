@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { formatCurrency } from "@/lib/utils/currency";
 import { formatOrderDateParts } from "@/lib/utils/date";
-import { paymentMethodLabel } from "@/lib/order-status";
+import { paymentMethodLabel } from "@/lib/status/order-status";
 import { deriveBillFigures } from "@/lib/utils/bill-figures";
 import type { BillOrderData, BillShopData } from "@/lib/hooks/use-bill-actions";
 

@@ -1,9 +1,9 @@
 import { notFound, redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { getExpense } from "@/lib/services/expense";
-import { listPartiesForPicker } from "@/lib/services/party";
-import { NotFoundError } from "@/lib/api-utils";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { getExpense } from "@/lib/services/purchasing/expense";
+import { listPartiesForPicker } from "@/lib/services/purchasing/party";
+import { NotFoundError } from "@/lib/middleware/api-utils";
 import { ExpenseDetail } from "@/components/admin/expense-detail";
 import type { Expense } from "@/components/admin/expense-form";
 

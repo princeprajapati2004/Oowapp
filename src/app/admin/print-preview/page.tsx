@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
 import { PRINT_FORMATS, type PrintFormat } from "@/lib/types/print";
 import { sampleBillOrder } from "@/lib/utils/sample-bill-data";
 import { PrintPreviewClient } from "@/components/printing/print-preview-client";

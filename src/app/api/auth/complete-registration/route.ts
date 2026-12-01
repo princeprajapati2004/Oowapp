@@ -1,19 +1,19 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { db } from "@/lib/db";
+import { db } from "@/lib/database/db";
 import {
   signSession,
   verifyPendingRegistration,
   SESSION_COOKIE,
   SESSION_DURATION_SECONDS,
   PENDING_REGISTRATION_COOKIE,
-} from "@/lib/auth";
-import { handleApiError } from "@/lib/api-utils";
-import { UnauthorizedError } from "@/lib/session";
+} from "@/lib/middleware/auth";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { UnauthorizedError } from "@/lib/middleware/session";
 import { businessDetailsSchema } from "@/lib/validation/auth";
-import { createShopForAdmin } from "@/lib/services/shop";
-import { createInitialSubscription } from "@/lib/services/subscription";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
+import { createShopForAdmin } from "@/lib/services/business/shop";
+import { createInitialSubscription } from "@/lib/services/subscription/subscription";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
 
 export async function POST(request: Request) {
   try {

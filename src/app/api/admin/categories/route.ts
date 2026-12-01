@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { categorySchema } from "@/lib/validation/category";
-import { listCategories, createCategory } from "@/lib/services/category";
+import { listCategories, createCategory } from "@/lib/services/catalog/category";
 
 export async function GET() {
   try {

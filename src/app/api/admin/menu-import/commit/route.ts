@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { menuImportCommitSchema } from "@/lib/validation/menu-import";
-import { commitMenuImport } from "@/lib/services/menu-import";
+import { commitMenuImport } from "@/lib/services/catalog/menu-import";
 
 export async function POST(request: Request) {
   try {

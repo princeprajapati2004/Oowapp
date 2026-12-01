@@ -1,16 +1,16 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { db } from "@/lib/db";
-import { handleApiError, NotFoundError } from "@/lib/api-utils";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { db } from "@/lib/database/db";
+import { handleApiError, NotFoundError } from "@/lib/middleware/api-utils";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
 import { customerLoginSchema } from "@/lib/validation/customer-auth";
 import {
   verifyCustomerPassword,
   signCustomerSession,
   CUSTOMER_SESSION_COOKIE,
   CUSTOMER_SESSION_DURATION_SECONDS,
-} from "@/lib/customer-auth";
-import { linkGuestOrdersToCustomer } from "@/lib/link-guest-orders";
+} from "@/lib/middleware/customer-auth";
+import { linkGuestOrdersToCustomer } from "@/lib/utils/link-guest-orders";
 
 export async function POST(request: Request) {
   try {

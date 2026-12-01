@@ -1,9 +1,9 @@
-import { requireAdminSession } from "@/lib/session";
-import { getCurrentSubscription, computeDisplayStatus, computeDaysRemaining, computeGraceDaysRemaining } from "@/lib/services/subscription";
-import { getUsageSnapshot } from "@/lib/services/subscription-limits";
-import { getPurchasablePlans } from "@/lib/services/subscription-checkout";
-import { getCurrentAutoPayMandate } from "@/lib/services/subscription-autopay";
-import { db } from "@/lib/db";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { getCurrentSubscription, computeDisplayStatus, computeDaysRemaining, computeGraceDaysRemaining } from "@/lib/services/subscription/subscription";
+import { getUsageSnapshot } from "@/lib/services/subscription/subscription-limits";
+import { getPurchasablePlans } from "@/lib/services/subscription/subscription-checkout";
+import { getCurrentAutoPayMandate } from "@/lib/services/subscription/subscription-autopay";
+import { db } from "@/lib/database/db";
 import { SubscriptionPageClient } from "@/components/admin/subscription/subscription-page-client";
 
 const ACTIVE_MANDATE_STATUSES = new Set(["CREATED", "AUTHENTICATED", "ACTIVE", "PENDING"]);

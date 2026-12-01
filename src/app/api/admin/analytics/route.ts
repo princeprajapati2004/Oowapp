@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { getDashboardAnalytics, type Granularity } from "@/lib/services/analytics";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { getDashboardAnalytics, type Granularity } from "@/lib/services/analytics/analytics";
 import { resolveDateRange, todayISTDateString, addDaysToDateString } from "@/lib/utils/date-range";
 
 function getDateRange(period: string, from?: string, to?: string): { from: Date; to: Date; granularity: Granularity } {

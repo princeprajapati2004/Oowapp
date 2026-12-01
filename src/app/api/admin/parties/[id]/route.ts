@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { partySchema } from "@/lib/validation/party";
-import { getPartyStatement, updateParty, deleteParty } from "@/lib/services/party";
+import { getPartyStatement, updateParty, deleteParty } from "@/lib/services/purchasing/party";
 
 export async function GET(
   _request: Request,

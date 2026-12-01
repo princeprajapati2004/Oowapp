@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { referralConfigSchema } from "@/lib/validation/referral";
-import { getReferralConfig, upsertReferralConfig } from "@/lib/services/referral";
+import { getReferralConfig, upsertReferralConfig } from "@/lib/services/loyalty/referral";
 
 export async function GET() {
   try {

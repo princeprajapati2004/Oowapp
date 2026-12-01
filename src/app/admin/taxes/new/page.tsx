@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { listCategories } from "@/lib/services/category";
+import { getAdminSession } from "@/lib/middleware/session";
+import { listCategories } from "@/lib/services/catalog/category";
 import { TaxFormPage } from "@/components/admin/tax-form-page";
 
 export default async function NewTaxPage() {

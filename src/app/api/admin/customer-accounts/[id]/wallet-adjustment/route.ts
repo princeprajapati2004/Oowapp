@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { walletAdjustmentSchema } from "@/lib/validation/wallet";
-import { adjustWalletManually } from "@/lib/services/wallet";
+import { adjustWalletManually } from "@/lib/services/payment/wallet";
 import { serializeWalletTransaction } from "@/lib/serialize";
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {

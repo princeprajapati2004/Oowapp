@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireSuperAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { archivePlan } from "@/lib/services/plan";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
+import { requireSuperAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { archivePlan } from "@/lib/services/business/plan";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
 
 export async function POST(
   request: Request,

@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { SA_SESSION_COOKIE } from "@/lib/auth";
-import { requireSuperAdminSession } from "@/lib/session";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
+import { SA_SESSION_COOKIE } from "@/lib/middleware/auth";
+import { requireSuperAdminSession } from "@/lib/middleware/session";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
 
 export async function POST(request: Request) {
   try {

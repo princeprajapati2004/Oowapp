@@ -1,6 +1,6 @@
 # Oowapp Infrastructure & Architecture Documentation
 
-**Last Updated:** 2024-12-01  
+**Last Updated:** 2026-12-01 (file/folder structure refactoring — see `Docs/FILE_STRUCTURE.md`)  
 **Project:** Oowapp — Business Operating System for Local Businesses  
 **Technology Stack:** Next.js 16.3 + React 19.2.4 + TypeScript 5 + Prisma 7.8.0 + PostgreSQL/MariaDB  
 **Author:** Automated Analysis
@@ -314,16 +314,37 @@ Oowapp/
 │   │   │
 │   │   └── theme-provider.tsx             # Theme context provider
 │   │
-│   ├── lib/                               # Utility & service layer
-│   │   ├── auth.ts                        # Auth token creation/verification
-│   │   ├── session.ts                     # Session management (admin/super-admin)
-│   │   ├── customer-session.ts            # Customer session management
-│   │   ├── staff-session.ts               # Staff session management
-│   │   ├── customer-auth.ts               # Customer authentication logic
-│   │   ├── staff-auth.ts                  # Staff authentication logic
-│   │   ├── agent-auth.ts                  # Print agent authentication
-│   │   ├── db.ts                          # Prisma database connection
-│   │   ├── db-provider.ts                 # Database provider selection
+│   ├── lib/                               # Utility & service layer (reorganized 2026 — see Docs/FILE_STRUCTURE.md)
+│   │   ├── database/                      # Database connection layer
+│   │   │   ├── db.ts                      # Prisma client singleton
+│   │   │   └── db-provider.ts             # Database provider (Postgres/MariaDB) selection
+│   │   │
+│   │   ├── middleware/                    # Auth, session & request-guard layer
+│   │   │   ├── auth.ts                    # Auth token creation/verification
+│   │   │   ├── session.ts                 # Session management (admin/super-admin)
+│   │   │   ├── customer-session.ts        # Customer session management
+│   │   │   ├── staff-session.ts           # Staff session management
+│   │   │   ├── customer-auth.ts           # Customer authentication logic
+│   │   │   ├── staff-auth.ts              # Staff authentication logic
+│   │   │   ├── staff-permissions.ts       # Staff role permission checks
+│   │   │   ├── agent-auth.ts              # Print agent authentication
+│   │   │   ├── shop-actor.ts              # Shop authorization context
+│   │   │   ├── rate-limit.ts              # Rate limiting
+│   │   │   └── api-utils.ts               # API error classes & response helpers
+│   │   │
+│   │   ├── config/                        # Static catalogs & config-level constants
+│   │   │   ├── business-types.ts          # Business type enums
+│   │   │   ├── currencies.ts              # Currency definitions
+│   │   │   ├── display-types.ts           # Display type definitions
+│   │   │   ├── feature-flags.ts           # Feature flag system
+│   │   │   ├── plans-features-catalog.ts  # Subscription plan definitions
+│   │   │   └── reports-catalog.ts         # Report definitions
+│   │   │
+│   │   ├── status/                        # Cross-cutting status enums
+│   │   │   ├── order-status.ts            # Order status enums
+│   │   │   ├── return-status.ts           # Return status enums
+│   │   │   ├── loss-damage-status.ts      # Loss/damage status enums
+│   │   │   └── printer-status.ts          # Printer status enums
 │   │   │
 │   │   ├── hooks/                         # Custom React hooks
 │   │   │   ├── use-cart.ts                # Shopping cart management
@@ -332,79 +353,29 @@ Oowapp/
 │   │   │   ├── use-table-session.ts       # Table session management
 │   │   │   └── use-bill-actions.ts        # Bill-related actions
 │   │   │
-│   │   ├── services/                      # Business logic services
-│   │   │   ├── order-items.ts             # Order item operations
-│   │   │   ├── order-payment-status.ts    # Payment status logic
-│   │   │   ├── order-search.ts            # Order search/filtering
-│   │   │   ├── product.ts                 # Product operations
-│   │   │   ├── category.ts                # Category operations
-│   │   │   ├── tax.ts                     # Tax calculation
-│   │   │   ├── coupon.ts                  # Coupon validation
-│   │   │   ├── customer-order-session.ts  # Customer order session
-│   │   │   ├── pricing.ts                 # Pricing resolution
-│   │   │   ├── pricing-resolver.ts        # Dynamic pricing logic
-│   │   │   ├── party.ts                   # Supplier/customer management
-│   │   │   ├── party-pricing.ts           # Party-level pricing
-│   │   │   ├── purchase.ts                # Purchase orders
-│   │   │   ├── expense.ts                 # Expense tracking
-│   │   │   │
-│   │   │   ├── subscription*.ts           # Subscription services
-│   │   │   │   ├── subscription.ts        # Core subscription logic
-│   │   │   │   ├── subscription-billing.ts
-│   │   │   │   ├── subscription-checkout.ts
-│   │   │   │   ├── subscription-autopay.ts
-│   │   │   │   ├── subscription-coupon.ts
-│   │   │   │   ├── subscription-limits.ts
-│   │   │   │   ├── subscription-usage.ts
-│   │   │   │   └── subscription-reminders.ts
-│   │   │   │
-│   │   │   ├── payment*.ts                # Payment services
-│   │   │   │   ├── razorpay.ts            # Razorpay integration
-│   │   │   │   ├── wallet.ts              # Customer wallet
-│   │   │   │   └── refund-calculation.ts
-│   │   │   │
-│   │   │   ├── print*.ts                  # Printing services
-│   │   │   │   ├── print-service.ts       # Print orchestration
-│   │   │   │   ├── print-job.ts           # Print job management
-│   │   │   │   ├── print-payload.ts       # Payload generation
-│   │   │   │   ├── printer.ts             # Printer management
-│   │   │   │   ├── print-agent.ts         # Print agent control
-│   │   │   │   └── auto-print.ts          # Auto-print logic
-│   │   │   │
-│   │   │   ├── return*.ts                 # Return management
-│   │   │   │   ├── return-request.ts
-│   │   │   │   ├── return-eligibility.ts
-│   │   │   │   ├── return-reservation.ts
-│   │   │   │   └── return-search.ts
-│   │   │   │
-│   │   │   ├── report*.ts                 # Reporting services
-│   │   │   │   ├── sales-report.ts
-│   │   │   │   ├── profit-report.ts
-│   │   │   │   ├── balance-sheet-report.ts
-│   │   │   │   └── [many more reports]
-│   │   │   │
-│   │   │   ├── bill-number.ts             # Bill numbering
-│   │   │   ├── purchase-number.ts         # Purchase order numbering
-│   │   │   ├── notification.ts            # Notification system
-│   │   │   ├── push.ts                    # Push notification service
-│   │   │   ├── email.ts                   # Email sending
-│   │   │   ├── email-otp.ts               # OTP delivery
-│   │   │   ├── image-upload.ts            # Image upload handling
-│   │   │   ├── menu-import.ts             # Menu import processing
-│   │   │   ├── audit-log.ts               # Audit logging
-│   │   │   ├── analytics.ts               # Order analytics
-│   │   │   ├── business-analytics.ts      # Business-level analytics
-│   │   │   ├── business-management.ts     # Multi-business management
-│   │   │   ├── feature-permission.ts      # Feature access control
-│   │   │   ├── item-settings.ts           # Item field customization
-│   │   │   ├── loss-damage.ts             # Loss/damage tracking
-│   │   │   ├── cashback-campaign.ts       # Cashback rewards
-│   │   │   ├── referral.ts                # Referral program
-│   │   │   ├── review.ts                  # Product reviews
-│   │   │   ├── prep-time.ts               # Prep time estimation
-│   │   │   └── [many more services]
+│   │   ├── services/                      # Business logic services, grouped by domain
+│   │   │   ├── orders/                    # order-items, order-payment-status, order-search,
+│   │   │   │                               #   bill-number, billing, customer-order-session, table-session
+│   │   │   ├── display/                   # display, prep-time
+│   │   │   ├── catalog/                   # product, category, item-settings, menu-import
+│   │   │   ├── purchasing/                # purchase, purchase-number, expense, party, party-pricing
+│   │   │   ├── pricing/                   # pricing, pricing-resolver, tax, coupon, cashback-campaign
+│   │   │   ├── payment/                   # razorpay, wallet, refund-calculation
+│   │   │   ├── subscription/              # subscription, subscription-admin, subscription-autopay,
+│   │   │   │                               #   subscription-billing, subscription-checkout, subscription-coupon,
+│   │   │   │                               #   subscription-limits, subscription-reminders, subscription-tax,
+│   │   │   │                               #   subscription-terms, subscription-transaction-admin, subscription-usage
+│   │   │   ├── print/                     # auto-print, print-agent, print-job, print-payload, printer
+│   │   │   ├── returns/                   # return-eligibility, return-request, return-reservation, return-search
+│   │   │   ├── notifications/             # notification, push, email, email-otp, email-templates, whatsapp
+│   │   │   ├── analytics/                 # analytics, business-analytics, platform-analytics, profit
+│   │   │   ├── business/                  # business-management, feature-permission, plan, shop, audit-log
+│   │   │   ├── loyalty/                   # referral, rewards, review
+│   │   │   ├── inventory/                 # stock, loss-damage
+│   │   │   ├── reports/                   # sales-report, profit-report, balance-sheet-report, [more reports]
+│   │   │   └── image-upload.ts            # Cloudinary upload — cross-domain, kept at services root
 │   │   │
-│   │   ├── printing/                      # Printer integration layer
+│   │   ├── printing/                      # Printer integration layer (protocol/hardware, unchanged)
 │   │   │   ├── print-service.ts           # Orchestration
 │   │   │   ├── escpos.ts                  # ESC/POS command generation
 │   │   │   ├── receipt-lines.ts           # Receipt formatting
@@ -437,7 +408,10 @@ Oowapp/
 │   │   │   ├── subscription-invoice-pdf.ts# Subscription invoice PDF
 │   │   │   ├── upi.ts                     # UPI utilities
 │   │   │   ├── chime.ts                   # Audio notification
-│   │   │   └── sample-bill-data.ts        # Test bill data
+│   │   │   ├── sample-bill-data.ts        # Test bill data
+│   │   │   ├── order-history-storage.ts   # Order history LocalStorage
+│   │   │   ├── link-guest-orders.ts       # Guest order linking
+│   │   │   └── referral-attribution.ts    # Referral tracking
 │   │   │
 │   │   ├── validation/                    # Zod validation schemas
 │   │   │   ├── auth.ts                    # Auth validation
@@ -470,24 +444,8 @@ Oowapp/
 │   │   ├── server/                        # Server-only utilities
 │   │   │   └── order-events.ts            # Server-sent events setup
 │   │   │
-│   │   ├── currency.ts                    # Currency definitions
-│   │   ├── business-types.ts              # Business type enums
-│   │   ├── order-status.ts                # Order status enums
-│   │   ├── return-status.ts               # Return status enums
-│   │   ├── loss-damage-status.ts          # Loss/damage status enums
-│   │   ├── printer-status.ts              # Printer status enums
-│   │   ├── display-types.ts               # Display type definitions
-│   │   ├── order-history-storage.ts       # Order history LocalStorage
-│   │   ├── link-guest-orders.ts           # Guest order linking
-│   │   ├── feature-flags.ts               # Feature flag system
-│   │   ├── rate-limit.ts                  # Rate limiting
-│   │   ├── referral-attribution.ts        # Referral tracking
-│   │   ├── reports-catalog.ts             # Report definitions
-│   │   ├── plans-features-catalog.ts      # Subscription plan definitions
-│   │   ├── shop-actor.ts                  # Shop authorization context
-│   │   ├── api-client.ts                  # Frontend API client
-│   │   ├── api-utils.ts                   # API utilities
-│   │   ├── utils.ts                       # General utilities
+│   │   ├── api-client.ts                  # Frontend API client (fetch wrapper)
+│   │   ├── utils.ts                       # General utilities — shadcn/ui `cn()` alias target, kept at lib root
 │   │   └── serialize.ts                   # Data serialization
 │   │
 │   ├── generated/                         # Prisma generated code
@@ -543,14 +501,16 @@ Oowapp/
 ├── .gitignore                             # Git ignore rules
 │
 └── Documentation Files
-├── README.md                              # Project readme
-├── CLAUDE.md                              # Claude instructions
-├── AGENTS.md                              # Next.js agent information
-├── DEPLOYMENT.md                          # Deployment guide
-├── SAAS_ARCHITECTURE.md                   # SaaS architecture docs
-├── SUBSCRIPTION_POS_ARCHITECTURE.md       # Architecture documentation
+├── README.md                              # Project readme (stays at root — GitHub convention)
+├── CLAUDE.md                              # Claude instructions (stays at root — tool convention)
+├── AGENTS.md                              # Next.js agent information (stays at root — regenerated by `next dev`)
 └── Docs/
-    └── INFRASTRUCTURE.md                  # This file
+    ├── INFRASTRUCTURE.md                  # This file
+    ├── FILE_STRUCTURE.md                  # Final folder structure reference (Phase 5 deliverable)
+    ├── Prompt_1.md                        # Restructuring task prompt
+    ├── DEPLOYMENT.md                      # Deployment guide (moved from root)
+    ├── SAAS_ARCHITECTURE.md               # SaaS architecture docs (moved from root)
+    └── SUBSCRIPTION_POS_ARCHITECTURE.md   # Architecture documentation (moved from root)
 ```
 
 ---
@@ -977,7 +937,7 @@ Client
 
 ### Database Provider Selection
 
-**File:** `src/lib/db-provider.ts` and `src/lib/db.ts`
+**File:** `src/lib/database/db-provider.ts` and `src/lib/database/db.ts`
 
 ```typescript
 // Environment-based provider selection
@@ -1026,9 +986,9 @@ Each route handler follows a standard pattern:
 ```typescript
 // src/app/api/[resource]/route.ts
 
-import { requireAdminSession } from "@/lib/session"
+import { requireAdminSession } from "@/lib/middleware/session"
 import { shopSchema } from "@/lib/validation/shop"
-import { getShop, updateShop } from "@/lib/services/shop"
+import { getShop, updateShop } from "@/lib/services/business/shop"
 
 // GET — Retrieve resource(s)
 export async function GET(req: Request, { params }: Props) {
@@ -1365,7 +1325,7 @@ if (usedOrders >= subscriptionLimit.monthlyOrders) {
 **Purpose:** Customer payment processing, subscription billing
 
 **Integration Points:**
-- `src/lib/services/razorpay.ts` — Razorpay API wrapper
+- `src/lib/services/payment/razorpay.ts` — Razorpay API wrapper
 - `src/app/api/webhooks/razorpay/route.ts` — Webhook handler
 
 **Flows:**
@@ -1396,7 +1356,7 @@ if (usedOrders >= subscriptionLimit.monthlyOrders) {
 **Purpose:** Product image hosting, optimization, transformations
 
 **Integration Points:**
-- `src/lib/services/image-upload.ts` — Upload handler
+- `src/lib/services/image-upload.ts` — Upload handler (kept at services root — used across multiple domains)
 - `src/components/admin/product-image-manager.tsx` — Image picker
 - `next.config.ts` — Image optimization
 
@@ -1417,9 +1377,9 @@ if (usedOrders >= subscriptionLimit.monthlyOrders) {
 **Purpose:** Email delivery (OTP, notifications, invoices)
 
 **Integration Points:**
-- `src/lib/services/email.ts` — Email sending
-- `src/lib/services/email-otp.ts` — OTP generation & sending
-- `src/lib/services/email-templates.ts` — Email templates
+- `src/lib/services/notifications/email.ts` — Email sending
+- `src/lib/services/notifications/email-otp.ts` — OTP generation & sending
+- `src/lib/services/notifications/email-templates.ts` — Email templates
 
 **Emails Sent:**
 1. Login OTP (3-minute expiry)
@@ -1441,7 +1401,7 @@ if (usedOrders >= subscriptionLimit.monthlyOrders) {
 **Purpose:** Real-time notifications to admin browsers/PWA
 
 **Integration Points:**
-- `src/lib/services/push.ts` — Push service
+- `src/lib/services/notifications/push.ts` — Push service
 - `src/lib/hooks/use-push-notifications.ts` — Frontend setup
 - `src/app/api/admin/push/subscribe/route.ts` — Subscription endpoint
 - `src/app/api/admin/push/vapid-key/route.ts` — VAPID key
@@ -1467,7 +1427,7 @@ if (usedOrders >= subscriptionLimit.monthlyOrders) {
 
 **Integration Points:**
 - `print-agent/index.mjs` — Standalone Node.js process
-- `src/lib/services/print-agent.ts` — Agent communication
+- `src/lib/services/print/print-agent.ts` — Agent communication
 - `src/lib/printing/adapters/` — Printer drivers
 - `src/app/api/agent/` — Agent API endpoints
 
@@ -1699,11 +1659,11 @@ module.exports = {
 | `src/app/layout.tsx` | Frontend | Layout | Root layout, theme/toast/PWA setup, providers |
 | `src/app/page.tsx` | Frontend | Page | Landing page |
 | `src/app/login/page.tsx` | Frontend | Page | Main login page (redirects admin/super-admin) |
-| `src/lib/session.ts` | Backend | Middleware | Admin/super-admin session verification |
-| `src/lib/customer-session.ts` | Backend | Middleware | Customer session handling |
-| `src/lib/staff-session.ts` | Backend | Middleware | Staff session handling |
-| `src/lib/auth.ts` | Backend | Utility | JWT token creation & verification |
-| `src/lib/db.ts` | Backend | Database | Prisma client singleton, connection pooling |
+| `src/lib/middleware/session.ts` | Backend | Middleware | Admin/super-admin session verification |
+| `src/lib/middleware/customer-session.ts` | Backend | Middleware | Customer session handling |
+| `src/lib/middleware/staff-session.ts` | Backend | Middleware | Staff session handling |
+| `src/lib/middleware/auth.ts` | Backend | Utility | JWT token creation & verification |
+| `src/lib/database/db.ts` | Backend | Database | Prisma client singleton, connection pooling |
 | `prisma/schema.prisma` | Backend | Database | 50+ data models, relationships, enums |
 | `next.config.ts` | Config | Configuration | Image optimization, security headers, caching |
 | `tsconfig.json` | Config | Configuration | TypeScript compiler options, path aliases |
@@ -1753,22 +1713,22 @@ module.exports = {
 
 | File Path | Responsibility |
 |-----------|-----------------|
-| `src/lib/services/order-items.ts` | Order item operations (add, remove, update) |
-| `src/lib/services/order-payment-status.ts` | Payment status transitions & verification |
-| `src/lib/services/product.ts` | Product CRUD & search |
-| `src/lib/services/pricing.ts` | Price calculation (base + taxes + discounts) |
-| `src/lib/services/subscription.ts` | Subscription lifecycle management |
-| `src/lib/services/subscription-billing.ts` | Billing cycles & invoicing |
-| `src/lib/services/subscription-checkout.ts` | Subscription purchase flow |
-| `src/lib/services/razorpay.ts` | Razorpay API integration |
-| `src/lib/services/print-service.ts` | Print job orchestration |
-| `src/lib/services/print-agent.ts` | Print agent communication |
-| `src/lib/services/return-request.ts` | Return management & refunds |
-| `src/lib/services/email.ts` | Email delivery via Nodemailer |
-| `src/lib/services/push.ts` | Push notification dispatch |
-| `src/lib/services/analytics.ts` | Order analytics & dashboard data |
-| `src/lib/services/audit-log.ts` | Audit trail recording |
-| `src/lib/services/feature-permission.ts` | Feature access control |
+| `src/lib/services/orders/order-items.ts` | Order item operations (add, remove, update) |
+| `src/lib/services/orders/order-payment-status.ts` | Payment status transitions & verification |
+| `src/lib/services/catalog/product.ts` | Product CRUD & search |
+| `src/lib/services/pricing/pricing.ts` | Price calculation (base + taxes + discounts) |
+| `src/lib/services/subscription/subscription.ts` | Subscription lifecycle management |
+| `src/lib/services/subscription/subscription-billing.ts` | Billing cycles & invoicing |
+| `src/lib/services/subscription/subscription-checkout.ts` | Subscription purchase flow |
+| `src/lib/services/payment/razorpay.ts` | Razorpay API integration |
+| `src/lib/printing/print-service.ts` | Print job orchestration |
+| `src/lib/services/print/print-agent.ts` | Print agent communication |
+| `src/lib/services/returns/return-request.ts` | Return management & refunds |
+| `src/lib/services/notifications/email.ts` | Email delivery via Nodemailer |
+| `src/lib/services/notifications/push.ts` | Push notification dispatch |
+| `src/lib/services/analytics/analytics.ts` | Order analytics & dashboard data |
+| `src/lib/services/business/audit-log.ts` | Audit trail recording |
+| `src/lib/services/business/feature-permission.ts` | Feature access control |
 
 ### React Components
 
@@ -1816,9 +1776,9 @@ Database (Prisma)
 
 ```typescript
 // Absolute imports (via tsconfig path alias)
-import { getAdminSession } from "@/lib/session"
-import { db } from "@/lib/db"
-import { createOrder } from "@/lib/services/order-items"
+import { getAdminSession } from "@/lib/middleware/session"
+import { db } from "@/lib/database/db"
+import { createOrder } from "@/lib/services/orders/order-items"
 import { Button } from "@/components/ui/button"
 import { orderSchema } from "@/lib/validation/order"
 
@@ -1858,7 +1818,8 @@ import { component } from "./component"
              ↓
 ┌──────────────────────────────────────────┐
 │  Service Layer                           │
-│  src/lib/services/customer-order-session │
+│  src/lib/services/orders/                │
+│    customer-order-session.ts             │
 │  ├─ Retrieve products                    │
 │  ├─ Calculate pricing (base + tax)       │
 │  ├─ Apply coupons/cashback               │
@@ -2189,10 +2150,12 @@ hasFeature() check at API route
 
 #### Lower Priority
 
-9. **Code Organization**
-   - Consider splitting `src/lib/services/` into subdirectories by domain
-   - Consolidate similar utilities (date, currency formatting)
-   - Extract common middleware into middleware layer
+9. **Code Organization** — ✅ Done (2026-12-01 restructuring, see `Docs/FILE_STRUCTURE.md`)
+   - `src/lib/services/` split into 14 domain subdirectories
+   - Auth/session/authorization consolidated into `src/lib/middleware/`
+   - Database connection code consolidated into `src/lib/database/`
+   - Static catalogs/flags consolidated into `src/lib/config/`
+   - Status enums consolidated into `src/lib/status/`
 
 10. **Performance Optimizations**
     - Add caching layer for products/categories (Redis)

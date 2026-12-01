@@ -1,10 +1,10 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { listCoupons } from "@/lib/services/coupon";
-import { listCategories } from "@/lib/services/category";
-import { listProducts } from "@/lib/services/product";
-import { getShopById } from "@/lib/services/shop";
-import { isFeatureEnabled } from "@/lib/services/feature-permission";
+import { getAdminSession } from "@/lib/middleware/session";
+import { listCoupons } from "@/lib/services/pricing/coupon";
+import { listCategories } from "@/lib/services/catalog/category";
+import { listProducts } from "@/lib/services/catalog/product";
+import { getShopById } from "@/lib/services/business/shop";
+import { isFeatureEnabled } from "@/lib/services/business/feature-permission";
 import { serializeCoupons } from "@/lib/serialize";
 import { CouponManager } from "@/components/admin/coupon-manager";
 import { FeatureLockedState } from "@/components/admin/feature-locked-state";

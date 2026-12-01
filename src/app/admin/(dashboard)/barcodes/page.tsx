@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { isFeatureEnabled } from "@/lib/services/feature-permission";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { isFeatureEnabled } from "@/lib/services/business/feature-permission";
 import { BarcodeCreator } from "@/components/admin/barcode-creator";
 import { FeatureLockedState } from "@/components/admin/feature-locked-state";
 

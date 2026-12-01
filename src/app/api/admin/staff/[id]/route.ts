@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireAdminSession } from "@/lib/session";
-import { assertFeatureEnabled } from "@/lib/services/feature-permission";
-import { handleApiError, NotFoundError } from "@/lib/api-utils";
-import { hashPassword } from "@/lib/auth";
-import { db } from "@/lib/db";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { assertFeatureEnabled } from "@/lib/services/business/feature-permission";
+import { handleApiError, NotFoundError } from "@/lib/middleware/api-utils";
+import { hashPassword } from "@/lib/middleware/auth";
+import { db } from "@/lib/database/db";
 
 const updateStaffSchema = z.object({
   name: z.string().trim().min(2).max(100).optional(),

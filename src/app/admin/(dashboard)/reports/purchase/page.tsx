@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { listSuppliersForPicker } from "@/lib/services/purchase";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { listSuppliersForPicker } from "@/lib/services/purchasing/purchase";
 import { PurchaseReportView } from "@/components/admin/reports/purchase/purchase-report-view";
 
 export default async function PurchaseReportPage() {

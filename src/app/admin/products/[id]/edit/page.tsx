@@ -1,10 +1,10 @@
 import { notFound, redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getProduct } from "@/lib/services/product";
-import { listCategories } from "@/lib/services/category";
-import { getShopById } from "@/lib/services/shop";
-import { getOrCreateItemSettings } from "@/lib/services/item-settings";
-import { listPartiesForPicker } from "@/lib/services/party";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getProduct } from "@/lib/services/catalog/product";
+import { listCategories } from "@/lib/services/catalog/category";
+import { getShopById } from "@/lib/services/business/shop";
+import { getOrCreateItemSettings } from "@/lib/services/catalog/item-settings";
+import { listPartiesForPicker } from "@/lib/services/purchasing/party";
 import { serializeProductWithCost } from "@/lib/serialize";
 import { ProductFormPage } from "@/components/admin/product-form-page";
 

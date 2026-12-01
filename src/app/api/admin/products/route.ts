@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { productSchema } from "@/lib/validation/product";
-import { listProducts, createProduct } from "@/lib/services/product";
-import { checkSubscriptionLimit, assertLimitNotExceededInTx } from "@/lib/services/subscription-limits";
-import { recordFeatureUsage } from "@/lib/services/subscription-usage";
-import { db } from "@/lib/db";
+import { listProducts, createProduct } from "@/lib/services/catalog/product";
+import { checkSubscriptionLimit, assertLimitNotExceededInTx } from "@/lib/services/subscription/subscription-limits";
+import { recordFeatureUsage } from "@/lib/services/subscription/subscription-usage";
+import { db } from "@/lib/database/db";
 import type { Prisma } from "@/generated/prisma/client";
 
 export async function GET() {

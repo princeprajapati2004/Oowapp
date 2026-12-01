@@ -7,7 +7,7 @@ import { presetToDateStrings } from "@/lib/utils/date-range";
 import type { ReportColumn, ReportSummaryItem } from "@/lib/utils/report-columns";
 import type { ReportPdfShopMeta } from "@/lib/utils/report-pdf";
 import type { PreparationReportRow, PreparationReportSummary } from "@/lib/services/reports/preparation-report";
-import { ORDER_STATUSES, STATUS_LABELS } from "@/lib/order-status";
+import { ORDER_STATUSES, STATUS_LABELS } from "@/lib/status/order-status";
 import { ReportPageHeader } from "@/components/admin/reports/report-page-header";
 import { ReportPrintHeader } from "@/components/admin/reports/report-print-header";
 import { ReportFilterBar } from "@/components/admin/reports/report-filter-bar";

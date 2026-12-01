@@ -1,5 +1,5 @@
 import { Check, Circle } from "lucide-react";
-import { STATUS_LABELS, type OrderStatus } from "@/lib/order-status";
+import { STATUS_LABELS, type OrderStatus } from "@/lib/status/order-status";
 
 type TimelineEvent = { status: string; changedAt: string };
 

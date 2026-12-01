@@ -17,7 +17,7 @@ import { FormRow } from "@/components/shared/form-row";
 import { EmptyState } from "@/components/shared/empty-state";
 import { api, ApiError } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
-import type { listCustomerAccounts } from "@/lib/services/wallet";
+import type { listCustomerAccounts } from "@/lib/services/payment/wallet";
 import type { serializeCustomerAccounts } from "@/lib/serialize";
 
 type CustomerRow = ReturnType<typeof serializeCustomerAccounts<Awaited<ReturnType<typeof listCustomerAccounts>>[number]>>[number];

@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { db } from "@/lib/db";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { db } from "@/lib/database/db";
 import { OrderBarcodeLabels } from "@/components/admin/order-barcode-labels";
 
 export default async function OrderBarcodesPage({

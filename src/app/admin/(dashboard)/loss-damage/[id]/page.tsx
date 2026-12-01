@@ -1,8 +1,8 @@
 import { notFound, redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { db } from "@/lib/db";
-import { toLossDamagePayload } from "@/lib/services/loss-damage";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { db } from "@/lib/database/db";
+import { toLossDamagePayload } from "@/lib/services/inventory/loss-damage";
 import { LossDamageDetailPage } from "@/components/admin/loss-damage/loss-damage-detail-page";
 
 export default async function LossDamageDetailRoute({ params }: { params: Promise<{ id: string }> }) {

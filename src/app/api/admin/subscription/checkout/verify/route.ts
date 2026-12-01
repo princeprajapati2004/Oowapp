@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { verifyCheckoutSchema } from "@/lib/validation/subscription-checkout";
-import { verifyAndActivate } from "@/lib/services/subscription-checkout";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { notifyAdminShops } from "@/lib/services/notification";
-import { sendEmail } from "@/lib/services/email";
-import { buildSubscriptionReceiptTemplate } from "@/lib/services/email-templates";
+import { verifyAndActivate } from "@/lib/services/subscription/subscription-checkout";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { notifyAdminShops } from "@/lib/services/notifications/notification";
+import { sendEmail } from "@/lib/services/notifications/email";
+import { buildSubscriptionReceiptTemplate } from "@/lib/services/notifications/email-templates";
 import { formatCurrency } from "@/lib/utils/currency";
-import { db } from "@/lib/db";
+import { db } from "@/lib/database/db";
 
 // Server-side-verified activation only — the Razorpay Checkout widget's client-side
 // "payment succeeded" callback is never, on its own, enough to activate anything. This

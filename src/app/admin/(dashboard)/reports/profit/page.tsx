@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
 import { ProfitReportView } from "@/components/admin/reports/profit/profit-report-view";
 
 export default async function ProfitReportPage() {

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { listCustomerAccounts } from "@/lib/services/wallet";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { listCustomerAccounts } from "@/lib/services/payment/wallet";
 import { serializeCustomerAccounts } from "@/lib/serialize";
 
 export async function GET(request: Request) {

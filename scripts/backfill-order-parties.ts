@@ -2,7 +2,7 @@
  * One-time backfill: link every existing Order to a Party (owner-side
  * khatabook contact) via the new Order.partyId FK, the same find-or-create
  * logic new orders now use at creation time (see
- * src/lib/services/party.ts#findOrCreatePartyForOrder). Idempotent — only
+ * src/lib/services/purchasing/party.ts#findOrCreatePartyForOrder). Idempotent — only
  * touches orders where partyId is still null, so it's safe to re-run.
  *
  * Orders with no customerPhone are left unlinked (nothing to match on —

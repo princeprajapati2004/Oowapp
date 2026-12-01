@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireSuperAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { listTermsVersions, publishTermsVersion } from "@/lib/services/subscription-terms";
+import { requireSuperAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { listTermsVersions, publishTermsVersion } from "@/lib/services/subscription/subscription-terms";
 
 const publishTermsSchema = z.object({
   content: z.string().trim().min(1, "Terms content is required").max(20000),

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireSuperAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { setPlanFeatures } from "@/lib/services/plan";
+import { requireSuperAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { setPlanFeatures } from "@/lib/services/business/plan";
 import { planFeaturesSchema } from "@/lib/validation/plan";
 
 export async function PATCH(

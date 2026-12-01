@@ -6,7 +6,7 @@ import { api } from "@/lib/api-client";
 import { presetToDateStrings } from "@/lib/utils/date-range";
 import type { ReportColumn, ReportSummaryItem } from "@/lib/utils/report-columns";
 import type { ReportPdfShopMeta } from "@/lib/utils/report-pdf";
-import { PAYMENT_LABELS, PAYMENT_STATUSES, STATUS_LABELS, ORDER_STATUSES, PAYMENT_METHODS } from "@/lib/order-status";
+import { PAYMENT_LABELS, PAYMENT_STATUSES, STATUS_LABELS, ORDER_STATUSES, PAYMENT_METHODS } from "@/lib/status/order-status";
 import type { SalesReportRow, SalesReportSummary } from "@/lib/services/reports/sales-report";
 import { ReportPageHeader } from "@/components/admin/reports/report-page-header";
 import { ReportPrintHeader } from "@/components/admin/reports/report-print-header";

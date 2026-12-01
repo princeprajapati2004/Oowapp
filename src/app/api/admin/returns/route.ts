@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireShopActor, actorAuditFields } from "@/lib/shop-actor";
-import { handleApiError } from "@/lib/api-utils";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { searchReturns, getReturnSummary } from "@/lib/services/return-search";
-import { createReturnRequest } from "@/lib/services/return-request";
-import { RETURN_REASONS } from "@/lib/return-status";
+import { requireShopActor, actorAuditFields } from "@/lib/middleware/shop-actor";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { searchReturns, getReturnSummary } from "@/lib/services/returns/return-search";
+import { createReturnRequest } from "@/lib/services/returns/return-request";
+import { RETURN_REASONS } from "@/lib/status/return-status";
 import { toReturnEvent } from "@/lib/server/order-events";
 
 const createReturnSchema = z

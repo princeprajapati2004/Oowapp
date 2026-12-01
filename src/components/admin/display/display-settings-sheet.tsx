@@ -12,7 +12,7 @@ import { ToggleRow } from "@/components/shared/toggle-row";
 import { ReportSelect } from "@/components/admin/reports/report-select";
 import { api, ApiError } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
-import { DISPLAY_TYPE_LABELS, type DisplayPayload, type DisplaySettings } from "@/lib/display-types";
+import { DISPLAY_TYPE_LABELS, type DisplayPayload, type DisplaySettings } from "@/lib/config/display-types";
 
 const THEME_OPTIONS = [
   { value: "auto", label: "Match device" },

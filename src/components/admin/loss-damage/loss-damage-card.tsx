@@ -2,8 +2,8 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { formatCurrency } from "@/lib/utils/currency";
 import { formatOrderDateParts } from "@/lib/utils/date";
-import { LOSS_DAMAGE_TYPE_LABELS, LOSS_DAMAGE_TYPE_BADGE_CLASS, deriveLossDamageNumber, type LossDamageType } from "@/lib/loss-damage-status";
-import type { LossDamagePayload } from "@/lib/services/loss-damage";
+import { LOSS_DAMAGE_TYPE_LABELS, LOSS_DAMAGE_TYPE_BADGE_CLASS, deriveLossDamageNumber, type LossDamageType } from "@/lib/status/loss-damage-status";
+import type { LossDamagePayload } from "@/lib/services/inventory/loss-damage";
 
 export function LossDamageCard({ record, currency }: { record: LossDamagePayload; currency: string }) {
   const type = record.type as LossDamageType;

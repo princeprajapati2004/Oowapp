@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { searchReturns, getReturnSummary } from "@/lib/services/return-search";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { searchReturns, getReturnSummary } from "@/lib/services/returns/return-search";
 import { ReturnsListView } from "@/components/admin/returns/returns-list-view";
 
 export default async function ReturnsPage() {

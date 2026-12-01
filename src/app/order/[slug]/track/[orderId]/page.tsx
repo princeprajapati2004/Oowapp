@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
-import { db } from "@/lib/db";
+import { db } from "@/lib/database/db";
 import { toOrderEvent, toTableSessionEvent } from "@/lib/server/order-events";
-import { computeSessionBill, mergeSessionItems } from "@/lib/services/table-session";
+import { computeSessionBill, mergeSessionItems } from "@/lib/services/orders/table-session";
 import { OrderTracker } from "@/components/customer/order-tracker";
-import { getCustomerSession } from "@/lib/customer-session";
-import { RETURN_DETAIL_INCLUDE, toCustomerReturnDetailPayload } from "@/lib/services/return-request";
-import { computeOrderReturnBadge, computeOrderTotalRefunded } from "@/lib/services/return-eligibility";
+import { getCustomerSession } from "@/lib/middleware/customer-session";
+import { RETURN_DETAIL_INCLUDE, toCustomerReturnDetailPayload } from "@/lib/services/returns/return-request";
+import { computeOrderReturnBadge, computeOrderTotalRefunded } from "@/lib/services/returns/return-eligibility";
 
 export default async function TrackOrderPage({
   params,

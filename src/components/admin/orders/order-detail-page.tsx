@@ -41,9 +41,9 @@ import { PrintOnlyBill } from "@/components/printing/bill-document";
 import { PrintPreviewModal } from "@/components/printing/print-preview-modal";
 import { printBill } from "@/lib/printing/print-service";
 import { printViaSystemDialog } from "@/lib/printing/adapters/system-print";
-import { buildWhatsAppUrl } from "@/lib/services/whatsapp";
+import { buildWhatsAppUrl } from "@/lib/services/notifications/whatsapp";
 import { buildUpiPaymentUri } from "@/lib/utils/upi";
-import { getPayableTotal, type BillCharge } from "@/lib/services/billing";
+import { getPayableTotal, type BillCharge } from "@/lib/services/orders/billing";
 import {
   STATUS_LABELS,
   STATUS_BADGE_CLASS,
@@ -54,8 +54,8 @@ import {
   canCancel,
   type OrderStatus,
   type PaymentStatus,
-} from "@/lib/order-status";
-import { isOrderReturnEligible } from "@/lib/services/return-eligibility";
+} from "@/lib/status/order-status";
+import { isOrderReturnEligible } from "@/lib/services/returns/return-eligibility";
 import type { AdminOrderEventOrder } from "@/lib/server/order-events";
 import { OrderItemsSummary } from "./order-items-summary";
 import { OrderReturnsSection } from "./order-returns-section";

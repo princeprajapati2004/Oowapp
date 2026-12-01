@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { CopyButton } from "@/components/shared/copy-button";
-import { isFoodBusiness, type BusinessType } from "@/lib/business-types";
+import { isFoodBusiness, type BusinessType } from "@/lib/config/business-types";
 
 function downloadBlob(url: string, filename: string) {
   const a = document.createElement("a");

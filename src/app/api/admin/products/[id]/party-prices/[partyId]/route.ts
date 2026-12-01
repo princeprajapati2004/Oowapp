@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { removePartyPrice } from "@/lib/services/party-pricing";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { removePartyPrice } from "@/lib/services/purchasing/party-pricing";
 
 export async function DELETE(
   _request: Request,

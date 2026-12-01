@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Search, Building2 } from "lucide-react";
-import { listBusinessSubscriptions } from "@/lib/services/subscription-admin";
-import { listPlans } from "@/lib/services/plan";
+import { listBusinessSubscriptions } from "@/lib/services/subscription/subscription-admin";
+import { listPlans } from "@/lib/services/business/plan";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { formatDate } from "@/lib/utils/date";
-import { BUSINESS_TYPES, BUSINESS_TYPE_LABELS } from "@/lib/business-types";
-import type { DisplayStatus } from "@/lib/services/subscription";
+import { BUSINESS_TYPES, BUSINESS_TYPE_LABELS } from "@/lib/config/business-types";
+import type { DisplayStatus } from "@/lib/services/subscription/subscription";
 
 const STATUS_OPTIONS: { value: DisplayStatus; label: string }[] = [
   { value: "TRIAL", label: "Trial" },

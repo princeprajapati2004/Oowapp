@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireShopActor } from "@/lib/shop-actor";
-import { handleApiError, NotFoundError } from "@/lib/api-utils";
-import { db } from "@/lib/db";
-import { toLossDamagePayload } from "@/lib/services/loss-damage";
+import { requireShopActor } from "@/lib/middleware/shop-actor";
+import { handleApiError, NotFoundError } from "@/lib/middleware/api-utils";
+import { db } from "@/lib/database/db";
+import { toLossDamagePayload } from "@/lib/services/inventory/loss-damage";
 
 const DETAIL_INCLUDE = {
   product: { select: { id: true, name: true, imageUrl: true, productCode: true } },

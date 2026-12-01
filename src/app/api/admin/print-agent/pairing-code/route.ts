@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { checkRateLimit } from "@/lib/rate-limit";
-import { createPairingCode } from "@/lib/services/print-agent";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
+import { createPairingCode } from "@/lib/services/print/print-agent";
 
 export async function POST() {
   try {

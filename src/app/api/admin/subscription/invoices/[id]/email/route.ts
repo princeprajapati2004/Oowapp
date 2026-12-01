@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError, NotFoundError } from "@/lib/api-utils";
-import { ForbiddenError } from "@/lib/session";
-import { sendEmail } from "@/lib/services/email";
-import { buildSubscriptionReceiptTemplate } from "@/lib/services/email-templates";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError, NotFoundError } from "@/lib/middleware/api-utils";
+import { ForbiddenError } from "@/lib/middleware/session";
+import { sendEmail } from "@/lib/services/notifications/email";
+import { buildSubscriptionReceiptTemplate } from "@/lib/services/notifications/email-templates";
 import { formatCurrency } from "@/lib/utils/currency";
-import { db } from "@/lib/db";
+import { db } from "@/lib/database/db";
 
 export async function POST(
   _request: Request,

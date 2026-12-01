@@ -1,6 +1,6 @@
-import { db } from "@/lib/db";
-import { caseInsensitive } from "@/lib/db-provider";
-import { computeOrderProfit } from "@/lib/services/profit";
+import { db } from "@/lib/database/db";
+import { caseInsensitive } from "@/lib/database/db-provider";
+import { computeOrderProfit } from "@/lib/services/analytics/profit";
 import type { Prisma } from "@/generated/prisma/client";
 
 export interface ProfitReportFilters {

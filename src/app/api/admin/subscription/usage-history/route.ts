@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { getUsageHistory, getUsageSummaryByFeature, getBillingPeriodRange } from "@/lib/services/subscription-usage";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { getUsageHistory, getUsageSummaryByFeature, getBillingPeriodRange } from "@/lib/services/subscription/subscription-usage";
 
 type RangePreset = "today" | "7d" | "30d" | "current_period" | "previous_period" | "custom";
 

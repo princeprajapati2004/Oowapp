@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getPublicShopBundle } from "@/lib/services/shop";
+import { getPublicShopBundle } from "@/lib/services/business/shop";
 import { CustomerSignupForm } from "@/components/customer/customer-signup-form";
 
 export default async function CustomerSignupPage({

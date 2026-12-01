@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { getMenuImport } from "@/lib/services/menu-import";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { getMenuImport } from "@/lib/services/catalog/menu-import";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {

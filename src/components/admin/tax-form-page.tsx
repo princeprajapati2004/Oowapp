@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { FormRow } from "@/components/shared/form-row";
 import { api, ApiError } from "@/lib/api-client";
 import type { Category } from "@/generated/prisma/client";
-import type { listTaxes } from "@/lib/services/tax";
+import type { listTaxes } from "@/lib/services/pricing/tax";
 import type { serializeTaxes } from "@/lib/serialize";
 
 type TaxRow = ReturnType<typeof serializeTaxes<Awaited<ReturnType<typeof listTaxes>>[number]>>[number];

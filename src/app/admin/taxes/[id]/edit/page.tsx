@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getTax } from "@/lib/services/tax";
-import { listCategories } from "@/lib/services/category";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getTax } from "@/lib/services/pricing/tax";
+import { listCategories } from "@/lib/services/catalog/category";
 import { serializeTax } from "@/lib/serialize";
 import { TaxFormPage } from "@/components/admin/tax-form-page";
 

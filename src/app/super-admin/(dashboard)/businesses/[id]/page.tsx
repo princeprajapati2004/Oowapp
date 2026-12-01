@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import { getBusinessById } from "@/lib/services/business-management";
-import { getSubscriptionDetailForSuperAdmin } from "@/lib/services/subscription-admin";
-import { getFeaturePermissionsForBusiness } from "@/lib/services/feature-permission";
-import { listPlans } from "@/lib/services/plan";
+import { getBusinessById } from "@/lib/services/business/business-management";
+import { getSubscriptionDetailForSuperAdmin } from "@/lib/services/subscription/subscription-admin";
+import { getFeaturePermissionsForBusiness } from "@/lib/services/business/feature-permission";
+import { listPlans } from "@/lib/services/business/plan";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { formatDate } from "@/lib/utils/date";

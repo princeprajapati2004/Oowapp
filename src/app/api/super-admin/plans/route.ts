@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { requireSuperAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { listPlans, createPlan } from "@/lib/services/plan";
+import { requireSuperAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { listPlans, createPlan } from "@/lib/services/business/plan";
 import { planSchema } from "@/lib/validation/plan";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
 
 export async function GET() {
   try {

@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { db } from "@/lib/db";
-import { updateShopSettings } from "@/lib/services/shop";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { db } from "@/lib/database/db";
+import { updateShopSettings } from "@/lib/services/business/shop";
 import { onboardingProfileSchema } from "@/lib/validation/onboarding";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
 
 export async function GET() {
   try {

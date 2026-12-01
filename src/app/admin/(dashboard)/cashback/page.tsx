@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { listCashbackCampaigns } from "@/lib/services/cashback-campaign";
-import { getShopById } from "@/lib/services/shop";
+import { getAdminSession } from "@/lib/middleware/session";
+import { listCashbackCampaigns } from "@/lib/services/pricing/cashback-campaign";
+import { getShopById } from "@/lib/services/business/shop";
 import { serializeCashbackCampaigns } from "@/lib/serialize";
 import { CashbackManager } from "@/components/admin/cashback-manager";
 

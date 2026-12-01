@@ -27,7 +27,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { api, ApiError } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
-import type { listCashbackCampaigns } from "@/lib/services/cashback-campaign";
+import type { listCashbackCampaigns } from "@/lib/services/pricing/cashback-campaign";
 import type { serializeCashbackCampaigns } from "@/lib/serialize";
 
 type CampaignRow = ReturnType<

@@ -16,7 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { ORDER_STATUSES, PAYMENT_STATUSES, STATUS_LABELS, PAYMENT_LABELS } from "@/lib/order-status";
+import { ORDER_STATUSES, PAYMENT_STATUSES, STATUS_LABELS, PAYMENT_LABELS } from "@/lib/status/order-status";
 
 export type OrderFilters = {
   search: string;

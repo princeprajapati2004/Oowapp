@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { getCustomerSession } from "@/lib/customer-session";
-import { handleApiError } from "@/lib/api-utils";
+import { getCustomerSession } from "@/lib/middleware/customer-session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { MAX_IMAGE_SIZE, sniffImageType, uploadImageToCloudinary } from "@/lib/services/image-upload";
 
 // Customer-scoped return-evidence upload — a separate route from the

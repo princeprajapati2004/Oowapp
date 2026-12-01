@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { listNotifications } from "@/lib/services/notification";
+import { getAdminSession } from "@/lib/middleware/session";
+import { listNotifications } from "@/lib/services/notifications/notification";
 import { NotificationCenter } from "@/components/admin/notification-center";
 
 export default async function NotificationsPage() {

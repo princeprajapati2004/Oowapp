@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError, NotFoundError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError, NotFoundError } from "@/lib/middleware/api-utils";
 import { scheduleDowngradeSchema } from "@/lib/validation/subscription-checkout";
-import { getUsageSnapshot } from "@/lib/services/subscription-limits";
-import { scheduleDowngrade, cancelScheduledDowngrade } from "@/lib/services/subscription-billing";
-import { changePlan } from "@/lib/services/subscription-admin";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { db } from "@/lib/db";
+import { getUsageSnapshot } from "@/lib/services/subscription/subscription-limits";
+import { scheduleDowngrade, cancelScheduledDowngrade } from "@/lib/services/subscription/subscription-billing";
+import { changePlan } from "@/lib/services/subscription/subscription-admin";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { db } from "@/lib/database/db";
 import type { LimitKey } from "@/generated/prisma/client";
 
 // Downgrade is only ever applied immediately when current usage already fits every

@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { printerUpdateSchema } from "@/lib/validation/printer";
-import { updatePrinter, deletePrinter } from "@/lib/services/printer";
+import { updatePrinter, deletePrinter } from "@/lib/services/print/printer";
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {

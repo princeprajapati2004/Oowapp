@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { db } from "@/lib/db";
-import { handleApiError, NotFoundError } from "@/lib/api-utils";
-import { ForbiddenError } from "@/lib/session";
-import { checkRateLimit } from "@/lib/rate-limit";
-import { getNextStatuses, deriveOrderType } from "@/lib/order-status";
-import { getPrepTimeSettings, calculatePrepEstimate } from "@/lib/services/prep-time";
-import { getActiveDisplayByToken } from "@/lib/services/display";
+import { db } from "@/lib/database/db";
+import { handleApiError, NotFoundError } from "@/lib/middleware/api-utils";
+import { ForbiddenError } from "@/lib/middleware/session";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
+import { getNextStatuses, deriveOrderType } from "@/lib/status/order-status";
+import { getPrepTimeSettings, calculatePrepEstimate } from "@/lib/services/display/prep-time";
+import { getActiveDisplayByToken } from "@/lib/services/display/display";
 import { publishOrderEvent, toOrderEvent } from "@/lib/server/order-events";
-import { createNotification } from "@/lib/services/notification";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
+import { createNotification } from "@/lib/services/notifications/notification";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
 import type { Prisma } from "@/generated/prisma/client";
 
 /**

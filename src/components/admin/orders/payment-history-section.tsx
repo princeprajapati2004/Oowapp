@@ -1,6 +1,6 @@
 import { History } from "lucide-react";
 import { formatCurrency } from "@/lib/utils/currency";
-import { paymentMethodLabel } from "@/lib/order-status";
+import { paymentMethodLabel } from "@/lib/status/order-status";
 import type { PaymentRecordPayload } from "@/lib/server/order-events";
 
 /**

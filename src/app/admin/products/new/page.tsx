@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { listCategories } from "@/lib/services/category";
-import { getShopById } from "@/lib/services/shop";
-import { getOrCreateItemSettings } from "@/lib/services/item-settings";
-import { listPartiesForPicker } from "@/lib/services/party";
+import { getAdminSession } from "@/lib/middleware/session";
+import { listCategories } from "@/lib/services/catalog/category";
+import { getShopById } from "@/lib/services/business/shop";
+import { getOrCreateItemSettings } from "@/lib/services/catalog/item-settings";
+import { listPartiesForPicker } from "@/lib/services/purchasing/party";
 import { ProductFormPage } from "@/components/admin/product-form-page";
 
 export default async function NewProductPage() {

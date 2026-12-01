@@ -1,11 +1,11 @@
 import { notFound, redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { db } from "@/lib/db";
-import { mergeSessionItems, computeSessionBill } from "@/lib/services/table-session";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { db } from "@/lib/database/db";
+import { mergeSessionItems, computeSessionBill } from "@/lib/services/orders/table-session";
 import { SessionBill } from "@/components/admin/session-bill";
 import type { BillOrderData } from "@/lib/hooks/use-bill-actions";
-import type { OrderStatus } from "@/lib/order-status";
+import type { OrderStatus } from "@/lib/status/order-status";
 
 // A table session isn't an Order — it has no bill/payment-status fields of
 // its own (see TableSession in schema.prisma) — so this maps its

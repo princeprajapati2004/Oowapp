@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { EmptyState } from "@/components/shared/empty-state";
 import { api, ApiError } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
-import type { listOwnerReviews, getShopRatingSummary } from "@/lib/services/review";
+import type { listOwnerReviews, getShopRatingSummary } from "@/lib/services/loyalty/review";
 
 type ReviewRow = Awaited<ReturnType<typeof listOwnerReviews>>[number];
 type RatingSummary = Awaited<ReturnType<typeof getShopRatingSummary>>;

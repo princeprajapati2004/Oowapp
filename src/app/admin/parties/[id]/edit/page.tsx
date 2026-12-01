@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getParty } from "@/lib/services/party";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getParty } from "@/lib/services/purchasing/party";
 import { PartyFormPage } from "@/components/admin/party-form-page";
 
 export default async function EditPartyPage({ params }: { params: Promise<{ id: string }> }) {

@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { db } from "@/lib/db";
+import { getAdminSession } from "@/lib/middleware/session";
+import { db } from "@/lib/database/db";
 import { OnboardingFlow } from "@/components/admin/onboarding-flow";
-import { CURRENCIES, type Currency } from "@/lib/currencies";
+import { CURRENCIES, type Currency } from "@/lib/config/currencies";
 
 function toCurrency(value: string): Currency {
   return (CURRENCIES as readonly string[]).includes(value) ? (value as Currency) : "INR";

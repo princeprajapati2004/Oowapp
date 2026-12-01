@@ -1,18 +1,18 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { db } from "@/lib/db";
-import { handleApiError } from "@/lib/api-utils";
-import { calculateBill } from "@/lib/services/billing";
-import { requireStaffRole } from "@/lib/staff-session";
-import { resolveOrCreateSession } from "@/lib/services/table-session";
-import { nextBillNumber } from "@/lib/services/bill-number";
+import { db } from "@/lib/database/db";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { calculateBill } from "@/lib/services/orders/billing";
+import { requireStaffRole } from "@/lib/middleware/staff-session";
+import { resolveOrCreateSession } from "@/lib/services/orders/table-session";
+import { nextBillNumber } from "@/lib/services/orders/bill-number";
 import { publishOrderEvent, toOrderEvent } from "@/lib/server/order-events";
-import { sendNewOrderNotification } from "@/lib/services/push";
-import { resolveOrderItems } from "@/lib/services/order-items";
-import { getOrCreateItemSettings } from "@/lib/services/item-settings";
-import { decrementStockForSale } from "@/lib/services/stock";
-import { checkRateLimit } from "@/lib/rate-limit";
-import { recordFeatureUsage } from "@/lib/services/subscription-usage";
+import { sendNewOrderNotification } from "@/lib/services/notifications/push";
+import { resolveOrderItems } from "@/lib/services/orders/order-items";
+import { getOrCreateItemSettings } from "@/lib/services/catalog/item-settings";
+import { decrementStockForSale } from "@/lib/services/inventory/stock";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
+import { recordFeatureUsage } from "@/lib/services/subscription/subscription-usage";
 import type { Prisma } from "@/generated/prisma/client";
 
 const orderItemSchema = z.object({

@@ -33,13 +33,13 @@ import { AddItemsPanel } from "@/components/admin/add-items-panel";
 import { ScanItemsPanel } from "@/components/admin/scan-items-panel";
 import { CustomerPickerPanel, type CustomerSelection } from "@/components/admin/customer-picker-panel";
 import { api, ApiError } from "@/lib/api-client";
-import { calculateBill } from "@/lib/services/billing";
-import { applyOffer } from "@/lib/services/pricing";
-import { buildOrderMessage, buildWhatsAppUrl } from "@/lib/services/whatsapp";
+import { calculateBill } from "@/lib/services/orders/billing";
+import { applyOffer } from "@/lib/services/pricing/pricing";
+import { buildOrderMessage, buildWhatsAppUrl } from "@/lib/services/notifications/whatsapp";
 import { formatCurrency } from "@/lib/utils/currency";
 import { cn } from "@/lib/utils";
 import { readLocalStore, writeLocalStore, clearLocalStore } from "@/lib/utils/local-store";
-import type { TableBoardEntry } from "@/lib/services/table-session";
+import type { TableBoardEntry } from "@/lib/services/orders/table-session";
 import {
   type Product,
   type CartItem,

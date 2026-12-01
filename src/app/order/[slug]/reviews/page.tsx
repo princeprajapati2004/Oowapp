@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import { getPublicShopBundle } from "@/lib/services/shop";
-import { db } from "@/lib/db";
-import { getShopRatingSummary, listShopReviews } from "@/lib/services/review";
+import { getPublicShopBundle } from "@/lib/services/business/shop";
+import { db } from "@/lib/database/db";
+import { getShopRatingSummary, listShopReviews } from "@/lib/services/loyalty/review";
 import { StoreReviews } from "@/components/customer/store-reviews";
 
 export default async function StoreReviewsPage({

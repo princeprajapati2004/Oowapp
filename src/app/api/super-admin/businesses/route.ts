@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireSuperAdminSession } from "@/lib/session";
-import { PlatformAnalyticsService } from "@/lib/services/platform-analytics";
-import { handleApiError } from "@/lib/api-utils";
+import { requireSuperAdminSession } from "@/lib/middleware/session";
+import { PlatformAnalyticsService } from "@/lib/services/analytics/platform-analytics";
+import { handleApiError } from "@/lib/middleware/api-utils";
 
 export async function GET(request: Request) {
   try {

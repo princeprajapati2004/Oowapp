@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getSuperAdminSession } from "@/lib/session";
+import { getSuperAdminSession } from "@/lib/middleware/session";
 import { SuperAdminLoginForm } from "./super-admin-login-form";
 
 export default async function SuperAdminLoginPage() {

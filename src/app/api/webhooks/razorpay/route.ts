@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
-import { verifyWebhookSignature } from "@/lib/services/razorpay";
-import { activateFromWebhook, markTransactionFailed } from "@/lib/services/subscription-checkout";
-import { recordRecurringCharge, updateMandateStatus } from "@/lib/services/subscription-autopay";
-import { notifyAdminShops } from "@/lib/services/notification";
-import { sendEmail } from "@/lib/services/email";
-import { buildSubscriptionReceiptTemplate } from "@/lib/services/email-templates";
+import { verifyWebhookSignature } from "@/lib/services/payment/razorpay";
+import { activateFromWebhook, markTransactionFailed } from "@/lib/services/subscription/subscription-checkout";
+import { recordRecurringCharge, updateMandateStatus } from "@/lib/services/subscription/subscription-autopay";
+import { notifyAdminShops } from "@/lib/services/notifications/notification";
+import { sendEmail } from "@/lib/services/notifications/email";
+import { buildSubscriptionReceiptTemplate } from "@/lib/services/notifications/email-templates";
 import { formatCurrency } from "@/lib/utils/currency";
-import { handleApiError } from "@/lib/api-utils";
-import { db } from "@/lib/db";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { db } from "@/lib/database/db";
 
 interface RazorpayWebhookPayload {
   event: string;

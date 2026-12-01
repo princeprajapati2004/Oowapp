@@ -19,9 +19,9 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { api, ApiError } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
-import { calculateBill, type BillTax } from "@/lib/services/billing";
+import { calculateBill, type BillTax } from "@/lib/services/orders/billing";
 import type { Category } from "@/generated/prisma/client";
-import type { listTaxes } from "@/lib/services/tax";
+import type { listTaxes } from "@/lib/services/pricing/tax";
 import type { serializeTaxes } from "@/lib/serialize";
 
 type TaxRow = ReturnType<typeof serializeTaxes<Awaited<ReturnType<typeof listTaxes>>[number]>>[number];

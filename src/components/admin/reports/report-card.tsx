@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import type { ReportCatalogEntry } from "@/lib/reports-catalog";
+import type { ReportCatalogEntry } from "@/lib/config/reports-catalog";
 
 export function ReportCard({ report }: { report: ReportCatalogEntry }) {
   const Icon = report.icon;

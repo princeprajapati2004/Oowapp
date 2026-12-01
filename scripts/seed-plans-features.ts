@@ -7,7 +7,7 @@
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, type LimitKey } from "../src/generated/prisma/client";
-import { PLAN_CATALOG, FEATURE_CATALOG, DEFAULT_PLAN_FEATURES, PLAN_LIMIT_CATALOG } from "../src/lib/plans-features-catalog";
+import { PLAN_CATALOG, FEATURE_CATALOG, DEFAULT_PLAN_FEATURES, PLAN_LIMIT_CATALOG } from "../src/lib/config/plans-features-catalog";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
 const db = new PrismaClient({ adapter });

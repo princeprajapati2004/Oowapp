@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { db } from "@/lib/db";
+import { db } from "@/lib/database/db";
 import type { Prisma } from "@/generated/prisma/client";
-import { getCustomerSession } from "@/lib/customer-session";
-import { handleApiError, NotFoundError, ConflictError } from "@/lib/api-utils";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { releaseReturnQuantity } from "@/lib/services/return-reservation";
-import { RETURN_DETAIL_INCLUDE, toCustomerReturnDetailPayload } from "@/lib/services/return-request";
+import { getCustomerSession } from "@/lib/middleware/customer-session";
+import { handleApiError, NotFoundError, ConflictError } from "@/lib/middleware/api-utils";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { releaseReturnQuantity } from "@/lib/services/returns/return-reservation";
+import { RETURN_DETAIL_INCLUDE, toCustomerReturnDetailPayload } from "@/lib/services/returns/return-request";
 import { publishOrderEvent, toReturnEvent } from "@/lib/server/order-events";
-import { RETURN_VALID_PRIOR_STATUS } from "@/lib/return-status";
+import { RETURN_VALID_PRIOR_STATUS } from "@/lib/status/return-status";
 
 const patchSchema = z.object({ action: z.literal("cancel") });
 

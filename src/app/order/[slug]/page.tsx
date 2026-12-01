@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
-import { getPublicShopBundle } from "@/lib/services/shop";
+import { getPublicShopBundle } from "@/lib/services/business/shop";
 import { serializeProducts } from "@/lib/serialize";
-import { resolveCustomerIdentity, resolveActiveTableSession } from "@/lib/services/customer-order-session";
-import { getShopRatingSummary } from "@/lib/services/review";
-import { db } from "@/lib/db";
+import { resolveCustomerIdentity, resolveActiveTableSession } from "@/lib/services/orders/customer-order-session";
+import { getShopRatingSummary } from "@/lib/services/loyalty/review";
+import { db } from "@/lib/database/db";
 import { CustomerMenu } from "@/components/customer/customer-menu";
 import type { CustomerProduct } from "@/lib/types/customer";
 

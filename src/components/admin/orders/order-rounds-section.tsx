@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Layers } from "lucide-react";
 import { api } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
-import { deriveOrderSource } from "@/lib/order-status";
+import { deriveOrderSource } from "@/lib/status/order-status";
 
 type SessionOrder = {
   id: string;

@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { cookies } from "next/headers";
-import { db } from "@/lib/db";
-import { handleApiError } from "@/lib/api-utils";
-import { verifyPassword } from "@/lib/auth";
-import { signStaffSession, STAFF_SESSION_COOKIE, STAFF_SESSION_DURATION_SECONDS } from "@/lib/staff-auth";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { db } from "@/lib/database/db";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { verifyPassword } from "@/lib/middleware/auth";
+import { signStaffSession, STAFF_SESSION_COOKIE, STAFF_SESSION_DURATION_SECONDS } from "@/lib/middleware/staff-auth";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
 
 const loginSchema = z.object({
   shopSlug: z.string().trim().min(1),

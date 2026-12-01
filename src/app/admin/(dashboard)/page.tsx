@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { getDashboardAnalytics, type DashboardData } from "@/lib/services/analytics";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { getDashboardAnalytics, type DashboardData } from "@/lib/services/analytics/analytics";
 import { resolveDateRange, todayISTDateString } from "@/lib/utils/date-range";
-import { db } from "@/lib/db";
+import { db } from "@/lib/database/db";
 import { DashboardClient } from "@/components/admin/dashboard/dashboard-client";
 import { LiveTableStats } from "@/components/admin/dashboard/live-table-stats";
 

@@ -4,7 +4,7 @@ import { Minus, Plus } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/lib/utils/currency";
-import { computeReturnableQuantity } from "@/lib/services/return-eligibility";
+import { computeReturnableQuantity } from "@/lib/services/returns/return-eligibility";
 
 export type ReturnPickerItem = {
   id: string;

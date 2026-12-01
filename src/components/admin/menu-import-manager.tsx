@@ -30,7 +30,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { EmptyState } from "@/components/shared/empty-state";
 import { MenuImagePicker } from "@/components/admin/menu-image-picker";
 import { api } from "@/lib/api-client";
-import { isFoodBusiness, type BusinessType } from "@/lib/business-types";
+import { isFoodBusiness, type BusinessType } from "@/lib/config/business-types";
 import { formatCurrency } from "@/lib/utils/currency";
 import { cn } from "@/lib/utils";
 import type { Category } from "@/generated/prisma/client";

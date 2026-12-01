@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { listPartiesWithBalances } from "@/lib/services/party";
-import { getShopById } from "@/lib/services/shop";
+import { getAdminSession } from "@/lib/middleware/session";
+import { listPartiesWithBalances } from "@/lib/services/purchasing/party";
+import { getShopById } from "@/lib/services/business/shop";
 import { PartiesManager } from "@/components/admin/parties-manager";
 
 export default async function PartiesPage() {

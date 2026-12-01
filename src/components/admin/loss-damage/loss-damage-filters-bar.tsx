@@ -10,7 +10,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from "@/components/ui/sheet";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { LOSS_DAMAGE_TYPES, LOSS_DAMAGE_TYPE_LABELS } from "@/lib/loss-damage-status";
+import { LOSS_DAMAGE_TYPES, LOSS_DAMAGE_TYPE_LABELS } from "@/lib/status/loss-damage-status";
 
 export type LossDamageFilters = {
   search: string;

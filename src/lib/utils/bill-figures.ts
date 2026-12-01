@@ -1,4 +1,4 @@
-import { deriveOrderType } from "@/lib/order-status";
+import { deriveOrderType } from "@/lib/status/order-status";
 
 // Structural, not imported from use-bill-actions.ts — that file imports
 // deriveBillFigures/isOrderPaid from here, so importing BillOrderData back

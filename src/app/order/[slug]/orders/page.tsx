@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import { getPublicShopBundle } from "@/lib/services/shop";
-import { getCustomerSession } from "@/lib/customer-session";
-import { db } from "@/lib/db";
+import { getPublicShopBundle } from "@/lib/services/business/shop";
+import { getCustomerSession } from "@/lib/middleware/customer-session";
+import { db } from "@/lib/database/db";
 import { OrderHistory } from "@/components/customer/order-history";
 
 export default async function OrderHistoryPage({

@@ -1,16 +1,16 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { ForbiddenError } from "@/lib/session";
-import { requireShopActor, actorAuditFields, type ShopActor } from "@/lib/shop-actor";
-import { handleApiError } from "@/lib/api-utils";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
+import { ForbiddenError } from "@/lib/middleware/session";
+import { requireShopActor, actorAuditFields, type ShopActor } from "@/lib/middleware/shop-actor";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
 import {
   createLossDamageRecord,
   searchLossDamageRecords,
   getLossDamageSummary,
   toLossDamagePayload,
-} from "@/lib/services/loss-damage";
-import { LOSS_DAMAGE_TYPES, DAMAGE_TYPES } from "@/lib/loss-damage-status";
+} from "@/lib/services/inventory/loss-damage";
+import { LOSS_DAMAGE_TYPES, DAMAGE_TYPES } from "@/lib/status/loss-damage-status";
 import type { StaffRole } from "@/generated/prisma/client";
 
 // Inventory/cost-affecting, same posture as return money-actions —

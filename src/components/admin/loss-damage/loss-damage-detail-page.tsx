@@ -9,10 +9,10 @@ import {
   deriveLossDamageNumber,
   type LossDamageType,
   type DamageType,
-} from "@/lib/loss-damage-status";
-import { deriveReturnNumber } from "@/lib/return-status";
+} from "@/lib/status/loss-damage-status";
+import { deriveReturnNumber } from "@/lib/status/return-status";
 import { cn } from "@/lib/utils";
-import type { LossDamagePayload } from "@/lib/services/loss-damage";
+import type { LossDamagePayload } from "@/lib/services/inventory/loss-damage";
 
 export function LossDamageDetailPage({ record, currency }: { record: LossDamagePayload; currency: string }) {
   const type = record.type as LossDamageType;

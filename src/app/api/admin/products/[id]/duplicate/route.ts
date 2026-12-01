@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { duplicateProduct } from "@/lib/services/product";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { duplicateProduct } from "@/lib/services/catalog/product";
 
 export async function POST(
   _request: Request,

@@ -1,5 +1,5 @@
-import { requireAdminSession } from "@/lib/session";
-import { isFeatureEnabled } from "@/lib/services/feature-permission";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { isFeatureEnabled } from "@/lib/services/business/feature-permission";
 import { FeatureLock } from "@/components/admin/feature-lock";
 
 /**

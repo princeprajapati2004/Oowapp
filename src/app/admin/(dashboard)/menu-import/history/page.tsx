@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, History } from "lucide-react";
-import { getAdminSession } from "@/lib/session";
-import { listMenuImports } from "@/lib/services/menu-import";
+import { getAdminSession } from "@/lib/middleware/session";
+import { listMenuImports } from "@/lib/services/catalog/menu-import";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";

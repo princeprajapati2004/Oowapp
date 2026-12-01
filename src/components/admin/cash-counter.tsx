@@ -32,8 +32,8 @@ import {
   deriveOrderType,
   type OrderStatus,
   type PaymentStatus,
-} from "@/lib/order-status";
-import { getPayableTotal } from "@/lib/services/billing";
+} from "@/lib/status/order-status";
+import { getPayableTotal } from "@/lib/services/orders/billing";
 import { OrderPaymentModal } from "@/components/admin/orders/order-payment-modal";
 import type { AdminOrderEventOrder } from "@/lib/server/order-events";
 

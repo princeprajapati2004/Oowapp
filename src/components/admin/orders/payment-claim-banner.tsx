@@ -1,7 +1,7 @@
 import { CircleAlert, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/lib/utils/currency";
-import { paymentMethodLabel } from "@/lib/order-status";
+import { paymentMethodLabel } from "@/lib/status/order-status";
 
 /**
  * Customer said "I've paid" (cash or UPI) on their own order-tracking page —

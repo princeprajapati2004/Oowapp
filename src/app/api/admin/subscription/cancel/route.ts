@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError, NotFoundError } from "@/lib/api-utils";
-import { scheduleDowngrade } from "@/lib/services/subscription-billing";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { db } from "@/lib/db";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError, NotFoundError } from "@/lib/middleware/api-utils";
+import { scheduleDowngrade } from "@/lib/services/subscription/subscription-billing";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { db } from "@/lib/database/db";
 
 // "Cancel Subscription" = schedule a downgrade to the internal FREE/trial plan at the
 // end of the current billing period — never immediate, never deletes data. The owner

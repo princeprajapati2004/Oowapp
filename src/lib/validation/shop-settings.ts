@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { BUSINESS_TYPES } from "@/lib/business-types";
-import { CURRENCIES } from "@/lib/currencies";
+import { BUSINESS_TYPES } from "@/lib/config/business-types";
+import { CURRENCIES } from "@/lib/config/currencies";
 import { PRINT_FORMATS, type PrintFormat } from "@/lib/types/print";
 
 const PRINT_FORMAT_VALUES = PRINT_FORMATS.map((f) => f.value) as [PrintFormat, ...PrintFormat[]];

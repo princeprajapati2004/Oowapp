@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { partyPaymentSchema } from "@/lib/validation/party";
-import { createPartyPayment, settlePartyPayment } from "@/lib/services/party";
+import { createPartyPayment, settlePartyPayment } from "@/lib/services/purchasing/party";
 
 export async function POST(
   request: Request,

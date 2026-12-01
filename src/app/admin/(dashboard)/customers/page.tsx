@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { listCustomerAccounts } from "@/lib/services/wallet";
-import { getShopById } from "@/lib/services/shop";
+import { getAdminSession } from "@/lib/middleware/session";
+import { listCustomerAccounts } from "@/lib/services/payment/wallet";
+import { getShopById } from "@/lib/services/business/shop";
 import { serializeCustomerAccounts } from "@/lib/serialize";
 import { CustomerAccountsManager } from "@/components/admin/customer-accounts-manager";
 

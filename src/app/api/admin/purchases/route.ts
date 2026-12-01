@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { purchaseSchema } from "@/lib/validation/purchase";
-import { createPurchase, listPurchases, type PurchaseListFilters } from "@/lib/services/purchase";
+import { createPurchase, listPurchases, type PurchaseListFilters } from "@/lib/services/purchasing/purchase";
 
 export async function GET(request: Request) {
   try {

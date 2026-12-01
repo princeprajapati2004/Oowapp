@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { searchExpenses, getExpenseQuickTotals } from "@/lib/services/expense";
-import { listPartiesForPicker } from "@/lib/services/party";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { searchExpenses, getExpenseQuickTotals } from "@/lib/services/purchasing/expense";
+import { listPartiesForPicker } from "@/lib/services/purchasing/party";
 import { presetToDateStrings } from "@/lib/utils/date-range";
 import { ExpensesManager } from "@/components/admin/expenses-manager";
 import { resolveDateRange } from "@/lib/utils/date-range";

@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { getSubscriptionSummaryForBusiness } from "@/lib/services/subscription";
-import { resolveFeatures } from "@/lib/services/feature-permission";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { getSubscriptionSummaryForBusiness } from "@/lib/services/subscription/subscription";
+import { resolveFeatures } from "@/lib/services/business/feature-permission";
 
 export async function GET() {
   try {

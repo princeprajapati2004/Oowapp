@@ -1,5 +1,5 @@
-import { handleApiError } from "@/lib/api-utils";
-import { requireStaffRole } from "@/lib/staff-session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { requireStaffRole } from "@/lib/middleware/staff-session";
 import { createOrderEventStream } from "@/lib/server/order-events";
 
 export const runtime = "nodejs";

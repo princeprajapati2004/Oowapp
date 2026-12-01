@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { ClipboardList } from "lucide-react";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
 import { EmptyState } from "@/components/shared/empty-state";
 import { CreateOrderPage } from "@/components/admin/create-order-page";
 

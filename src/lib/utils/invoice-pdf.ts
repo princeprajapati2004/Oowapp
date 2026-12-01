@@ -1,5 +1,5 @@
 import { formatCurrency } from "@/lib/utils/currency";
-import type { BillTotals, BillCharge } from "@/lib/services/billing";
+import type { BillTotals, BillCharge } from "@/lib/services/orders/billing";
 
 export interface InvoicePdfShop {
   businessName: string;

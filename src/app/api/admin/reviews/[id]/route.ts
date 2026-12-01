@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { respondToReview, setReviewStatus } from "@/lib/services/review";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { respondToReview, setReviewStatus } from "@/lib/services/loyalty/review";
 
 const updateReviewActionSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("respond"), response: z.string().trim().max(500) }),

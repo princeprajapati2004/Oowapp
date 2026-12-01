@@ -29,9 +29,9 @@ import {
   type ReturnReason,
   type RefundMethod,
   type ReturnItemCondition,
-} from "@/lib/return-status";
-import { deriveLossDamageNumber } from "@/lib/loss-damage-status";
-import type { ReturnDetailPayload } from "@/lib/services/return-request";
+} from "@/lib/status/return-status";
+import { deriveLossDamageNumber } from "@/lib/status/loss-damage-status";
+import type { ReturnDetailPayload } from "@/lib/services/returns/return-request";
 import { ReturnTimeline } from "./return-timeline";
 
 export function ReturnDetailPage({ initial, currency }: { initial: ReturnDetailPayload; currency: string }) {

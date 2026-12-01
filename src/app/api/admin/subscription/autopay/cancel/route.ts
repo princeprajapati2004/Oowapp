@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { cancelAutoPay } from "@/lib/services/subscription-autopay";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { cancelAutoPay } from "@/lib/services/subscription/subscription-autopay";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
 
 const cancelAutoPaySchema = z.object({
   mandateId: z.string().trim().min(1),

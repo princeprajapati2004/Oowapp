@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { listPartyPricesForProduct, setPartyPrice } from "@/lib/services/party-pricing";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { listPartyPricesForProduct, setPartyPrice } from "@/lib/services/purchasing/party-pricing";
 import { partyPriceSchema } from "@/lib/validation/party-pricing";
 
 export async function GET(

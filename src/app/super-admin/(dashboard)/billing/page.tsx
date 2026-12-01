@@ -1,6 +1,6 @@
-import { listSubscriptionCoupons } from "@/lib/services/subscription-coupon";
-import { listSubscriptionTransactions } from "@/lib/services/subscription-transaction-admin";
-import { getSubscriptionTaxConfig } from "@/lib/services/subscription-tax";
+import { listSubscriptionCoupons } from "@/lib/services/subscription/subscription-coupon";
+import { listSubscriptionTransactions } from "@/lib/services/subscription/subscription-transaction-admin";
+import { getSubscriptionTaxConfig } from "@/lib/services/subscription/subscription-tax";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { CouponManager } from "@/components/super-admin/coupon-manager";
 import { TaxSettingsForm } from "@/components/super-admin/tax-settings-form";

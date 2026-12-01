@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { db } from "@/lib/db";
-import { handleApiError } from "@/lib/api-utils";
-import { sendVerificationOtp, canResendOtp } from "@/lib/services/email-otp";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { db } from "@/lib/database/db";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { sendVerificationOtp, canResendOtp } from "@/lib/services/notifications/email-otp";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
 
 // Resends the registration (step-1 email verification) code — see
 // /verify-email. Login codes are resent via /api/auth/send-login-otp

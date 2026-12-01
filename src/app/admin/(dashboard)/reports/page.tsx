@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { REPORTS_CATALOG, type ReportCatalogEntry } from "@/lib/reports-catalog";
+import { getAdminSession } from "@/lib/middleware/session";
+import { REPORTS_CATALOG, type ReportCatalogEntry } from "@/lib/config/reports-catalog";
 import { ReportCard } from "@/components/admin/reports/report-card";
 
 const GROUP_ORDER: ReportCatalogEntry["group"][] = ["Sales & Purchases", "Finance", "Inventory", "Parties", "Marketing", "Operations"];

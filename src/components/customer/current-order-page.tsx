@@ -39,11 +39,11 @@ import { ItemStatusBadge, sessionItemStatus } from "@/components/customer/item-s
 import { tableSessionKey } from "@/components/customer/customer-menu";
 import { formatCurrency } from "@/lib/utils/currency";
 import { generateInvoicePdf } from "@/lib/utils/invoice-pdf";
-import { calculateBill, mergeLineItems, type BillLineItem } from "@/lib/services/billing";
-import { buildOrderMessage, buildIncrementalOrderMessage, buildWhatsAppUrl } from "@/lib/services/whatsapp";
+import { calculateBill, mergeLineItems, type BillLineItem } from "@/lib/services/orders/billing";
+import { buildOrderMessage, buildIncrementalOrderMessage, buildWhatsAppUrl } from "@/lib/services/notifications/whatsapp";
 import { buildCheckoutSchema, type CheckoutInput } from "@/lib/validation/checkout";
 import { api, ApiError } from "@/lib/api-client";
-import { addStoredOrder } from "@/lib/order-history-storage";
+import { addStoredOrder } from "@/lib/utils/order-history-storage";
 import { useCart } from "@/lib/hooks/use-cart";
 import { useTableSession } from "@/lib/hooks/use-table-session";
 import { cn } from "@/lib/utils";

@@ -8,9 +8,9 @@ import { ReturnItemPicker } from "@/components/shared/return-item-picker";
 import { ReturnReasonFields } from "@/components/shared/return-reason-fields";
 import { api, ApiError } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
-import type { ReturnReason } from "@/lib/return-status";
+import type { ReturnReason } from "@/lib/status/return-status";
 import type { OrderEventItem } from "@/lib/server/order-events";
-import type { CustomerReturnDetailPayload } from "@/lib/services/return-request";
+import type { CustomerReturnDetailPayload } from "@/lib/services/returns/return-request";
 
 // Client-side estimate only, for display while picking items — never
 // trusted as the real amount. The server recomputes it authoritatively.

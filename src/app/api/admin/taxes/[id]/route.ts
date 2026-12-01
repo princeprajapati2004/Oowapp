@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { taxSchema } from "@/lib/validation/tax";
-import { updateTax, deleteTax } from "@/lib/services/tax";
+import { updateTax, deleteTax } from "@/lib/services/pricing/tax";
 
 export async function PATCH(
   request: Request,

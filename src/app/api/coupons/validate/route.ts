@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { handleApiError, NotFoundError, InvalidCouponError } from "@/lib/api-utils";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { db } from "@/lib/database/db";
+import { handleApiError, NotFoundError, InvalidCouponError } from "@/lib/middleware/api-utils";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
 import { validateCouponSchema } from "@/lib/validation/coupon";
-import { previewCoupon } from "@/lib/services/coupon";
-import { resolveOrderItems } from "@/lib/services/order-items";
-import { getCustomerSession } from "@/lib/customer-session";
+import { previewCoupon } from "@/lib/services/pricing/coupon";
+import { resolveOrderItems } from "@/lib/services/orders/order-items";
+import { getCustomerSession } from "@/lib/middleware/customer-session";
 
 // Read-only preview for the "Apply" button — never claims coupon usage. The
 // real, atomic claim only happens inside POST /api/orders's transaction, at

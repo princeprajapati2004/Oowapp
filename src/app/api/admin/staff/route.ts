@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireAdminSession } from "@/lib/session";
-import { assertFeatureEnabled } from "@/lib/services/feature-permission";
-import { checkSubscriptionLimit, assertLimitNotExceededInTx } from "@/lib/services/subscription-limits";
-import { recordFeatureUsage } from "@/lib/services/subscription-usage";
-import { handleApiError } from "@/lib/api-utils";
-import { hashPassword } from "@/lib/auth";
-import { db } from "@/lib/db";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { assertFeatureEnabled } from "@/lib/services/business/feature-permission";
+import { checkSubscriptionLimit, assertLimitNotExceededInTx } from "@/lib/services/subscription/subscription-limits";
+import { recordFeatureUsage } from "@/lib/services/subscription/subscription-usage";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { hashPassword } from "@/lib/middleware/auth";
+import { db } from "@/lib/database/db";
 import type { Prisma } from "@/generated/prisma/client";
 
 const createStaffSchema = z.object({

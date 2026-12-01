@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { cashbackCampaignSchema } from "@/lib/validation/cashback-campaign";
-import { updateCashbackCampaign, deleteCashbackCampaign } from "@/lib/services/cashback-campaign";
+import { updateCashbackCampaign, deleteCashbackCampaign } from "@/lib/services/pricing/cashback-campaign";
 import { serializeCashbackCampaign } from "@/lib/serialize";
 
 export async function PATCH(

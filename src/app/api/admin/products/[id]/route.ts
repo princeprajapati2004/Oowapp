@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { productPatchSchema } from "@/lib/validation/product";
-import { updateProduct, deleteProduct } from "@/lib/services/product";
+import { updateProduct, deleteProduct } from "@/lib/services/catalog/product";
 
 export async function PATCH(
   request: Request,

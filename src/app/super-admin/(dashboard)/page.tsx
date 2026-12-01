@@ -1,5 +1,5 @@
 import { Building2, ShoppingCart, Package, AlertCircle } from "lucide-react";
-import { PlatformAnalyticsService } from "@/lib/services/platform-analytics";
+import { PlatformAnalyticsService } from "@/lib/services/analytics/platform-analytics";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { formatDistanceToNow } from "@/lib/utils/date";
 

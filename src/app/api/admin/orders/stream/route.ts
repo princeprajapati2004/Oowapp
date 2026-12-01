@@ -1,5 +1,5 @@
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { createOrderEventStream } from "@/lib/server/order-events";
 
 export const runtime = "nodejs";

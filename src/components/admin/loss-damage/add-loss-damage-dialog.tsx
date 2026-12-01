@@ -20,8 +20,8 @@ import {
   DAMAGE_TYPE_LABELS,
   type LossDamageType,
   type DamageType,
-} from "@/lib/loss-damage-status";
-import type { LossDamagePayload } from "@/lib/services/loss-damage";
+} from "@/lib/status/loss-damage-status";
+import type { LossDamagePayload } from "@/lib/services/inventory/loss-damage";
 
 type PickerProduct = { id: string; name: string; imageUrl: string | null; price: number; costPrice: number | null; stock: number | null };
 

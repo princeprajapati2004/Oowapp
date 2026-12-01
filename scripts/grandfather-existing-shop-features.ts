@@ -3,8 +3,8 @@
  * Feature/PlanFeature catalog) and BEFORE deploying any code that calls
  * assertFeatureEnabled/resolveFeatures against real traffic.
  *
- * Feature-gating enforcement (see src/lib/staff-permissions.ts... no, see
- * src/lib/services/feature-permission.ts) is being turned on for the first
+ * Feature-gating enforcement (see src/lib/middleware/staff-permissions.ts... no, see
+ * src/lib/services/business/feature-permission.ts) is being turned on for the first
  * time in this codebase. Every shop that already exists today has been using
  * Reports/Staff/Barcodes/Expenses/Delivery-tracking/Coupons freely, since
  * nothing ever enforced the Plan/Feature catalog before now. Most shops sit

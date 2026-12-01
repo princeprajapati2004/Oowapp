@@ -1,10 +1,10 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Banknote } from "lucide-react";
-import { getAdminSession } from "@/lib/session";
-import { getStaffSession } from "@/lib/staff-session";
-import { getShopById } from "@/lib/services/shop";
-import { db } from "@/lib/db";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getStaffSession } from "@/lib/middleware/staff-session";
+import { getShopById } from "@/lib/services/business/shop";
+import { db } from "@/lib/database/db";
 import { toAdminOrderEvent } from "@/lib/server/order-events";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/shared/empty-state";

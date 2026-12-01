@@ -3,7 +3,7 @@
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { RETURN_REASONS, RETURN_REASON_LABELS, type ReturnReason } from "@/lib/return-status";
+import { RETURN_REASONS, RETURN_REASON_LABELS, type ReturnReason } from "@/lib/status/return-status";
 import { EvidencePhotosInput } from "./evidence-photos-input";
 
 /** Shared reason/notes/evidence fields for both the owner and customer return-request forms. */

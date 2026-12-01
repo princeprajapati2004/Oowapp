@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { db } from "@/lib/db";
-import { handleApiError, NotFoundError } from "@/lib/api-utils";
-import { checkRateLimit } from "@/lib/rate-limit";
-import { computeSessionBill } from "@/lib/services/table-session";
-import { sendBillRequestNotification } from "@/lib/services/push";
-import { createNotification } from "@/lib/services/notification";
+import { db } from "@/lib/database/db";
+import { handleApiError, NotFoundError } from "@/lib/middleware/api-utils";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
+import { computeSessionBill } from "@/lib/services/orders/table-session";
+import { sendBillRequestNotification } from "@/lib/services/notifications/push";
+import { createNotification } from "@/lib/services/notifications/notification";
 import { publishOrderEvent, toOrderEvent, toTableSessionEvent } from "@/lib/server/order-events";
 
 const patchSchema = z.object({ action: z.literal("request_bill") });

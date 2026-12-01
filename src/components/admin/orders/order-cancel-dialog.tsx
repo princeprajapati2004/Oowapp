@@ -20,7 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { api, ApiError } from "@/lib/api-client";
-import { CANCEL_REASONS } from "@/lib/order-status";
+import { CANCEL_REASONS } from "@/lib/status/order-status";
 import type { AdminOrderEventOrder } from "@/lib/server/order-events";
 
 export function OrderCancelDialog({

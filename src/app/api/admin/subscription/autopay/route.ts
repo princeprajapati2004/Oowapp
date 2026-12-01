@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { getCurrentAutoPayMandate } from "@/lib/services/subscription-autopay";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { getCurrentAutoPayMandate } from "@/lib/services/subscription/subscription-autopay";
 
 export async function GET() {
   try {

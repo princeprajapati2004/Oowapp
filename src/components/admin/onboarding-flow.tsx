@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { CheckCircle2, Circle, ShieldCheck } from "lucide-react";
 import { onboardingProfileSchema, type OnboardingProfileInput } from "@/lib/validation/onboarding";
-import { CURRENCIES } from "@/lib/currencies";
+import { CURRENCIES } from "@/lib/config/currencies";
 import { api, ApiError } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

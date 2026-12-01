@@ -4,7 +4,7 @@ import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/lib/utils/currency";
-import { isOrderReturnEligibleForCustomer, computeReturnableQuantity } from "@/lib/services/return-eligibility";
+import { isOrderReturnEligibleForCustomer, computeReturnableQuantity } from "@/lib/services/returns/return-eligibility";
 import {
   RETURN_STATUS_LABELS,
   RETURN_STATUS_BADGE_CLASS,
@@ -12,10 +12,10 @@ import {
   deriveReturnNumber,
   type ReturnStatus,
   type ReturnReason,
-} from "@/lib/return-status";
-import type { OrderStatus } from "@/lib/order-status";
+} from "@/lib/status/return-status";
+import type { OrderStatus } from "@/lib/status/order-status";
 import type { OrderEventItem } from "@/lib/server/order-events";
-import type { CustomerReturnDetailPayload } from "@/lib/services/return-request";
+import type { CustomerReturnDetailPayload } from "@/lib/services/returns/return-request";
 import { ReturnRequestForm } from "./return-request-form";
 
 function formatDeadline(iso: string): string {

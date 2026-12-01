@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
 import { CashBankReportView } from "@/components/admin/reports/cash-bank/cash-bank-report-view";
 
 export default async function CashBankReportPage() {

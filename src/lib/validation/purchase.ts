@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PAYMENT_METHODS } from "@/lib/order-status";
+import { PAYMENT_METHODS } from "@/lib/status/order-status";
 
 const paymentMethodValues = PAYMENT_METHODS.map((m) => m.value) as [string, ...string[]];
 

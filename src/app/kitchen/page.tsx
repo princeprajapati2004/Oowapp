@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
 import { ChefHat } from "lucide-react";
-import { getStaffSession } from "@/lib/staff-session";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { db } from "@/lib/db";
+import { getStaffSession } from "@/lib/middleware/staff-session";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { db } from "@/lib/database/db";
 import { toOrderEvent } from "@/lib/server/order-events";
 import { EmptyState } from "@/components/shared/empty-state";
 import { KitchenDisplay } from "@/components/admin/kitchen-display";

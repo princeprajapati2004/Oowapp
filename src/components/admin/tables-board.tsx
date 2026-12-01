@@ -47,7 +47,7 @@ import { formatCurrency } from "@/lib/utils/currency";
 import { cn } from "@/lib/utils";
 import { useOrderEvents } from "@/lib/hooks/use-order-events";
 import type { Product, CartItem } from "@/lib/types/manual-order";
-import type { TableBoardEntry, TableManualState } from "@/lib/services/table-session";
+import type { TableBoardEntry, TableManualState } from "@/lib/services/orders/table-session";
 import type { PaymentRecordPayload } from "@/lib/server/order-events";
 
 type SessionLabel = "Preparing" | "Served" | "Awaiting payment" | "Paid";

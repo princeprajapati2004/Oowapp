@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { createCheckoutOrderSchema } from "@/lib/validation/subscription-checkout";
-import { createCheckoutOrder } from "@/lib/services/subscription-checkout";
+import { createCheckoutOrder } from "@/lib/services/subscription/subscription-checkout";
 
 export async function POST(request: Request) {
   try {

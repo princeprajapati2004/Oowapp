@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { CheckCircle2, CreditCard, MessageCircle } from "lucide-react";
 import { formatCurrency } from "@/lib/utils/currency";
-import { paymentMethodLabel } from "@/lib/order-status";
+import { paymentMethodLabel } from "@/lib/status/order-status";
 
 /**
  * Two mutually-exclusive faces: while unpaid, this is the payment-request UI

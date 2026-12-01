@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { handleApiError, NotFoundError } from "@/lib/api-utils";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { db } from "@/lib/database/db";
+import { handleApiError, NotFoundError } from "@/lib/middleware/api-utils";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
 import { toOrderEvent } from "@/lib/server/order-events";
 import {
   getActiveDisplayByToken,
@@ -11,7 +11,7 @@ import {
   sanitizeOrderForDisplay,
   touchDisplayConnection,
   type DisplayTypeValue,
-} from "@/lib/services/display";
+} from "@/lib/services/display/display";
 
 /**
  * Public, session-less snapshot for the /display/[token] page's first paint

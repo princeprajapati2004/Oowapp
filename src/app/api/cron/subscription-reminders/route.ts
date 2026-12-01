@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "crypto";
-import { handleApiError } from "@/lib/api-utils";
-import { UnauthorizedError } from "@/lib/session";
-import { runSubscriptionReminderSweep } from "@/lib/services/subscription-reminders";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { UnauthorizedError } from "@/lib/middleware/session";
+import { runSubscriptionReminderSweep } from "@/lib/services/subscription/subscription-reminders";
 
 // Triggered by an external cron (this codebase is self-hosted on a VPS via PM2 —
 // see deploy.sh/ecosystem.config.cjs — not Vercel, so there's no platform Cron

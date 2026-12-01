@@ -1,16 +1,16 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { isFoodBusiness } from "@/lib/business-types";
-import { db } from "@/lib/db";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { isFoodBusiness } from "@/lib/config/business-types";
+import { db } from "@/lib/database/db";
 import {
   getCurrentSubscription,
   computeDisplayStatus,
   computeDaysRemaining,
   computeGraceDaysRemaining,
-} from "@/lib/services/subscription";
-import { resolveFeatures } from "@/lib/services/feature-permission";
-import { getOrCreateItemSettings } from "@/lib/services/item-settings";
+} from "@/lib/services/subscription/subscription";
+import { resolveFeatures } from "@/lib/services/business/feature-permission";
+import { getOrCreateItemSettings } from "@/lib/services/catalog/item-settings";
 import { BusinessInfoForm } from "@/components/admin/settings/business-info-form";
 import { ItemSettingsForm } from "@/components/admin/settings/item-settings-form";
 import { PaymentSettingsForm } from "@/components/admin/settings/payment-settings-form";

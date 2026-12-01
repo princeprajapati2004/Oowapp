@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { handleApiError } from "@/lib/api-utils";
-import { db } from "@/lib/db";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { db } from "@/lib/database/db";
 
 // Public — no session required. Powers the pricing/upgrade page's plan cards.
 // Never returns archived plans (retired, hidden from every picker) or inactive ones

@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { requireSuperAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { listSubscriptionCoupons, createSubscriptionCoupon } from "@/lib/services/subscription-coupon";
+import { requireSuperAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { listSubscriptionCoupons, createSubscriptionCoupon } from "@/lib/services/subscription/subscription-coupon";
 import { subscriptionCouponSchema } from "@/lib/validation/subscription-coupon";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
 
 export async function GET() {
   try {

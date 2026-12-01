@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { SESSION_COOKIE, SA_SESSION_COOKIE, verifySession, verifySuperAdminSession } from "@/lib/auth";
-import { REFERRAL_COOKIE, REFERRAL_COOKIE_DURATION_SECONDS } from "@/lib/referral-attribution";
+import { SESSION_COOKIE, SA_SESSION_COOKIE, verifySession, verifySuperAdminSession } from "@/lib/middleware/auth";
+import { REFERRAL_COOKIE, REFERRAL_COOKIE_DURATION_SECONDS } from "@/lib/utils/referral-attribution";
 
 const PUBLIC_ADMIN_PATHS = ["/admin/signup", "/admin/signup/business-details"];
 const PUBLIC_SUPER_ADMIN_PATHS = ["/super-admin/login"];

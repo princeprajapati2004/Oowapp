@@ -41,7 +41,7 @@ import { api, ApiError } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
 import { useOrderEvents, type OrderEventOrder } from "@/lib/hooks/use-order-events";
 import { useChime } from "@/lib/utils/chime";
-import { deriveOrderSource } from "@/lib/order-status";
+import { deriveOrderSource } from "@/lib/status/order-status";
 
 type KitchenStatus = "PENDING" | "CONFIRMED" | "PREPARING" | "READY";
 type StatusFilter = "ALL" | KitchenStatus | "COMPLETED";

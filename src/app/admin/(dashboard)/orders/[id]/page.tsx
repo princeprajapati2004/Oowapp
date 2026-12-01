@@ -1,9 +1,9 @@
 import { notFound, redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { db } from "@/lib/db";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { db } from "@/lib/database/db";
 import { toAdminOrderEvent } from "@/lib/server/order-events";
-import { isFeatureEnabled } from "@/lib/services/feature-permission";
+import { isFeatureEnabled } from "@/lib/services/business/feature-permission";
 import { OrderDetailPage } from "@/components/admin/orders/order-detail-page";
 
 export default async function OrderDetailRoute({

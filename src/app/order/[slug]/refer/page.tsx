@@ -1,8 +1,8 @@
 import { notFound, redirect } from "next/navigation";
-import { getPublicShopBundle } from "@/lib/services/shop";
-import { getCustomerSession } from "@/lib/customer-session";
-import { getReferralStats, getReferralConfig } from "@/lib/services/referral";
-import { db } from "@/lib/db";
+import { getPublicShopBundle } from "@/lib/services/business/shop";
+import { getCustomerSession } from "@/lib/middleware/customer-session";
+import { getReferralStats, getReferralConfig } from "@/lib/services/loyalty/referral";
+import { db } from "@/lib/database/db";
 import { ReferPage } from "@/components/customer/refer-page";
 
 export default async function CustomerReferPage({ params }: { params: Promise<{ slug: string }> }) {

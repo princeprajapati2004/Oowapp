@@ -1,5 +1,5 @@
 import { EventEmitter } from "node:events";
-import { computeOrderReturnBadge, computeOrderTotalRefunded, type OrderReturnBadge } from "@/lib/services/return-eligibility";
+import { computeOrderReturnBadge, computeOrderTotalRefunded, type OrderReturnBadge } from "@/lib/services/returns/return-eligibility";
 import type { ReturnStatus } from "@/generated/prisma/enums";
 
 export type OrderEventItem = {

@@ -54,14 +54,14 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { CopyButton } from "@/components/shared/copy-button";
 import { DisplaySettingsSheet } from "@/components/admin/display/display-settings-sheet";
 import { api, ApiError } from "@/lib/api-client";
-import type { BusinessType } from "@/lib/business-types";
+import type { BusinessType } from "@/lib/config/business-types";
 import {
   DISPLAY_TYPES,
   DISPLAY_TYPE_LABELS,
   DISPLAY_TYPE_DESCRIPTIONS,
   type DisplayTypeValue,
   type DisplayPayload,
-} from "@/lib/display-types";
+} from "@/lib/config/display-types";
 
 const DISPLAY_TYPE_ICONS: Record<DisplayTypeValue, LucideIcon> = {
   KITCHEN: ChefHat,

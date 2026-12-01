@@ -43,7 +43,7 @@ import { api, ApiError } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import type { listPartiesWithBalances } from "@/lib/services/party";
+import type { listPartiesWithBalances } from "@/lib/services/purchasing/party";
 
 type PartyRow = Awaited<ReturnType<typeof listPartiesWithBalances>>[number];
 

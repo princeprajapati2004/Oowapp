@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { getAgentsForShop } from "@/lib/services/print-agent";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { getAgentsForShop } from "@/lib/services/print/print-agent";
 
 export async function GET() {
   try {

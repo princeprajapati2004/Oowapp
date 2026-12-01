@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { listCategories } from "@/lib/services/category";
-import { listProducts } from "@/lib/services/product";
-import { getShopById } from "@/lib/services/shop";
+import { getAdminSession } from "@/lib/middleware/session";
+import { listCategories } from "@/lib/services/catalog/category";
+import { listProducts } from "@/lib/services/catalog/product";
+import { getShopById } from "@/lib/services/business/shop";
 import { serializeProducts } from "@/lib/serialize";
 import { formatCurrency } from "@/lib/utils/currency";
 import { PrintButton } from "@/components/shared/print-button";

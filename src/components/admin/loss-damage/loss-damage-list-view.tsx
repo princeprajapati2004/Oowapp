@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { SummaryStatTiles } from "@/components/shared/summary-stat-tiles";
 import { api } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
-import type { LossDamagePayload, LossDamageSummary } from "@/lib/services/loss-damage";
+import type { LossDamagePayload, LossDamageSummary } from "@/lib/services/inventory/loss-damage";
 import { LossDamageCard } from "./loss-damage-card";
 import { LossDamageFiltersBar, DEFAULT_LOSS_DAMAGE_FILTERS, type LossDamageFilters } from "./loss-damage-filters-bar";
 import { AddLossDamageDialog } from "./add-loss-damage-dialog";

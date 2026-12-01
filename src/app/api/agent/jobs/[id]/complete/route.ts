@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAgentSession } from "@/lib/agent-auth";
-import { handleApiError } from "@/lib/api-utils";
-import { completePrintJob } from "@/lib/services/print-job";
+import { requireAgentSession } from "@/lib/middleware/agent-auth";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { completePrintJob } from "@/lib/services/print/print-job";
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {

@@ -11,7 +11,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { formatDate } from "@/lib/utils/date";
 import { cn } from "@/lib/utils";
 import { STATUS_STYLES, STATUS_LABELS } from "@/components/admin/subscription-card";
-import type { SubscriptionSummary } from "@/lib/services/subscription";
+import type { SubscriptionSummary } from "@/lib/services/subscription/subscription";
 import type { SubscriptionDuration } from "@/generated/prisma/client";
 
 const DURATION_LABELS: Record<string, string> = {

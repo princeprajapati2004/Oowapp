@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { db } from "@/lib/db";
+import { db } from "@/lib/database/db";
 import { toOrderEvent } from "@/lib/server/order-events";
 import {
   getActiveDisplayByToken,
@@ -9,7 +9,7 @@ import {
   sanitizeOrderForDisplay,
   touchDisplayConnection,
   type DisplayTypeValue,
-} from "@/lib/services/display";
+} from "@/lib/services/display/display";
 import { PublicDisplayBoard } from "@/components/display/public-display-board";
 
 // Read-only order-status board — always available regardless of

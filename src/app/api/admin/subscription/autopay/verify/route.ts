@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { verifyAutoPaySetup } from "@/lib/services/subscription-autopay";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { notifyAdminShops } from "@/lib/services/notification";
-import { sendEmail } from "@/lib/services/email";
-import { buildSubscriptionReceiptTemplate } from "@/lib/services/email-templates";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { verifyAutoPaySetup } from "@/lib/services/subscription/subscription-autopay";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { notifyAdminShops } from "@/lib/services/notifications/notification";
+import { sendEmail } from "@/lib/services/notifications/email";
+import { buildSubscriptionReceiptTemplate } from "@/lib/services/notifications/email-templates";
 import { formatCurrency } from "@/lib/utils/currency";
-import { db } from "@/lib/db";
+import { db } from "@/lib/database/db";
 
 const verifyAutoPaySchema = z.object({
   mandateId: z.string().trim().min(1),

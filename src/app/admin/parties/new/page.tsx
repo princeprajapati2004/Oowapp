@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
+import { getAdminSession } from "@/lib/middleware/session";
 import { PartyFormPage } from "@/components/admin/party-form-page";
 
 export default async function NewPartyPage() {

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BUSINESS_TYPES } from "@/lib/business-types";
+import { BUSINESS_TYPES } from "@/lib/config/business-types";
 
 // Adding a second (or further) business under an existing Admin account.
 // Unlike registration step 2 (businessDetailsSchema in auth.ts), there's no

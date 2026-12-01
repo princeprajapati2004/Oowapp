@@ -1,8 +1,8 @@
 import { notFound, redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { db } from "@/lib/db";
-import { RETURN_DETAIL_INCLUDE, toReturnDetailPayload } from "@/lib/services/return-request";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { db } from "@/lib/database/db";
+import { RETURN_DETAIL_INCLUDE, toReturnDetailPayload } from "@/lib/services/returns/return-request";
 import { ReturnDetailPage } from "@/components/admin/returns/return-detail-page";
 
 export default async function ReturnDetailRoute({ params }: { params: Promise<{ id: string }> }) {

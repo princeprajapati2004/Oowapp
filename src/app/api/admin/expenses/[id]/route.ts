@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/session";
-import { assertFeatureEnabled } from "@/lib/services/feature-permission";
-import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { assertFeatureEnabled } from "@/lib/services/business/feature-permission";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { expenseSchema } from "@/lib/validation/expense";
-import { updateExpense, deleteExpense } from "@/lib/services/expense";
+import { updateExpense, deleteExpense } from "@/lib/services/purchasing/expense";
 
 export async function PATCH(
   request: Request,

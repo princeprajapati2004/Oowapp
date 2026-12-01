@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { listProducts } from "@/lib/services/product";
-import { listSuppliersForPicker } from "@/lib/services/purchase";
+import { getAdminSession } from "@/lib/middleware/session";
+import { listProducts } from "@/lib/services/catalog/product";
+import { listSuppliersForPicker } from "@/lib/services/purchasing/purchase";
 import { PurchaseForm } from "@/components/admin/purchases/purchase-form";
 
 export default async function NewPurchasePage() {

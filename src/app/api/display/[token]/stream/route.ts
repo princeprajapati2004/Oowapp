@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { handleApiError, NotFoundError } from "@/lib/api-utils";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { handleApiError, NotFoundError } from "@/lib/middleware/api-utils";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
 import { createOrderEventStream, type OrderEvent } from "@/lib/server/order-events";
 import type { OrderStatus } from "@/generated/prisma/enums";
 import {
@@ -10,7 +10,7 @@ import {
   sanitizeOrderForDisplay,
   touchDisplayConnection,
   type DisplayTypeValue,
-} from "@/lib/services/display";
+} from "@/lib/services/display/display";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

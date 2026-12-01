@@ -12,7 +12,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import type { RevenuePoint } from "@/lib/services/analytics";
+import type { RevenuePoint } from "@/lib/services/analytics/analytics";
 import { formatCurrency } from "@/lib/utils/currency";
 
 interface Props {

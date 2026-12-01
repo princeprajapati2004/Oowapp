@@ -16,8 +16,8 @@ import { RevenueChart } from "./revenue-chart";
 import { formatCurrency } from "@/lib/utils/currency";
 import { api } from "@/lib/api-client";
 import { useOrderEvents } from "@/lib/hooks/use-order-events";
-import type { DashboardData, RevenuePoint } from "@/lib/services/analytics";
-import type { TableBoardEntry } from "@/lib/services/table-session";
+import type { DashboardData, RevenuePoint } from "@/lib/services/analytics/analytics";
+import type { TableBoardEntry } from "@/lib/services/orders/table-session";
 import { cn } from "@/lib/utils";
 
 type Period = "today" | "yesterday" | "7d" | "30d" | "this_month" | "last_month" | "12m";

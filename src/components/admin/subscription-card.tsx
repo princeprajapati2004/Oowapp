@@ -1,7 +1,7 @@
 import { AlertTriangle } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { formatDate } from "@/lib/utils/date";
-import type { SubscriptionSummary } from "@/lib/services/subscription";
+import type { SubscriptionSummary } from "@/lib/services/subscription/subscription";
 
 export const STATUS_STYLES: Record<string, string> = {
   ACTIVE: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",

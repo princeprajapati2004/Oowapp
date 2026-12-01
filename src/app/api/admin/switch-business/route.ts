@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { db } from "@/lib/db";
-import { signSession, SESSION_COOKIE, SESSION_DURATION_SECONDS } from "@/lib/auth";
-import { requireAdminSession, ForbiddenError } from "@/lib/session";
-import { NotFoundError, handleApiError } from "@/lib/api-utils";
+import { db } from "@/lib/database/db";
+import { signSession, SESSION_COOKIE, SESSION_DURATION_SECONDS } from "@/lib/middleware/auth";
+import { requireAdminSession, ForbiddenError } from "@/lib/middleware/session";
+import { NotFoundError, handleApiError } from "@/lib/middleware/api-utils";
 import { switchBusinessSchema } from "@/lib/validation/business";
 
 // Re-signs the session cookie after verifying ownership — the same

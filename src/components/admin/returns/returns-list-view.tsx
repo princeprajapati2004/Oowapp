@@ -10,7 +10,7 @@ import { useOrderEvents } from "@/lib/hooks/use-order-events";
 import { formatCurrency } from "@/lib/utils/currency";
 import { SummaryStatTiles } from "@/components/shared/summary-stat-tiles";
 import type { ReturnEventPayload } from "@/lib/server/order-events";
-import type { ReturnSummary } from "@/lib/services/return-search";
+import type { ReturnSummary } from "@/lib/services/returns/return-search";
 import { ReturnCard } from "./return-card";
 import { ReturnFiltersBar, DEFAULT_RETURN_FILTERS, type ReturnFilters } from "./return-filters-bar";
 

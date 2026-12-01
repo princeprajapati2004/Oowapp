@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { requireShopActor } from "@/lib/shop-actor";
-import { handleApiError } from "@/lib/api-utils";
+import { requireShopActor } from "@/lib/middleware/shop-actor";
+import { handleApiError } from "@/lib/middleware/api-utils";
 import { MAX_IMAGE_SIZE, sniffImageType, uploadImageToCloudinary } from "@/lib/services/image-upload";
 
 export async function POST(request: Request) {

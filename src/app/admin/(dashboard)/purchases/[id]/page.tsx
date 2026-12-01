@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getPurchaseDetail } from "@/lib/services/purchase";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getPurchaseDetail } from "@/lib/services/purchasing/purchase";
 import { PurchaseDetailView } from "@/components/admin/purchases/purchase-detail-view";
 
 export default async function PurchaseDetailPage({ params }: { params: Promise<{ id: string }> }) {

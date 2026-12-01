@@ -44,10 +44,10 @@ import {
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { api, ApiError } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
-import { computeUnitProfit } from "@/lib/services/profit";
+import { computeUnitProfit } from "@/lib/services/analytics/profit";
 import { cn } from "@/lib/utils";
 import type { Category } from "@/generated/prisma/client";
-import type { listProducts } from "@/lib/services/product";
+import type { listProducts } from "@/lib/services/catalog/product";
 import type { serializeProductsWithCost } from "@/lib/serialize";
 import type { ItemSettingsInput } from "@/lib/validation/item-settings";
 

@@ -1,16 +1,16 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { ForbiddenError } from "@/lib/session";
-import { requireShopActor, actorAuditFields, type ShopActor } from "@/lib/shop-actor";
-import { handleApiError, NotFoundError } from "@/lib/api-utils";
-import { db } from "@/lib/db";
-import { createNotification } from "@/lib/services/notification";
+import { ForbiddenError } from "@/lib/middleware/session";
+import { requireShopActor, actorAuditFields, type ShopActor } from "@/lib/middleware/shop-actor";
+import { handleApiError, NotFoundError } from "@/lib/middleware/api-utils";
+import { db } from "@/lib/database/db";
+import { createNotification } from "@/lib/services/notifications/notification";
 import { publishOrderEvent, toOrderEvent, toTableSessionEvent } from "@/lib/server/order-events";
-import { OPEN_STATUSES, computeSessionBill } from "@/lib/services/table-session";
-import { processOrderPaidRewards } from "@/lib/services/rewards";
-import { buildReturnPolicySnapshot } from "@/lib/services/return-eligibility";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { triggerAutoPrintForCompletedOrder } from "@/lib/services/auto-print";
+import { OPEN_STATUSES, computeSessionBill } from "@/lib/services/orders/table-session";
+import { processOrderPaidRewards } from "@/lib/services/loyalty/rewards";
+import { buildReturnPolicySnapshot } from "@/lib/services/returns/return-eligibility";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { triggerAutoPrintForCompletedOrder } from "@/lib/services/print/auto-print";
 import type { StaffRole, Prisma } from "@/generated/prisma/client";
 
 type TableSessionAction =

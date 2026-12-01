@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { db } from "@/lib/db";
-import { getCustomerSession } from "@/lib/customer-session";
-import { handleApiError } from "@/lib/api-utils";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { createReturnRequest, toCustomerReturnDetailPayload, RETURN_DETAIL_INCLUDE } from "@/lib/services/return-request";
-import { RETURN_REASONS } from "@/lib/return-status";
+import { db } from "@/lib/database/db";
+import { getCustomerSession } from "@/lib/middleware/customer-session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { createReturnRequest, toCustomerReturnDetailPayload, RETURN_DETAIL_INCLUDE } from "@/lib/services/returns/return-request";
+import { RETURN_REASONS } from "@/lib/status/return-status";
 
 const createReturnSchema = z
   .object({

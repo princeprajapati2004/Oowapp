@@ -10,7 +10,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from "@/components/ui/sheet";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { RETURN_STATUSES, RETURN_STATUS_LABELS } from "@/lib/return-status";
+import { RETURN_STATUSES, RETURN_STATUS_LABELS } from "@/lib/status/return-status";
 
 export type ReturnFilters = {
   search: string;

@@ -1,6 +1,6 @@
 import { formatCurrency } from "@/lib/utils/currency";
 import { formatOrderDateParts } from "@/lib/utils/date";
-import { PAYMENT_LABELS, paymentMethodLabel } from "@/lib/order-status";
+import { PAYMENT_LABELS, paymentMethodLabel } from "@/lib/status/order-status";
 import { deriveBillFigures } from "@/lib/utils/bill-figures";
 import type { BillOrderData, BillShopData } from "@/lib/hooks/use-bill-actions";
 import type { ReceiptLine } from "./escpos";

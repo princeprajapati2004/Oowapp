@@ -1,20 +1,20 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireShopActor, actorAuditFields, type ShopActor } from "@/lib/shop-actor";
-import { assertStaffActionAllowed, ORDER_ACTIONS_BY_ROLE } from "@/lib/staff-permissions";
+import { requireShopActor, actorAuditFields, type ShopActor } from "@/lib/middleware/shop-actor";
+import { assertStaffActionAllowed, ORDER_ACTIONS_BY_ROLE } from "@/lib/middleware/staff-permissions";
 import { toSafeHttpUrl } from "@/lib/utils/safe-url";
-import { assertFeatureEnabled } from "@/lib/services/feature-permission";
-import { handleApiError, NotFoundError, ConflictError } from "@/lib/api-utils";
-import { processOrderPaidRewards, voidPendingCashbackRedemption, reverseCashbackIfCredited } from "@/lib/services/rewards";
-import { buildReturnPolicySnapshot } from "@/lib/services/return-eligibility";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { db } from "@/lib/db";
-import { calculateBill, getPayableTotal } from "@/lib/services/billing";
-import { resolveOrderItems } from "@/lib/services/order-items";
-import { recomputePaymentStatus } from "@/lib/services/order-payment-status";
-import { sendOrderStatusNotification } from "@/lib/services/push";
-import { createNotification } from "@/lib/services/notification";
-import { triggerAutoPrintForCompletedOrder } from "@/lib/services/auto-print";
+import { assertFeatureEnabled } from "@/lib/services/business/feature-permission";
+import { handleApiError, NotFoundError, ConflictError } from "@/lib/middleware/api-utils";
+import { processOrderPaidRewards, voidPendingCashbackRedemption, reverseCashbackIfCredited } from "@/lib/services/loyalty/rewards";
+import { buildReturnPolicySnapshot } from "@/lib/services/returns/return-eligibility";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { db } from "@/lib/database/db";
+import { calculateBill, getPayableTotal } from "@/lib/services/orders/billing";
+import { resolveOrderItems } from "@/lib/services/orders/order-items";
+import { recomputePaymentStatus } from "@/lib/services/orders/order-payment-status";
+import { sendOrderStatusNotification } from "@/lib/services/notifications/push";
+import { createNotification } from "@/lib/services/notifications/notification";
+import { triggerAutoPrintForCompletedOrder } from "@/lib/services/print/auto-print";
 import { publishOrderEvent, toOrderEvent, toAdminOrderEvent } from "@/lib/server/order-events";
 import {
   ORDER_STATUSES,
@@ -24,8 +24,8 @@ import {
   canCancel,
   deriveOrderType,
   type OrderStatus,
-} from "@/lib/order-status";
-import { getPrepTimeSettings, calculatePrepEstimate } from "@/lib/services/prep-time";
+} from "@/lib/status/order-status";
+import { getPrepTimeSettings, calculatePrepEstimate } from "@/lib/services/display/prep-time";
 import type { Prisma } from "@/generated/prisma/client";
 
 const PAYMENT_METHOD_VALUES = PAYMENT_METHODS.map((m) => m.value) as [string, ...string[]];

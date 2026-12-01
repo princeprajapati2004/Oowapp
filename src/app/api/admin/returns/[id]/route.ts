@@ -1,17 +1,17 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireShopActor, actorAuditFields } from "@/lib/shop-actor";
-import { handleApiError, NotFoundError, ConflictError, ReturnError } from "@/lib/api-utils";
-import { writeAuditLog, extractRequestMeta } from "@/lib/services/audit-log";
-import { db } from "@/lib/db";
-import { releaseReturnQuantity } from "@/lib/services/return-reservation";
-import { createLinkedLossDamageRecord } from "@/lib/services/loss-damage";
-import { creditWallet } from "@/lib/services/wallet";
+import { requireShopActor, actorAuditFields } from "@/lib/middleware/shop-actor";
+import { handleApiError, NotFoundError, ConflictError, ReturnError } from "@/lib/middleware/api-utils";
+import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
+import { db } from "@/lib/database/db";
+import { releaseReturnQuantity } from "@/lib/services/returns/return-reservation";
+import { createLinkedLossDamageRecord } from "@/lib/services/inventory/loss-damage";
+import { creditWallet } from "@/lib/services/payment/wallet";
 import {
   RETURN_DETAIL_INCLUDE,
   toReturnDetailPayload,
   type ReturnDetailPayload,
-} from "@/lib/services/return-request";
+} from "@/lib/services/returns/return-request";
 import { publishOrderEvent, toReturnEvent } from "@/lib/server/order-events";
 import {
   REFUND_METHODS,
@@ -19,7 +19,7 @@ import {
   RETURN_ITEM_CONDITIONS,
   conditionRestocksInventory,
   CONDITION_TO_LOSS_DAMAGE_TYPE,
-} from "@/lib/return-status";
+} from "@/lib/status/return-status";
 import type { AuditAction, Prisma } from "@/generated/prisma/client";
 import type { ReturnStatus, ReturnItemCondition } from "@/generated/prisma/enums";
 

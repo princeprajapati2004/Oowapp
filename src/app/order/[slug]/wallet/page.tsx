@@ -1,9 +1,9 @@
 import { notFound, redirect } from "next/navigation";
-import { getPublicShopBundle } from "@/lib/services/shop";
-import { getCustomerSession } from "@/lib/customer-session";
-import { getWalletSummary } from "@/lib/services/wallet";
+import { getPublicShopBundle } from "@/lib/services/business/shop";
+import { getCustomerSession } from "@/lib/middleware/customer-session";
+import { getWalletSummary } from "@/lib/services/payment/wallet";
 import { serializeWalletTransactions } from "@/lib/serialize";
-import { db } from "@/lib/db";
+import { db } from "@/lib/database/db";
 import { WalletPage, type WalletTransactionRow } from "@/components/customer/wallet-page";
 
 export default async function CustomerWalletPage({ params }: { params: Promise<{ slug: string }> }) {

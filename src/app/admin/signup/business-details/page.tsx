@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
-import { verifyPendingRegistration, PENDING_REGISTRATION_COOKIE } from "@/lib/auth";
+import { verifyPendingRegistration, PENDING_REGISTRATION_COOKIE } from "@/lib/middleware/auth";
 import { BusinessDetailsForm } from "./business-details-form";
 
 export default async function BusinessDetailsPage() {

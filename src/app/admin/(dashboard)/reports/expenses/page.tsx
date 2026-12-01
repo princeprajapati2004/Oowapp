@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById } from "@/lib/services/shop";
-import { listPartiesForPicker } from "@/lib/services/party";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById } from "@/lib/services/business/shop";
+import { listPartiesForPicker } from "@/lib/services/purchasing/party";
 import { ExpenseReportView } from "@/components/admin/reports/expenses/expense-report-view";
 
 export default async function ExpenseReportPage() {

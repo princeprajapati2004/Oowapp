@@ -18,8 +18,8 @@ import { cn } from "@/lib/utils";
 import { api, ApiError } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
 import { buildUpiPaymentUri } from "@/lib/utils/upi";
-import { PAYMENT_METHODS, UPI_FAMILY_METHODS, type PaymentMethod } from "@/lib/order-status";
-import { getPayableTotal } from "@/lib/services/billing";
+import { PAYMENT_METHODS, UPI_FAMILY_METHODS, type PaymentMethod } from "@/lib/status/order-status";
+import { getPayableTotal } from "@/lib/services/orders/billing";
 import type { AdminOrderEventOrder } from "@/lib/server/order-events";
 
 export function OrderPaymentModal({

@@ -19,7 +19,7 @@ import {
   CONNECTION_STATUS_BADGE_CLASS,
   PRINT_JOB_STATUS_LABELS,
   PRINT_JOB_STATUS_BADGE_CLASS,
-} from "@/lib/printer-status";
+} from "@/lib/status/printer-status";
 import { printFormatLabel } from "@/lib/types/print";
 import { AddPrinterWizard } from "./add-printer-wizard";
 import { cn } from "@/lib/utils";

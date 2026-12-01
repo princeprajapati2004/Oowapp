@@ -1,7 +1,7 @@
 import { CreditCard } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatCurrency } from "@/lib/utils/currency";
-import { PAYMENT_LABELS, PAYMENT_BADGE_CLASS, paymentMethodLabel, type PaymentStatus } from "@/lib/order-status";
+import { PAYMENT_LABELS, PAYMENT_BADGE_CLASS, paymentMethodLabel, type PaymentStatus } from "@/lib/status/order-status";
 
 export function PaymentDetailsCard({
   paymentStatus,

@@ -6,16 +6,16 @@ import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
-import { isOrderReturnEligible } from "@/lib/services/return-eligibility";
+import { isOrderReturnEligible } from "@/lib/services/returns/return-eligibility";
 import {
   RETURN_STATUS_LABELS,
   RETURN_STATUS_BADGE_CLASS,
   deriveReturnNumber,
   type ReturnStatus,
-} from "@/lib/return-status";
+} from "@/lib/status/return-status";
 import { useOrderEvents } from "@/lib/hooks/use-order-events";
 import type { AdminOrderEventOrder, ReturnEventPayload } from "@/lib/server/order-events";
-import type { OrderStatus } from "@/lib/order-status";
+import type { OrderStatus } from "@/lib/status/order-status";
 import { ReturnRequestDialog } from "@/components/admin/returns/return-request-dialog";
 
 export function OrderReturnsSection({

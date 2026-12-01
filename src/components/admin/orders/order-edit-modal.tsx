@@ -16,7 +16,7 @@ import { Input } from "@/components/ui/input";
 import { api, ApiError } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
 import { cn } from "@/lib/utils";
-import { getPayableTotal } from "@/lib/services/billing";
+import { getPayableTotal } from "@/lib/services/orders/billing";
 import type { AdminOrderEventOrder } from "@/lib/server/order-events";
 import type { Product } from "@/lib/types/manual-order";
 

@@ -1,6 +1,6 @@
-import { db } from "@/lib/db";
-import { caseInsensitive } from "@/lib/db-provider";
-import { deriveOrderSource } from "@/lib/order-status";
+import { db } from "@/lib/database/db";
+import { caseInsensitive } from "@/lib/database/db-provider";
+import { deriveOrderSource } from "@/lib/status/order-status";
 import type { Prisma } from "@/generated/prisma/client";
 import type { OrderStatus } from "@/generated/prisma/enums";
 

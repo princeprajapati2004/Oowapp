@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { listProducts } from "@/lib/services/product";
-import { listCategories } from "@/lib/services/category";
-import { getShopById } from "@/lib/services/shop";
-import { getOrCreateItemSettings } from "@/lib/services/item-settings";
+import { getAdminSession } from "@/lib/middleware/session";
+import { listProducts } from "@/lib/services/catalog/product";
+import { listCategories } from "@/lib/services/catalog/category";
+import { getShopById } from "@/lib/services/business/shop";
+import { getOrCreateItemSettings } from "@/lib/services/catalog/item-settings";
 import { serializeProductsWithCost } from "@/lib/serialize";
 import { ProductsManager } from "@/components/admin/products-manager";
 

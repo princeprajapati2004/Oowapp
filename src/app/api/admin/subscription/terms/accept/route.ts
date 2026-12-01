@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireAdminSession } from "@/lib/session";
-import { handleApiError } from "@/lib/api-utils";
-import { recordTermsAcceptance } from "@/lib/services/subscription-terms";
+import { requireAdminSession } from "@/lib/middleware/session";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { recordTermsAcceptance } from "@/lib/services/subscription/subscription-terms";
 
 const acceptTermsSchema = z.object({
   termsVersionId: z.string().trim().min(1),

@@ -53,8 +53,8 @@ import { RevenueChart } from "@/components/admin/dashboard/revenue-chart";
 import { api, ApiError } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils/currency";
 import { cn } from "@/lib/utils";
-import type { getPartyStatement } from "@/lib/services/party";
-import type { RevenuePoint } from "@/lib/services/analytics";
+import type { getPartyStatement } from "@/lib/services/purchasing/party";
+import type { RevenuePoint } from "@/lib/services/analytics/analytics";
 
 function waLink(phone: string) {
   return `https://wa.me/${phone.replace(/[^\d]/g, "")}`;

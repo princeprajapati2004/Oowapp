@@ -1,5 +1,5 @@
-import { db } from "@/lib/db";
-import { caseInsensitive } from "@/lib/db-provider";
+import { db } from "@/lib/database/db";
+import { caseInsensitive } from "@/lib/database/db-provider";
 import {
   isOutstandingOrder,
   orderOutstanding,
@@ -8,7 +8,7 @@ import {
   paymentsReceivedUnallocated,
   paymentsPaidUnallocated,
   unpaidPurchaseTotal,
-} from "@/lib/services/party";
+} from "@/lib/services/purchasing/party";
 import type { Prisma } from "@/generated/prisma/client";
 
 export interface PartyReportFilters {

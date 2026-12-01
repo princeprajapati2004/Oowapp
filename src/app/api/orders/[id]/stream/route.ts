@@ -1,4 +1,4 @@
-import { db } from "@/lib/db";
+import { db } from "@/lib/database/db";
 import { createOrderEventStream } from "@/lib/server/order-events";
 
 export const runtime = "nodejs";

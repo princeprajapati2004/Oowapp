@@ -1,4 +1,4 @@
-import { listPlans, listFeatures, getCurrentSubscriberCountsByPlan } from "@/lib/services/plan";
+import { listPlans, listFeatures, getCurrentSubscriberCountsByPlan } from "@/lib/services/business/plan";
 import { PlanManager } from "@/components/super-admin/plan-manager";
 
 export default async function PlansPage() {

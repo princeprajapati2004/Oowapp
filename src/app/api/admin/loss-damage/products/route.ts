@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireShopActor } from "@/lib/shop-actor";
-import { handleApiError } from "@/lib/api-utils";
-import { db } from "@/lib/db";
+import { requireShopActor } from "@/lib/middleware/shop-actor";
+import { handleApiError } from "@/lib/middleware/api-utils";
+import { db } from "@/lib/database/db";
 
 // Lightweight, staff-accessible product lookup for the "+ Add Loss / Damage"
 // product picker — deliberately separate from GET /api/admin/products, which

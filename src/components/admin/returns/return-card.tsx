@@ -9,7 +9,7 @@ import {
   deriveReturnNumber,
   type ReturnStatus,
   type ReturnReason,
-} from "@/lib/return-status";
+} from "@/lib/status/return-status";
 import type { ReturnEventPayload } from "@/lib/server/order-events";
 
 export function ReturnCard({ returnRequest, currency }: { returnRequest: ReturnEventPayload; currency: string }) {

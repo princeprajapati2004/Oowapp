@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { db } from "@/lib/db";
-import { handleApiError, NotFoundError } from "@/lib/api-utils";
-import { voidPendingCashbackRedemption } from "@/lib/services/rewards";
-import { ForbiddenError } from "@/lib/session";
-import { getCustomerSession } from "@/lib/customer-session";
-import { checkRateLimit } from "@/lib/rate-limit";
-import { calculateBill } from "@/lib/services/billing";
-import { sendOrderStatusNotification } from "@/lib/services/push";
-import { createNotification } from "@/lib/services/notification";
+import { db } from "@/lib/database/db";
+import { handleApiError, NotFoundError } from "@/lib/middleware/api-utils";
+import { voidPendingCashbackRedemption } from "@/lib/services/loyalty/rewards";
+import { ForbiddenError } from "@/lib/middleware/session";
+import { getCustomerSession } from "@/lib/middleware/customer-session";
+import { checkRateLimit } from "@/lib/middleware/rate-limit";
+import { calculateBill } from "@/lib/services/orders/billing";
+import { sendOrderStatusNotification } from "@/lib/services/notifications/push";
+import { createNotification } from "@/lib/services/notifications/notification";
 import { publishOrderEvent, toOrderEvent } from "@/lib/server/order-events";
 import type { Prisma } from "@/generated/prisma/client";
 

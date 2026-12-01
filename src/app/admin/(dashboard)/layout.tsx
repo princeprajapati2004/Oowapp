@@ -1,11 +1,11 @@
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/session";
-import { getShopById, listShopsForAdmin } from "@/lib/services/shop";
-import { listNotifications } from "@/lib/services/notification";
-import { resolveFeatures } from "@/lib/services/feature-permission";
+import { getAdminSession } from "@/lib/middleware/session";
+import { getShopById, listShopsForAdmin } from "@/lib/services/business/shop";
+import { listNotifications } from "@/lib/services/notifications/notification";
+import { resolveFeatures } from "@/lib/services/business/feature-permission";
 import { AdminShell } from "@/components/admin/admin-shell";
-import { isFoodBusiness, businessTypeCopy, type BusinessType } from "@/lib/business-types";
-import { NotFoundError } from "@/lib/api-utils";
+import { isFoodBusiness, businessTypeCopy, type BusinessType } from "@/lib/config/business-types";
+import { NotFoundError } from "@/lib/middleware/api-utils";
 
 export default async function DashboardLayout({
   children,
