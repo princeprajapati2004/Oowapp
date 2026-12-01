@@ -100,7 +100,8 @@
       "Bash(curl -s -m 5 http://localhost:3000/login)",
       "Bash(cat)",
       "Bash(chmod +x /tmp/verify-code.sh)",
-      "Bash(/tmp/verify-code.sh)"
+      "Bash(/tmp/verify-code.sh)",
+      "Read(//home/prince/FCT/**)"
     ]
   }
 }
