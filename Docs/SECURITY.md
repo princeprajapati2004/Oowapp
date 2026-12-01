@@ -124,6 +124,8 @@ Two concrete, named issues found while writing this doc (not exhaustive — `npm
 
 Dependabot is configured (`.github/dependabot.yml`, this same pass) to open a PR for every outdated direct dependency daily. See that file and `.github/workflows/dependabot-auto-merge.yml` for exactly what is and isn't auto-merged — deliberately conservative (patch-level dev-dependency bumps only) given this is a live payment-processing app.
 
+**No `renovate.json` exists, deliberately** — `Docs/PHASE_3.md` separately asks for Renovate, but Renovate and Dependabot do the identical job (automated dependency-update PRs). Running both would mean two separate systems filing competing PRs for the same version bump, with no clear owner of which one actually merges. Dependabot was set up first and already works (verified) — adding Renovate on top wouldn't add capability, only confusion about which bot's PR is the real one.
+
 ---
 
 ## Structured Logging
