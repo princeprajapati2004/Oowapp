@@ -8,7 +8,7 @@ import { config } from "dotenv";
 // vitest config (before vitest has injected any env vars).
 config();
 
-export const TEST_PORT = 3100;
+export const TEST_PORT = 3200;
 export const TEST_BASE_URL = `http://localhost:${TEST_PORT}`;
 
 // Use the DATABASE_URL from .env so integration tests run against the same

@@ -83,8 +83,8 @@ export default async function setup() {
 
   // Kill any leftover server from a previous run before building/starting a
   // fresh one.  Without this, a zombie `next start` process from a failed
-  // teardown occupies port 3100, `waitForServer` sees it as "ready", and the
-  // tests run against a stale build.
+  // teardown occupies the test port, `waitForServer` sees it as "ready", and
+  // the tests run against a stale build.
   await killPort(TEST_PORT);
 
   // `next dev` (Turbopack) compiles each route lazily on first request —
