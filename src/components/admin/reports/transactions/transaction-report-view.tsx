@@ -60,7 +60,7 @@ export function TransactionReportView({ shop }: { shop: ReportPdfShopMeta }) {
   const [page, setPage] = useState(1);
 
   const [data, setData] = useState<ReportApiResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [fetchKey, setFetchKey] = useState("");
 
   function buildParams(overrides?: { all?: boolean }) {
     const params = new URLSearchParams();
@@ -78,26 +78,24 @@ export function TransactionReportView({ shop }: { shop: ReportPdfShopMeta }) {
     return params;
   }
 
+  const loading = fetchKey !== buildParams().toString();
+
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
+    const key = buildParams().toString();
     api
-      .get<ReportApiResponse>(`/api/admin/reports/transactions?${buildParams().toString()}`)
+      .get<ReportApiResponse>(`/api/admin/reports/transactions?${key}`)
       .then((res) => {
         if (!cancelled) setData(res);
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setFetchKey(key);
       });
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateRange, search, paymentMethod, source, page]);
-
-  useEffect(() => {
-    setPage(1);
-  }, [dateRange, search, paymentMethod, source]);
 
   const summary = data?.summary;
   const summaryCards: ReportSummaryItem[] = [
@@ -121,20 +119,20 @@ export function TransactionReportView({ shop }: { shop: ReportPdfShopMeta }) {
 
       <ReportFilterBar
         search={search}
-        onSearchChange={setSearch}
+        onSearchChange={(v) => { setSearch(v); setPage(1); }}
         searchPlaceholder="Search reference, notes, customer or party"
         dateRange={dateRange}
-        onDateRangeChange={setDateRange}
+        onDateRangeChange={(v) => { setDateRange(v); setPage(1); }}
       >
         <div className="w-40">
           <ReportSelect
             value={paymentMethod}
-            onValueChange={setPaymentMethod}
+            onValueChange={(v) => { setPaymentMethod(v); setPage(1); }}
             options={[{ value: "ALL", label: "All Payments" }, ...PAYMENT_METHODS.map((m) => ({ value: m.value, label: m.label }))]}
           />
         </div>
         <div className="w-40">
-          <ReportSelect value={source} onValueChange={setSource} options={SOURCE_OPTIONS} />
+          <ReportSelect value={source} onValueChange={(v) => { setSource(v); setPage(1); }} options={SOURCE_OPTIONS} />
         </div>
       </ReportFilterBar>
 

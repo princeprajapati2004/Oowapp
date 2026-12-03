@@ -75,7 +75,7 @@ export function PurchaseReportView({ shop, suppliers }: { shop: ReportPdfShopMet
   const [page, setPage] = useState(1);
 
   const [data, setData] = useState<ReportApiResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [fetchKey, setFetchKey] = useState("");
 
   function buildParams(overrides?: { all?: boolean }) {
     const params = new URLSearchParams();
@@ -94,26 +94,24 @@ export function PurchaseReportView({ shop, suppliers }: { shop: ReportPdfShopMet
     return params;
   }
 
+  const loading = fetchKey !== buildParams().toString();
+
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
+    const key = buildParams().toString();
     api
-      .get<ReportApiResponse>(`/api/admin/reports/purchase?${buildParams().toString()}`)
+      .get<ReportApiResponse>(`/api/admin/reports/purchase?${key}`)
       .then((res) => {
         if (!cancelled) setData(res);
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setFetchKey(key);
       });
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateRange, search, supplierId, paymentStatus, status, page]);
-
-  useEffect(() => {
-    setPage(1);
-  }, [dateRange, search, supplierId, paymentStatus, status]);
 
   const summary = data?.summary;
   const summaryCards: ReportSummaryItem[] = [
@@ -138,22 +136,22 @@ export function PurchaseReportView({ shop, suppliers }: { shop: ReportPdfShopMet
 
       <ReportFilterBar
         search={search}
-        onSearchChange={setSearch}
+        onSearchChange={(v) => { setSearch(v); setPage(1); }}
         searchPlaceholder="Search purchase no., supplier or invoice no."
         dateRange={dateRange}
-        onDateRangeChange={setDateRange}
+        onDateRangeChange={(v) => { setDateRange(v); setPage(1); }}
       >
         <div className="w-44">
           <ReportSelect
             value={supplierId}
-            onValueChange={setSupplierId}
+            onValueChange={(v) => { setSupplierId(v); setPage(1); }}
             options={[{ value: "ALL", label: "All Suppliers" }, ...suppliers.map((s) => ({ value: s.id, label: s.name }))]}
           />
         </div>
         <div className="w-44">
           <ReportSelect
             value={paymentStatus}
-            onValueChange={setPaymentStatus}
+            onValueChange={(v) => { setPaymentStatus(v); setPage(1); }}
             options={[
               { value: "ALL", label: "All Payment Status" },
               ...PURCHASE_PAYMENT_STATUSES.map((s) => ({ value: s, label: PAYMENT_LABELS[s] })),
@@ -161,7 +159,7 @@ export function PurchaseReportView({ shop, suppliers }: { shop: ReportPdfShopMet
           />
         </div>
         <div className="w-40">
-          <ReportSelect value={status} onValueChange={setStatus} options={[{ value: "ALL", label: "All Status" }, ...PURCHASE_STATUSES]} />
+          <ReportSelect value={status} onValueChange={(v) => { setStatus(v); setPage(1); }} options={[{ value: "ALL", label: "All Status" }, ...PURCHASE_STATUSES]} />
         </div>
       </ReportFilterBar>
 

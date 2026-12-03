@@ -15,14 +15,43 @@ async function waitForServer(url: string, timeoutMs: number): Promise<void> {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
     try {
-      const res = await fetch(url);
-      if (res.status < 500) return;
+      // Any HTTP response (including 5xx) means the server is up and listening.
+      // Individual test assertions handle failures — we only need to know the
+      // process is bound and accepting connections before running suites.
+      await fetch(url);
+      return;
     } catch {
       // not up yet
     }
     await new Promise((r) => setTimeout(r, 300));
   }
   throw new Error(`Server at ${url} did not become ready within ${timeoutMs}ms`);
+}
+
+function killPort(port: number): Promise<void> {
+  return new Promise<void>((resolve) => {
+    if (process.platform !== "win32") {
+      // On Unix: find and kill the process listening on the port, then resolve.
+      const killer = spawn("fuser", ["-k", `${port}/tcp`], { stdio: "ignore" });
+      killer.on("close", () => resolve());
+      killer.on("error", () => resolve()); // fuser not available — continue
+      return;
+    }
+    // On Windows: netstat → find the PID owning the port → taskkill it.
+    const netstat = spawn("netstat", ["-ano"], { stdio: ["ignore", "pipe", "ignore"], shell: true });
+    let out = "";
+    netstat.stdout?.on("data", (d) => (out += d.toString()));
+    netstat.on("close", () => {
+      const pidMatch = out
+        .split("\n")
+        .find((line) => line.includes(`:${port} `) && line.includes("LISTENING"));
+      if (!pidMatch) return resolve();
+      const pid = pidMatch.trim().split(/\s+/).pop();
+      if (!pid || !/^\d+$/.test(pid) || pid === "0") return resolve();
+      spawn("taskkill", ["/pid", pid, "/t", "/f"], { stdio: "ignore" }).on("close", () => resolve());
+    });
+    netstat.on("error", () => resolve());
+  });
 }
 
 function runToCompletion(command: string, env: NodeJS.ProcessEnv): Promise<void> {
@@ -51,6 +80,12 @@ export default async function setup() {
     RAZORPAY_KEY_SECRET: "",
     NODE_ENV: "test" as const,
   };
+
+  // Kill any leftover server from a previous run before building/starting a
+  // fresh one.  Without this, a zombie `next start` process from a failed
+  // teardown occupies port 3100, `waitForServer` sees it as "ready", and the
+  // tests run against a stale build.
+  await killPort(TEST_PORT);
 
   // `next dev` (Turbopack) compiles each route lazily on first request —
   // observed to intermittently 404 a dynamic API route (e.g.

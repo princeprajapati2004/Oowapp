@@ -101,7 +101,9 @@
       "Bash(cat)",
       "Bash(chmod +x /tmp/verify-code.sh)",
       "Bash(/tmp/verify-code.sh)",
-      "Read(//home/prince/FCT/**)"
+      "Read(//home/prince/FCT/**)",
+      "Bash(node -e \"const v = require\\('./node_modules/vitest/package.json'\\); console.log\\('vitest:', v.version\\)\")",
+      "Bash(node -e \"const v = require\\('./node_modules/vite/package.json'\\); console.log\\('vite:', v.version\\)\")"
     ]
   }
 }

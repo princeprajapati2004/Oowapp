@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=20.0.0"
   },
   "scripts": {
     "predb": "node scripts/select-db-provider.mjs",
@@ -90,7 +90,7 @@
     "eslint": "^9",
     "eslint-config-next": "^16.3.0",
     "husky": "^9.1.7",
-    "jsdom": "^31.0.1",
+    "jsdom": "^24.0.0",
     "lint-staged": "^17.6.3",
     "msw": "^3.0.8",
     "playwright": "^1.65.1",

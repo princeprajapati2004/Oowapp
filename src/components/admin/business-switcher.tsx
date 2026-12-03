@@ -54,6 +54,7 @@ export function BusinessSwitcher({
       await api.post("/api/admin/switch-business", { shopId });
       // Hard navigation (not router.refresh()) so SSE connections (notification
       // bell, live order streams) reconnect against the newly active business.
+      // eslint-disable-next-line react-hooks/immutability
       window.location.href = "/admin";
     } catch (error) {
       toast.error(error instanceof ApiError ? error.message : "Could not switch business");

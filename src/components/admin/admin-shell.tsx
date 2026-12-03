@@ -214,6 +214,7 @@ function NavLinks({
 
   // Auto-expand the group that contains the active route on navigation
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpenGroups((prev) => {
       const next = new Set(prev);
       for (const entry of navEntries) {

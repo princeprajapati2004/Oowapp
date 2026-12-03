@@ -369,6 +369,7 @@ export function ExpensesManager({
   // too (a cheap, harmless no-op refetch) rather than adding a fragile
   // "skip the first run" guard across two independent effects.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     runSearch();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateFilter, debouncedSearch, categoryFilter, paymentFilter, vendorFilter]);

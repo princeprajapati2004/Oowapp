@@ -41,7 +41,7 @@ function DashboardScreen() {
         ))}
       </div>
       <div className="bg-muted/30 rounded-xl p-3 border border-border/40">
-        <div className="text-[9px] text-muted-foreground mb-2 font-medium">Today's Revenue</div>
+        <div className="text-[9px] text-muted-foreground mb-2 font-medium">Today&apos;s Revenue</div>
         <div className="flex items-end gap-0.5 h-10">
           {[25, 45, 35, 65, 55, 80, 70, 90, 60, 75, 95, 68].map((h, i) => (
             <div

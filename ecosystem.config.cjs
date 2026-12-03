@@ -1,4 +1,5 @@
 'use strict';
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const path = require('path');
 
 // nvm stores Node binaries under $HOME/.nvm. Using process.env.HOME makes

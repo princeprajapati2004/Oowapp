@@ -63,7 +63,7 @@ export function ExpenseReportView({ shop, parties }: { shop: ReportPdfShopMeta; 
   const [page, setPage] = useState(1);
 
   const [data, setData] = useState<ReportApiResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [fetchKey, setFetchKey] = useState("");
 
   function buildParams(overrides?: { all?: boolean }) {
     const params = new URLSearchParams();
@@ -82,26 +82,24 @@ export function ExpenseReportView({ shop, parties }: { shop: ReportPdfShopMeta; 
     return params;
   }
 
+  const loading = fetchKey !== buildParams().toString();
+
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
+    const key = buildParams().toString();
     api
-      .get<ReportApiResponse>(`/api/admin/reports/expenses?${buildParams().toString()}`)
+      .get<ReportApiResponse>(`/api/admin/reports/expenses?${key}`)
       .then((res) => {
         if (!cancelled) setData(res);
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setFetchKey(key);
       });
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateRange, search, category, paymentMethod, partyId, page]);
-
-  useEffect(() => {
-    setPage(1);
-  }, [dateRange, search, category, paymentMethod, partyId]);
 
   const summary = data?.summary;
   const summaryCards: ReportSummaryItem[] = [
@@ -126,22 +124,22 @@ export function ExpenseReportView({ shop, parties }: { shop: ReportPdfShopMeta; 
 
       <ReportFilterBar
         search={search}
-        onSearchChange={setSearch}
+        onSearchChange={(v) => { setSearch(v); setPage(1); }}
         searchPlaceholder="Search expense name, notes, reference"
         dateRange={dateRange}
-        onDateRangeChange={setDateRange}
+        onDateRangeChange={(v) => { setDateRange(v); setPage(1); }}
       >
         <div className="w-40">
           <ReportSelect
             value={category}
-            onValueChange={setCategory}
+            onValueChange={(v) => { setCategory(v); setPage(1); }}
             options={[{ value: "ALL", label: "All Categories" }, ...EXPENSE_CATEGORIES.map((c) => ({ value: c, label: c }))]}
           />
         </div>
         <div className="w-40">
           <ReportSelect
             value={paymentMethod}
-            onValueChange={setPaymentMethod}
+            onValueChange={(v) => { setPaymentMethod(v); setPage(1); }}
             options={[
               { value: "ALL", label: "All Payments" },
               ...EXPENSE_PAYMENT_METHODS.map((m) => ({ value: m, label: PAYMENT_METHOD_LABELS[m] })),
@@ -151,7 +149,7 @@ export function ExpenseReportView({ shop, parties }: { shop: ReportPdfShopMeta; 
         <div className="w-40">
           <ReportSelect
             value={partyId}
-            onValueChange={setPartyId}
+            onValueChange={(v) => { setPartyId(v); setPage(1); }}
             options={[{ value: "ALL", label: "All Vendors" }, ...parties.map((p) => ({ value: p.id, label: p.name }))]}
           />
         </div>

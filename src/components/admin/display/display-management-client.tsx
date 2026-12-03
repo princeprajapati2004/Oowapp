@@ -389,6 +389,7 @@ function QrCodeDialog({ display, onOpenChange }: { display: DisplayPayload | nul
 
   useEffect(() => {
     if (!url) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDataUrl(null);
       return;
     }

@@ -2,21 +2,21 @@
 // These declare any import that ends with `page.js` or `route.js` as `any`.
 
 declare module '*page.js' {
-  const value: any
+  const value: unknown
   export = value
 }
 
 declare module '*route.js' {
-  const value: any
+  const value: unknown
   export = value
 }
 
 declare module '*page.tsx' {
-  const value: any
+  const value: unknown
   export = value
 }
 
 declare module '*route.ts' {
-  const value: any
+  const value: unknown
   export = value
 }
