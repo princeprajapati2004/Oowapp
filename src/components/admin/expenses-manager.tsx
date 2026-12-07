@@ -16,6 +16,7 @@ import {
   Eye,
   Filter,
   Building2,
+  ScanLine,
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -369,6 +370,7 @@ export function ExpensesManager({
   // too (a cheap, harmless no-op refetch) rather than adding a fragile
   // "skip the first run" guard across two independent effects.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- data refetch on filter change, not a render loop
     runSearch();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateFilter, debouncedSearch, categoryFilter, paymentFilter, vendorFilter]);
@@ -427,9 +429,14 @@ export function ExpensesManager({
           </p>
         </div>
         {!addFormOpen && (
-          <Button onClick={() => setAddFormOpen(true)}>
-            <Plus className="size-4" /> Add Expense
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" onClick={() => router.push("/admin/bill-scan")}>
+              <ScanLine className="size-4" /> Scan Bill
+            </Button>
+            <Button onClick={() => setAddFormOpen(true)}>
+              <Plus className="size-4" /> Add Expense
+            </Button>
+          </div>
         )}
       </div>
 

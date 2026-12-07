@@ -28,6 +28,10 @@ export const purchaseSchema = z.object({
   updateCostPrice: z.boolean().optional(),
   notes: z.string().trim().max(500).optional().or(z.literal("")),
   clientRequestId: z.string().trim().max(100).optional(),
+  // Set by the AI Bill Scan flow (see src/lib/services/bill-scan) — the
+  // scanned bill image, kept for audit trail. Omitted for every other
+  // purchase-creation path.
+  billImageUrl: z.string().trim().url().optional(),
 });
 
 export type PurchaseInput = z.infer<typeof purchaseSchema>;

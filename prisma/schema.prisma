@@ -1364,6 +1364,10 @@ model Order {
   tableNumber                     String?
   deliveryAddress                 String?
   notes                           String?
+  // Set when this order was created from the AI Bill Scan flow (see
+  // src/lib/services/bill-scan) — the scanned bill/receipt image, kept for
+  // audit trail. Null for every other order-creation path.
+  billImageUrl                    String?
   subtotal                        Decimal       @db.Decimal(10, 2)
   taxTotal                        Decimal       @db.Decimal(10, 2)
   grandTotal                      Decimal       @db.Decimal(10, 2)
@@ -2677,6 +2681,10 @@ model Expense {
   party                Party?   @relation(fields: [partyId], references: [id], onDelete: SetNull)
   createdBy            String?
   notes                String?
+  // Set when this expense was created from the AI Bill Scan flow (see
+  // src/lib/services/bill-scan) — the scanned bill image, kept for audit
+  // trail. Null for every other expense-creation path.
+  billImageUrl         String?
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
 
@@ -2729,6 +2737,10 @@ model Purchase {
   cancelledBy  String?
 
   notes           String?
+  // Set when this purchase was created from the AI Bill Scan flow (see
+  // src/lib/services/bill-scan) — the scanned bill/invoice image, kept for
+  // audit trail. Null for every other purchase-creation path.
+  billImageUrl    String?
   clientRequestId String?
   createdBy       String?
   createdAt       DateTime @default(now())

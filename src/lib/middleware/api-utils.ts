@@ -77,6 +77,18 @@ export class ProductError extends Error {
   }
 }
 
+// AI Bill Scan failures — not configured (missing GEMINI_API_KEY), the
+// upstream model call failed, or the image couldn't be read into the
+// expected shape. Own class/status (422, not 400) so the client can show
+// "couldn't read this bill, enter it manually" rather than a generic
+// validation error — see src/lib/services/bill-scan/bill-scan.ts.
+export class BillScanError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "BillScanError";
+  }
+}
+
 // Email service failures (SMTP misconfiguration, transient network issues, etc.)
 // Distinct class so email-related failures aren't masked as generic "Something went wrong"
 export class EmailServiceError extends Error {
@@ -196,6 +208,9 @@ export function handleApiError(error: unknown) {
   }
   if (error instanceof ProductError) {
     return NextResponse.json({ error: error.message }, { status: 400 });
+  }
+  if (error instanceof BillScanError) {
+    return NextResponse.json({ error: error.message }, { status: 422 });
   }
   if (error instanceof ZodError) {
     return NextResponse.json(
