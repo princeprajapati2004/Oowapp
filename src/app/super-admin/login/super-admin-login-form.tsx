@@ -13,7 +13,7 @@ import { FormRow } from "@/components/shared/form-row";
 
 const schema = z.object({
   email: z.string().trim().email("Enter a valid email"),
-  password: z.string().min(1, "Password is required"),
+  password: z.string().optional(),
 });
 type FormInput = z.infer<typeof schema>;
 
@@ -49,7 +49,7 @@ export function SuperAdminLoginForm() {
               <FormRow label="Email" htmlFor="sa-email" required error={errors.email}>
                 <Input id="sa-email" type="email" autoComplete="username" {...register("email")} />
               </FormRow>
-              <FormRow label="Password" htmlFor="sa-password" required error={errors.password}>
+              <FormRow label="Password" htmlFor="sa-password" error={errors.password}>
                 <Input id="sa-password" type="password" autoComplete="current-password" {...register("password")} />
               </FormRow>
             </FieldGroup>

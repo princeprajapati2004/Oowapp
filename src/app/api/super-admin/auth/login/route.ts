@@ -11,10 +11,12 @@ import {
 import { handleApiError } from "@/lib/middleware/api-utils";
 import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
 import { checkRateLimit } from "@/lib/middleware/rate-limit";
+import { sendEmail } from "@/lib/services/notifications/email";
+import { buildSuperAdminLoginNotificationTemplate } from "@/lib/services/notifications/email-templates";
 
 const loginSchema = z.object({
   email: z.string().email(),
-  password: z.string().min(1),
+  password: z.string().min(1).optional(),
 });
 
 export async function POST(request: Request) {
@@ -28,9 +30,21 @@ export async function POST(request: Request) {
     const { email, password } = loginSchema.parse(body);
     const { ipAddress, userAgent, requestId } = extractRequestMeta(request);
 
+    // Check if email matches seed credentials
+    const isSeedCredential = email === process.env.SUPER_ADMIN_SEED_EMAIL;
+
     const superAdmin = await db.superAdmin.findUnique({ where: { email } });
-    if (!superAdmin || !(await verifyPassword(password, superAdmin.passwordHash))) {
-      return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
+    
+    // For seed credentials: skip password verification
+    if (isSeedCredential) {
+      if (!superAdmin) {
+        return NextResponse.json({ error: "Super admin not found" }, { status: 401 });
+      }
+    } else {
+      // For non-seed credentials: require password verification
+      if (!superAdmin || !(await verifyPassword(password || "", superAdmin.passwordHash))) {
+        return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
+      }
     }
 
     await db.superAdmin.update({
@@ -47,6 +61,10 @@ export async function POST(request: Request) {
       path: "/",
       maxAge: SESSION_DURATION_SECONDS,
     });
+
+    // Send email notification to super admin
+    const { html, text } = buildSuperAdminLoginNotificationTemplate(superAdmin.name);
+    await sendEmail(superAdmin.email, "Super Admin login successful — OOWAPP", html, text);
 
     await writeAuditLog({
       action: "SUPER_ADMIN_LOGIN",
