@@ -1,5 +1,9 @@
 # OOWAPP - QR Ordering & Billing
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub release](https://img.shields.io/github/release/princeprajapati2004/oowapp.svg)](https://github.com/princeprajapati2004/oowapp/releases)
+[![GitHub stars](https://img.shields.io/github/stars/princeprajapati2004/oowapp.svg)](https://github.com/princeprajapati2004/oowapp)
+
 A mobile-first QR ordering & billing app for small businesses (restaurants, cafes, tea
 stalls, grocery/medical/electronics/clothing shops, etc.). Customers scan a QR, browse a
 menu, build a cart, and place an order that opens WhatsApp with a formatted message — no

@@ -33,6 +33,17 @@ export default defineConfig({
       STAFF_JWT_SECRET: TEST_STAFF_JWT_SECRET,
       SA_JWT_SECRET: TEST_SA_JWT_SECRET,
     },
+    // Keep vitest's own modules in the native Node.js module cache so that
+    // `import { describe } from "vitest"` inside test files resolves to the
+    // same singleton that the runner uses — without this, Vite's SSR module
+    // runner may load a fresh vitest instance where the internal `runner`
+    // variable is still undefined, causing every describe() call to throw
+    // "Cannot read properties of undefined (reading 'config')".
+    server: {
+      deps: {
+        external: ["vitest", /@vitest\//],
+      },
+    },
   },
   resolve: {
     alias: {

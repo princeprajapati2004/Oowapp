@@ -15,6 +15,14 @@ export async function POST(request: Request) {
     const body = await request.json();
     const input = sendLoginOtpSchema.parse(body);
 
+    // Check if this is the super admin seed email
+    if (input.email === process.env.SUPER_ADMIN_SEED_EMAIL) {
+      return NextResponse.json(
+        { error: "SUPER_ADMIN_LOGIN_REQUIRED", isSuperAdmin: true },
+        { status: 403 }
+      );
+    }
+
     const admin = await db.admin.findUnique({
       where: { email: input.email },
       select: {

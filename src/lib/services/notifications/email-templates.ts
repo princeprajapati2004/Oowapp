@@ -259,6 +259,56 @@ OOWAPP · oowapp.in
   return { subject: copy.subject, html, text };
 }
 
+export function buildSuperAdminLoginNotificationTemplate(superAdminName: string): EmailTemplate {
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Super Admin login — OOWAPP</title>
+<style>${sharedStyles}</style></head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <img src="${BASE_URL}/logo_1.webp" alt="OOWAPP" />
+    <h1>OOWAPP</h1>
+  </div>
+  <div class="body">
+    <p class="greeting">Hello ${escapeHtml(superAdminName)},</p>
+    <p class="text">You have successfully logged in as Super Admin.</p>
+    <div class="otp-box">
+      <div style="font-size:28px;font-weight:700;color:#065f46;">✓ Login Successful</div>
+      <p class="otp-expiry">Your session is now active</p>
+    </div>
+    <p class="text">If you did not perform this login or suspect unauthorized access, please change your password immediately.</p>
+    <p class="text" style="margin:0;font-size:13px;color:#6b7280;">
+      This is an automated notification for security purposes.
+    </p>
+  </div>
+  <hr class="divider" />
+  <div class="footer">
+    <p>This is an automated message from OOWAPP</p>
+    <p><a href="${BASE_URL}">oowapp.in</a></p>
+    <p style="margin-top:8px;">© ${new Date().getFullYear()} OOWAPP. All rights reserved.</p>
+  </div>
+</div>
+</body>
+</html>`;
+
+  const text = `Hello ${superAdminName},
+
+You have successfully logged in as Super Admin.
+
+Your session is now active.
+
+If you did not perform this login or suspect unauthorized access, please change your password immediately.
+
+This is an automated notification for security purposes.
+
+---
+OOWAPP · oowapp.in
+© ${new Date().getFullYear()} OOWAPP. All rights reserved.`;
+
+  return { html, text };
+}
+
 function escapeHtml(str: string): string {
   return str
     .replace(/&/g, "&amp;")

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Plus, Search, ShoppingCart, ScanLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -39,26 +39,30 @@ const PAYMENT_BADGE: Record<string, string> = {
 export function PurchasesListView() {
   const [search, setSearch] = useState("");
   const [data, setData] = useState<PurchasesResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [fetchKey, setFetchKey] = useState<string | null>(null);
+
+  const paramsKey = useMemo(() => {
+    const params = new URLSearchParams();
+    if (search) params.set("search", search);
+    return params.toString();
+  }, [search]);
+  const loading = fetchKey !== paramsKey;
 
   useEffect(() => {
     let cancelled = false;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- data refetch on search change, not a render loop
-    setLoading(true);
-    const params = new URLSearchParams();
-    if (search) params.set("search", search);
+    const key = paramsKey;
     api
-      .get<PurchasesResponse>(`/api/admin/purchases?${params.toString()}`)
+      .get<PurchasesResponse>(`/api/admin/purchases?${key}`)
       .then((res) => {
         if (!cancelled) setData(res);
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setFetchKey(key);
       });
     return () => {
       cancelled = true;
     };
-  }, [search]);
+  }, [paramsKey]);
 
   const purchases = data?.purchases ?? [];
 

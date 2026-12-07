@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, History } from "lucide-react";
 import { api } from "@/lib/api-client";
@@ -52,12 +52,19 @@ export function UsageHistoryPageClient() {
   const [customTo, setCustomTo] = useState("");
   const [rows, setRows] = useState<UsageRow[]>([]);
   const [summary, setSummary] = useState<Record<string, number>>({});
-  const [loading, setLoading] = useState(true);
+  const [fetchKey, setFetchKey] = useState<string | null>(null);
+
+  const currentKey = useMemo(() => {
+    if (range === "custom" && (!customFrom || !customTo)) return null;
+    if (range === "custom") return `custom:${customFrom}:${customTo}`;
+    return range;
+  }, [range, customFrom, customTo]);
+  const loading = currentKey !== null && fetchKey !== currentKey;
 
   useEffect(() => {
-    if (range === "custom" && (!customFrom || !customTo)) return;
+    if (!currentKey) return;
 
-    setLoading(true);
+    const key = currentKey;
     const params = new URLSearchParams({ range });
     if (range === "custom") {
       params.set("from", customFrom);
@@ -70,8 +77,8 @@ export function UsageHistoryPageClient() {
         setRows(data.rows);
         setSummary(data.summary);
       })
-      .finally(() => setLoading(false));
-  }, [range, customFrom, customTo]);
+      .finally(() => setFetchKey(key));
+  }, [currentKey, range, customFrom, customTo]);
 
   const totalEvents = Object.values(summary).reduce((sum, n) => sum + n, 0);
 

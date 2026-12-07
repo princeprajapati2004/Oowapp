@@ -57,7 +57,7 @@ export function ItemReportView({ shop, categories }: { shop: ReportPdfShopMeta; 
   const [page, setPage] = useState(1);
 
   const [data, setData] = useState<ReportApiResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [fetchKey, setFetchKey] = useState("");
 
   function buildParams(overrides?: { all?: boolean }) {
     const params = new URLSearchParams();
@@ -74,26 +74,24 @@ export function ItemReportView({ shop, categories }: { shop: ReportPdfShopMeta; 
     return params;
   }
 
+  const loading = fetchKey !== buildParams().toString();
+
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
+    const key = buildParams().toString();
     api
-      .get<ReportApiResponse>(`/api/admin/reports/items?${buildParams().toString()}`)
+      .get<ReportApiResponse>(`/api/admin/reports/items?${key}`)
       .then((res) => {
         if (!cancelled) setData(res);
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setFetchKey(key);
       });
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateRange, search, categoryId, page]);
-
-  useEffect(() => {
-    setPage(1);
-  }, [dateRange, search, categoryId]);
 
   const summary = data?.summary;
   const summaryCards: ReportSummaryItem[] = [
@@ -124,15 +122,15 @@ export function ItemReportView({ shop, categories }: { shop: ReportPdfShopMeta; 
 
       <ReportFilterBar
         search={search}
-        onSearchChange={setSearch}
+        onSearchChange={(v) => { setSearch(v); setPage(1); }}
         searchPlaceholder="Search product name or barcode"
         dateRange={dateRange}
-        onDateRangeChange={setDateRange}
+        onDateRangeChange={(v) => { setDateRange(v); setPage(1); }}
       >
         <div className="w-44">
           <ReportSelect
             value={categoryId}
-            onValueChange={setCategoryId}
+            onValueChange={(v) => { setCategoryId(v); setPage(1); }}
             options={[{ value: "ALL", label: "All Categories" }, ...categories.map((c) => ({ value: c.id, label: c.name }))]}
           />
         </div>

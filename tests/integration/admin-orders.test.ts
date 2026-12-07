@@ -1,4 +1,3 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { db } from "@/lib/database/db";
 import { TEST_BASE_URL } from "../constants";
 import { createTestAdminAndShop, createTestCategory, createTestProduct, sessionCookieFor, cleanupTestAdmin } from "../fixtures";

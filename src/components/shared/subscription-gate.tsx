@@ -68,6 +68,8 @@ export function SubscriptionGateProvider({ children }: { children: ReactNode }) 
   // would otherwise force registeredOpen to be re-registered on every step
   // change via the effect right below.
   const stepRef = useRef<GateStep>(step);
+  // Keep ref in sync so open() always reads the latest step without a stale closure.
+  // eslint-disable-next-line react-hooks/refs
   stepRef.current = step;
 
   // Called from api-client.ts on EVERY 403 SUBSCRIPTION_EXPIRED response,

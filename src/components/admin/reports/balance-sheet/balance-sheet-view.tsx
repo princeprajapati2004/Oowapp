@@ -54,18 +54,19 @@ export function BalanceSheetView({ shop }: { shop: ReportPdfShopMeta }) {
   const initialRange = presetToDateStrings("today");
   const [dateRange, setDateRange] = useState<ReportDateRangeValue>({ preset: "today", ...initialRange });
   const [data, setData] = useState<BalanceSheetData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [fetchKey, setFetchKey] = useState("");
+  const loading = fetchKey !== dateRange.to;
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
+    const key = dateRange.to;
     api
-      .get<BalanceSheetData>(`/api/admin/reports/balance-sheet?to=${dateRange.to}`)
+      .get<BalanceSheetData>(`/api/admin/reports/balance-sheet?to=${key}`)
       .then((res) => {
         if (!cancelled) setData(res);
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setFetchKey(key);
       });
     return () => {
       cancelled = true;
@@ -102,7 +103,7 @@ export function BalanceSheetView({ shop }: { shop: ReportPdfShopMeta }) {
       <div className="flex flex-wrap items-center gap-2 print:hidden">
         <ReportDateRangePicker value={dateRange} onChange={setDateRange} />
         <span className="text-sm text-muted-foreground">
-          A balance sheet is a snapshot as of a single date — pick a "to" date above; the "from" side of the picker is unused here.
+          A balance sheet is a snapshot as of a single date — pick a &quot;to&quot; date above; the &quot;from&quot; side of the picker is unused here.
         </span>
       </div>
 

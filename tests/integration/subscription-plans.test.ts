@@ -1,18 +1,16 @@
-import { describe, it, expect, afterEach } from "vitest";
 import { db } from "@/lib/database/db";
 import { TEST_BASE_URL } from "../constants";
 import { cleanupTestPlan } from "../fixtures";
 
-let createdPlanId: string | null = null;
-
-afterEach(async () => {
-  if (createdPlanId) {
-    await cleanupTestPlan(createdPlanId);
-    createdPlanId = null;
-  }
-});
-
 describe("GET /api/subscription/plans", () => {
+  let createdPlanId: string | null = null;
+
+  afterEach(async () => {
+    if (createdPlanId) {
+      await cleanupTestPlan(createdPlanId);
+      createdPlanId = null;
+    }
+  });
   it("lists an active, non-archived plan", async () => {
     const plan = await db.plan.create({
       data: { code: `TEST_${Date.now()}`, name: "Integration Test Plan", isActive: true, isArchived: false },
