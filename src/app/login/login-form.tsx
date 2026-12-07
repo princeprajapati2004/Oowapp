@@ -41,6 +41,13 @@ export function LoginForm() {
       toast.success("Code sent! Check your email.");
     } catch (err) {
       const errorMsg = err instanceof ApiError ? err.message : "Could not send the code";
+      
+      // Check if this is a super admin email
+      if (err instanceof ApiError && err.data?.isSuperAdmin === true) {
+        router.push("/super-admin/login");
+        return;
+      }
+      
       setError(errorMsg);
       toast.error(errorMsg);
     } finally {
