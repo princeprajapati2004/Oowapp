@@ -15,7 +15,11 @@ import { BillScanError } from "@/lib/middleware/api-utils";
 
 export type BillScanCategory = "PURCHASE" | "EXPENSE" | "SALE";
 
-const MODEL = "gemini-3.8-flash";
+// gemini-3.8-flash/3.7-flash/3.1-flash-lite all returned 503 "high demand"
+// during testing (2026-12-07) — 3.5-flash-lite is the one confirmed working
+// reliably for this image+JSON workload. Revisit if Google's availability
+// changes; nothing else in this file is model-specific.
+const MODEL = "gemini-3.5-flash-lite";
 
 let cachedClient: GoogleGenAI | null = null;
 
@@ -165,7 +169,8 @@ async function extract<C extends BillScanCategory>(
       config: { responseMimeType: "application/json", responseSchema },
     });
     text = response.text;
-  } catch {
+  } catch (err) {
+    console.error("bill-scan: Gemini request failed", err);
     throw new BillScanError("Couldn't reach the AI service right now — please enter this bill manually.");
   }
 
@@ -176,12 +181,14 @@ async function extract<C extends BillScanCategory>(
   let parsed: unknown;
   try {
     parsed = JSON.parse(text);
-  } catch {
+  } catch (err) {
+    console.error("bill-scan: Gemini response wasn't valid JSON", err, text);
     throw new BillScanError("Couldn't understand this bill's data — please enter it manually.");
   }
 
   const result = zodSchema.safeParse(parsed);
   if (!result.success) {
+    console.error("bill-scan: Gemini response failed schema validation", result.error.issues, parsed);
     throw new BillScanError("Couldn't understand this bill's data — please enter it manually.");
   }
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
