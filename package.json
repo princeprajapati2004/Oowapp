@@ -17,7 +17,7 @@
   "scripts": {
     "predb": "node scripts/select-db-provider.mjs",
     "dev": "npm run predb && next dev",
-    "build": "npm run predb && prisma generate && prisma migrate deploy && next build --webpack",
+    "build": "npm run predb && prisma generate && node scripts/db-deploy.mjs && next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "postinstall": "npm run predb && prisma generate",
