@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, ShoppingBag, PackagePlus, Wallet, Users, HandCoins, type LucideIcon } from "lucide-react";
+import { Plus, ShoppingBag, PackagePlus, Wallet, Users, HandCoins, ScanLine, type LucideIcon } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -28,6 +28,12 @@ interface QuickAction {
 // not via useSearchParams, so no Suspense boundary is required here) — not
 // yet converted to full pages.
 const ACTIONS: QuickAction[] = [
+  {
+    label: "Scan Bill",
+    description: "Upload a bill photo and let AI fill in a Purchase, Expense, or Sale",
+    icon: ScanLine,
+    href: "/admin/bill-scan",
+  },
   {
     label: "Create Order",
     description: "Create a new customer order and generate bill",

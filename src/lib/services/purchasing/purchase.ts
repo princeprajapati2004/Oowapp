@@ -94,6 +94,7 @@ export async function createPurchase(shopId: string, createdBy: string | null, i
           paymentStatus,
           paymentMethod: input.paymentMethod ?? null,
           notes: input.notes || null,
+          billImageUrl: input.billImageUrl || null,
           clientRequestId: input.clientRequestId ?? null,
           createdBy,
           items: {

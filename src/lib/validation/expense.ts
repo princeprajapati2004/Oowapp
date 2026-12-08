@@ -58,6 +58,10 @@ export const expenseSchema = z.object({
   // Optional link to an existing Party (vendor/supplier).
   partyId: z.string().trim().min(1).nullable().optional(),
   notes: z.string().trim().max(500).optional().or(z.literal("")),
+  // Set by the AI Bill Scan flow (see src/lib/services/bill-scan) — the
+  // scanned bill image, kept for audit trail. Omitted for every other
+  // expense-creation path.
+  billImageUrl: z.string().trim().url().optional(),
 });
 
 export type ExpenseInput = z.infer<typeof expenseSchema>;

@@ -174,6 +174,7 @@ export async function createExpense(shopId: string, createdBy: string, input: Ex
       transactionReference: input.transactionReference || null,
       partyId: input.partyId || null,
       notes: input.notes || null,
+      billImageUrl: input.billImageUrl || null,
     },
     include: { party: { select: VENDOR_SELECT } },
   });

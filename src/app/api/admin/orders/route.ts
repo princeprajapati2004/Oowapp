@@ -85,6 +85,10 @@ const createManualOrderSchema = z.object({
   // cart on the client; @@unique([shopId, clientRequestId]) on Order is the
   // real backstop, this is just the value that constraint keys off.
   clientRequestId: z.string().trim().min(10).max(100).optional(),
+  // Set by the AI Bill Scan flow (see src/lib/services/bill-scan) — the
+  // scanned bill image, kept for audit trail. Omitted for every other
+  // order-creation path.
+  billImageUrl: z.string().trim().url().optional(),
 });
 
 export async function POST(request: Request) {
@@ -274,6 +278,7 @@ export async function POST(request: Request) {
           tableSessionId: tableSession?.id ?? null,
           deliveryAddress: input.deliveryAddress || null,
           notes: input.notes || null,
+          billImageUrl: input.billImageUrl || null,
           subtotal: bill.subtotal,
           taxTotal: bill.taxTotal,
           grandTotal: bill.grandTotal,

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Plus, Search, ShoppingCart } from "lucide-react";
+import { Plus, Search, ShoppingCart, ScanLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -73,12 +73,20 @@ export function PurchasesListView() {
           <h1 className="font-heading text-xl font-semibold">Purchases</h1>
           <p className="text-sm text-muted-foreground">Record supplier stock-ins and track payments.</p>
         </div>
-        <Link href="/admin/purchases/new">
-          <Button className="h-10 gap-1.5">
-            <Plus className="size-4" />
-            New Purchase
-          </Button>
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link href="/admin/bill-scan">
+            <Button variant="outline" className="h-10 gap-1.5">
+              <ScanLine className="size-4" />
+              Scan Bill
+            </Button>
+          </Link>
+          <Link href="/admin/purchases/new">
+            <Button className="h-10 gap-1.5">
+              <Plus className="size-4" />
+              New Purchase
+            </Button>
+          </Link>
+        </div>
       </div>
 
       <div className="relative max-w-sm">

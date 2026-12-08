@@ -35,26 +35,64 @@ interface ItemRow {
   quantity: string;
   purchasePrice: string;
   taxAmount: string;
+  // Set only when this row came from the AI Bill Scan flow and the scanned
+  // product name didn't match anything in the catalog — shown as a hint so
+  // the admin knows what to pick, cleared once they select a real product.
+  scannedName?: string;
 }
 
 function emptyRow(): ItemRow {
   return { productId: "", quantity: "1", purchasePrice: "", taxAmount: "" };
 }
 
-export function PurchaseForm({ products, suppliers: initialSuppliers }: { products: Product[]; suppliers: Supplier[] }) {
+// Prefill produced by the AI Bill Scan flow (see bill-scan-page.tsx) — every
+// field is optional/best-effort, same as a blank form otherwise.
+export interface PurchaseScanPrefill {
+  billImageUrl: string;
+  supplierId?: string;
+  supplierNameRaw?: string | null;
+  invoiceNumber?: string | null;
+  purchaseDate?: string | null;
+  items?: Array<{ productId?: string; quantity: number; purchasePrice: number; scannedName: string }>;
+}
+
+export function PurchaseForm({
+  products,
+  suppliers: initialSuppliers,
+  initialScan,
+}: {
+  products: Product[];
+  suppliers: Supplier[];
+  initialScan?: PurchaseScanPrefill;
+}) {
   const router = useRouter();
   const [suppliers, setSuppliers] = useState<Supplier[]>(initialSuppliers);
-  const [supplierId, setSupplierId] = useState("");
-  const [supplierQuery, setSupplierQuery] = useState("");
+  const [supplierId, setSupplierId] = useState(initialScan?.supplierId ?? "");
+  const [supplierQuery, setSupplierQuery] = useState(() =>
+    !initialScan?.supplierId && initialScan?.supplierNameRaw ? initialScan.supplierNameRaw : ""
+  );
   const [supplierPickerOpen, setSupplierPickerOpen] = useState(false);
   const [addSupplierOpen, setAddSupplierOpen] = useState(false);
-  const [invoiceNumber, setInvoiceNumber] = useState("");
-  const [purchaseDate, setPurchaseDate] = useState(() => new Date().toISOString().slice(0, 10));
-  const [items, setItems] = useState<ItemRow[]>([emptyRow()]);
+  const [invoiceNumber, setInvoiceNumber] = useState(initialScan?.invoiceNumber ?? "");
+  const [purchaseDate, setPurchaseDate] = useState(
+    () => initialScan?.purchaseDate?.slice(0, 10) ?? new Date().toISOString().slice(0, 10)
+  );
+  const [items, setItems] = useState<ItemRow[]>(() =>
+    initialScan?.items?.length
+      ? initialScan.items.map((item) => ({
+          productId: item.productId ?? "",
+          quantity: String(item.quantity || 1),
+          purchasePrice: String(item.purchasePrice || ""),
+          taxAmount: "",
+          scannedName: item.productId ? undefined : item.scannedName,
+        }))
+      : [emptyRow()]
+  );
   const [discountAmount, setDiscountAmount] = useState("");
   const [paidAmount, setPaidAmount] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<string>("CASH");
   const [notes, setNotes] = useState("");
+  const [billImageUrl] = useState(initialScan?.billImageUrl ?? "");
   const [submitting, setSubmitting] = useState(false);
 
   const selectedSupplier = suppliers.find((s) => s.id === supplierId) ?? null;
@@ -82,7 +120,13 @@ export function PurchaseForm({ products, suppliers: initialSuppliers }: { produc
     const product = products.find((p) => p.id === productId);
     updateItem(index, {
       productId,
-      purchasePrice: product?.costPrice != null ? String(product.costPrice) : items[index].purchasePrice,
+      scannedName: undefined,
+      purchasePrice:
+        items[index].scannedName && items[index].purchasePrice
+          ? items[index].purchasePrice // keep the AI-read price for a resolved scanned row
+          : product?.costPrice != null
+            ? String(product.costPrice)
+            : items[index].purchasePrice,
     });
   }
 
@@ -118,6 +162,7 @@ export function PurchaseForm({ products, suppliers: initialSuppliers }: { produc
         paymentMethod: paidAmount ? paymentMethod : undefined,
         notes: notes || undefined,
         clientRequestId: crypto.randomUUID(),
+        billImageUrl: billImageUrl || undefined,
       });
       toast.success("Purchase recorded");
       router.push(`/admin/purchases/${purchase.id}`);
@@ -131,6 +176,18 @@ export function PurchaseForm({ products, suppliers: initialSuppliers }: { produc
   return (
     <div className="max-w-3xl space-y-5">
       <ReportPageHeader title="New Purchase" description="Record stock received from a supplier." />
+
+      {billImageUrl ? (
+        <a
+          href={billImageUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-2 rounded-lg border bg-muted/40 px-3 py-2 text-xs text-muted-foreground hover:bg-muted/60"
+        >
+          <Building2 className="size-3.5 shrink-0" />
+          Pre-filled from a scanned bill — fields below were read by AI, please check them. View scanned image.
+        </a>
+      ) : null}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
@@ -218,41 +275,48 @@ export function PurchaseForm({ products, suppliers: initialSuppliers }: { produc
         <Label>Items</Label>
         <div className="space-y-2">
           {items.map((row, index) => (
-            <div key={index} className="grid grid-cols-1 gap-2 rounded-lg p-3 ring-1 ring-foreground/10 sm:grid-cols-[2fr_1fr_1fr_1fr_auto]">
-              <ReportSelect
-                value={row.productId || "__none__"}
-                onValueChange={(v) => onProductSelected(index, v === "__none__" ? "" : v)}
-                options={[{ value: "__none__", label: "Select product" }, ...productOptions]}
-              />
-              <Input
-                type="number"
-                min="1"
-                placeholder="Qty"
-                value={row.quantity}
-                onChange={(e) => updateItem(index, { quantity: e.target.value })}
-                className="h-10"
-              />
-              <Input
-                type="number"
-                min="0"
-                step="0.01"
-                placeholder="Price/unit"
-                value={row.purchasePrice}
-                onChange={(e) => updateItem(index, { purchasePrice: e.target.value })}
-                className="h-10"
-              />
-              <Input
-                type="number"
-                min="0"
-                step="0.01"
-                placeholder="Tax (optional)"
-                value={row.taxAmount}
-                onChange={(e) => updateItem(index, { taxAmount: e.target.value })}
-                className="h-10"
-              />
-              <Button variant="ghost" size="icon" onClick={() => removeRow(index)} aria-label="Remove item">
-                <Trash2 className="size-4" />
-              </Button>
+            <div key={index} className="space-y-1 rounded-lg p-3 ring-1 ring-foreground/10">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-[2fr_1fr_1fr_1fr_auto]">
+                <ReportSelect
+                  value={row.productId || "__none__"}
+                  onValueChange={(v) => onProductSelected(index, v === "__none__" ? "" : v)}
+                  options={[{ value: "__none__", label: "Select product" }, ...productOptions]}
+                />
+                <Input
+                  type="number"
+                  min="1"
+                  placeholder="Qty"
+                  value={row.quantity}
+                  onChange={(e) => updateItem(index, { quantity: e.target.value })}
+                  className="h-10"
+                />
+                <Input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="Price/unit"
+                  value={row.purchasePrice}
+                  onChange={(e) => updateItem(index, { purchasePrice: e.target.value })}
+                  className="h-10"
+                />
+                <Input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="Tax (optional)"
+                  value={row.taxAmount}
+                  onChange={(e) => updateItem(index, { taxAmount: e.target.value })}
+                  className="h-10"
+                />
+                <Button variant="ghost" size="icon" onClick={() => removeRow(index)} aria-label="Remove item">
+                  <Trash2 className="size-4" />
+                </Button>
+              </div>
+              {row.scannedName ? (
+                <p className="text-xs text-amber-600 dark:text-amber-500">
+                  AI read &ldquo;{row.scannedName}&rdquo; from the bill — no matching product found, please select one above.
+                </p>
+              ) : null}
             </div>
           ))}
         </div>
