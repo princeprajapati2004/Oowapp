@@ -46,7 +46,6 @@ export function OrderActionBar({
   paymentStatus,
   nextStatus,
   busy,
-  printing,
   onCancel,
   onConfirm,
   onAdvance,
@@ -58,7 +57,6 @@ export function OrderActionBar({
   paymentStatus: PaymentStatus;
   nextStatus: OrderStatus | null;
   busy: boolean;
-  printing: boolean;
   onCancel: () => void;
   onConfirm: () => void;
   onAdvance: (next: OrderStatus) => void;
@@ -72,11 +70,10 @@ export function OrderActionBar({
         <button
           type="button"
           onClick={onPrint}
-          disabled={printing}
           className={cn(actionButtonBase, "text-white")}
           style={{ backgroundColor: orderDetailColors.darkNavy }}
         >
-          {printing ? <Loader2 className="size-4 animate-spin" /> : <Printer className="size-[18px]" />}
+          <Printer className="size-[18px]" />
           Print Receipt
         </button>
       </div>
@@ -90,11 +87,10 @@ export function OrderActionBar({
           <button
             type="button"
             onClick={onPrint}
-            disabled={printing}
             className={cn(actionButtonBase, "text-white")}
             style={{ backgroundColor: orderDetailColors.darkNavy }}
           >
-            {printing ? <Loader2 className="size-4 animate-spin" /> : <Printer className="size-[18px]" />}
+            <Printer className="size-[18px]" />
             Print Receipt
           </button>
           <button
@@ -124,11 +120,10 @@ export function OrderActionBar({
         <button
           type="button"
           onClick={onPrint}
-          disabled={printing}
           className={cn(actionButtonBase, "text-white")}
           style={{ backgroundColor: orderDetailColors.darkNavy }}
         >
-          {printing ? <Loader2 className="size-4 animate-spin" /> : <Printer className="size-[18px]" />}
+          <Printer className="size-[18px]" />
           Print Receipt
         </button>
       </div>

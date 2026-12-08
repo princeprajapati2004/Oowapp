@@ -51,48 +51,6 @@ enum PrintFormat {
   A3
 }
 
-// How a PrinterProfile is reached — see src/lib/printing.
-enum PrinterConnectionType {
-  BLUETOOTH
-  WIFI
-  USB
-  SYSTEM
-}
-
-// Actual verified connection state — never set to CONNECTED except after a
-// real handshake/test succeeds. Distinct from PrintJobStatus, which tracks
-// individual jobs, not the printer's live link.
-enum PrinterConnectionStatus {
-  DISCONNECTED
-  CONNECTING
-  CONNECTED
-  ERROR
-  UNSUPPORTED
-}
-
-enum PrintJobDocumentType {
-  BILL
-  KITCHEN_TICKET
-  TEST
-}
-
-enum PrintJobStatus {
-  PENDING
-  PRINTING
-  COMPLETED
-  FAILED
-  RETRYING
-  CANCELLED
-}
-
-// A registered Local Print Agent process (see print-agent/). ONLINE/OFFLINE
-// is derived from heartbeat recency, not a live connection — a missed
-// heartbeat window flips it to OFFLINE (see print-agent-heartbeat.ts).
-enum PrintAgentStatus {
-  ONLINE
-  OFFLINE
-}
-
 enum ShopStatus {
   ACTIVE
   SUSPENDED
@@ -682,10 +640,6 @@ model Shop {
   menuImports            MenuImport[]
   expenses               Expense[]
   kitchenTickets         KitchenTicket[]
-  printerProfiles        PrinterProfile[]
-  printJobs              PrintJob[]
-  printAgents            PrintAgent[]
-  printAgentPairingCodes PrintAgentPairingCode[]
   returnRequests         ReturnRequest[]
   lossDamageRecords      LossDamageRecord[]
   purchases              Purchase[]
@@ -1708,144 +1662,6 @@ model KotItem {
   @@map("kot_items")
 }
 
-// A configured printer — one row per printer the owner has added in
-// Settings → Printer Settings, regardless of connection method. connection*
-// fields are only meaningful for their matching connectionType (e.g.
-// ipAddress/port only apply to WIFI). status/statusMessage/lastConnectedAt
-// reflect the last time this exact printer was actually verified — never
-// written to CONNECTED except after a real handshake succeeds (browser
-// GATT/USB connections are per-tab/per-session and can't be "connected" at
-// rest in the database; this stores the last known-good state and the
-// bluetoothDeviceId used to skip the chooser on a same-browser reconnect).
-model PrinterProfile {
-  id             String                @id @default(cuid())
-  shopId         String
-  shop           Shop                  @relation(fields: [shopId], references: [id], onDelete: Cascade)
-  name           String
-  connectionType PrinterConnectionType
-  paperSize      PrintFormat
-  purpose        String? // "Kitchen" | "Counter" | "Billing" | free text — informational routing hint
-  isDefault      Boolean               @default(false)
-  isActive       Boolean               @default(true)
-
-  // WIFI
-  ipAddress String?
-  port      Int?
-  protocol  String? // "RAW" | "ESC_POS"
-
-  // BLUETOOTH — deviceId is what navigator.bluetooth.getDevices() can match
-  // against for a same-browser reconnect without re-showing the chooser;
-  // it is not a secret and is meaningless outside the browser that paired it.
-  bluetoothDeviceId   String?
-  bluetoothDeviceName String?
-
-  // USB
-  usbVendorId  Int?
-  usbProductId Int?
-
-  // Local Print Agent — when set, this printer is not reached by the browser
-  // at all; connectionType/ipAddress/usb*/bluetooth* above describe the
-  // physical link between the agent's PC and the printer, and printing is
-  // done by the agent against the OS print spooler using systemPrinterName.
-  agentId           String?
-  agent             PrintAgent? @relation(fields: [agentId], references: [id], onDelete: SetNull)
-  systemPrinterName String? // exact Windows-installed printer name reported by the agent
-
-  status          PrinterConnectionStatus @default(DISCONNECTED)
-  statusMessage   String?
-  lastConnectedAt DateTime?
-  lastTestAt      DateTime?
-  lastTestSuccess Boolean?
-  createdAt       DateTime                @default(now())
-  updatedAt       DateTime                @updatedAt
-
-  printJobs PrintJob[]
-
-  @@unique([agentId, systemPrinterName])
-  @@index([shopId])
-  @@index([agentId])
-  @@map("printer_profiles")
-}
-
-// One row per print attempt — the queue. Printing must never block on or
-// duplicate Order/Payment records (print spec's own "printing is read-only"
-// rule), so this is entirely separate from Order/OrderStatusEvent.
-model PrintJob {
-  id           String               @id @default(cuid())
-  shopId       String
-  shop         Shop                 @relation(fields: [shopId], references: [id], onDelete: Cascade)
-  printerId    String?
-  printer      PrinterProfile?      @relation(fields: [printerId], references: [id], onDelete: SetNull)
-  documentType PrintJobDocumentType
-  orderId      String?
-  format       PrintFormat
-  status       PrintJobStatus       @default(PENDING)
-  attempts     Int                  @default(0)
-  errorMessage String?
-  createdAt    DateTime             @default(now())
-  updatedAt    DateTime             @updatedAt
-
-  // Local Print Agent claiming/delivery — agentId+claimedAt are set
-  // atomically on the PENDING->PRINTING transition (a conditional update,
-  // not a separate CLAIMED status) so two agent polls/retries can never both
-  // "win" the same job. idempotencyKey lets the caller that created the job
-  // (e.g. auto-print-on-order-completion) safely retry without double
-  // printing, mirroring Order.clientRequestId. payload is the fully
-  // rendered, ready-to-send print data (base64 ESC/POS bytes for agent
-  // jobs) computed server-side at creation time, since the agent has no
-  // browser/DOM to build it itself.
-  agentId        String?
-  agent          PrintAgent? @relation(fields: [agentId], references: [id], onDelete: SetNull)
-  claimedAt      DateTime?
-  idempotencyKey String?
-  payload        String?     @db.Text
-
-  @@unique([shopId, idempotencyKey])
-  @@index([shopId])
-  @@index([printerId])
-  @@index([agentId, status])
-  @@map("print_jobs")
-}
-
-// A registered Local Print Agent process running on the owner's PC (see
-// print-agent/). One agent can host many discovered printers. secretHash is
-// the only credential stored — the plaintext bearer secret is shown to the
-// owner/agent exactly once at pairing time and never persisted server-side.
-model PrintAgent {
-  id           String           @id @default(cuid())
-  shopId       String
-  shop         Shop             @relation(fields: [shopId], references: [id], onDelete: Cascade)
-  name         String // owner-editable label, defaults to computerName
-  computerName String
-  secretHash   String
-  version      String?
-  status       PrintAgentStatus @default(OFFLINE)
-  lastSeenAt   DateTime?
-  createdAt    DateTime         @default(now())
-  updatedAt    DateTime         @updatedAt
-
-  printers  PrinterProfile[]
-  printJobs PrintJob[]
-
-  @@index([shopId])
-  @@map("print_agents")
-}
-
-// Short-lived, single-use pairing code the owner generates from Printer
-// Settings and pastes into the Local Print Agent during first-run setup.
-// DB-backed (not in-memory) so it survives serverless instance rotation.
-model PrintAgentPairingCode {
-  id        String    @id @default(cuid())
-  shopId    String
-  shop      Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
-  code      String    @unique
-  expiresAt DateTime
-  usedAt    DateTime?
-  createdAt DateTime  @default(now())
-
-  @@index([shopId])
-  @@map("print_agent_pairing_codes")
-}
 
 // ─── Order Display Management ──────────────────────────────────────────────
 

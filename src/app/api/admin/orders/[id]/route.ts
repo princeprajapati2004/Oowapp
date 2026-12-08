@@ -14,7 +14,6 @@ import { resolveOrderItems } from "@/lib/services/orders/order-items";
 import { recomputePaymentStatus } from "@/lib/services/orders/order-payment-status";
 import { sendOrderStatusNotification } from "@/lib/services/notifications/push";
 import { createNotification } from "@/lib/services/notifications/notification";
-import { triggerAutoPrintForCompletedOrder } from "@/lib/services/print/auto-print";
 import { publishOrderEvent, toOrderEvent, toAdminOrderEvent } from "@/lib/server/order-events";
 import {
   ORDER_STATUSES,
@@ -505,9 +504,6 @@ export async function PATCH(
         link: `/admin/orders/${id}`,
       }).catch(() => {});
 
-      if (data.status === "COMPLETED") {
-        triggerAutoPrintForCompletedOrder(existing.shopId, id).catch(() => {});
-      }
     }
 
     publishOrderEvent(existing.shopId, { type: "order.updated", order: toOrderEvent(updated) });

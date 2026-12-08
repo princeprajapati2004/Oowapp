@@ -8,7 +8,6 @@ import { toast } from "sonner";
 import {
   ArrowLeft,
   MoreHorizontal,
-  Loader2,
   Printer,
   Download,
   Barcode,
@@ -39,8 +38,6 @@ import { useOrderEvents } from "@/lib/hooks/use-order-events";
 import { useBillActions, toBillOrderData, type BillShopData } from "@/lib/hooks/use-bill-actions";
 import { PrintOnlyBill } from "@/components/printing/bill-document";
 import { PrintPreviewModal } from "@/components/printing/print-preview-modal";
-import { printBill } from "@/lib/printing/print-service";
-import { printViaSystemDialog } from "@/lib/printing/adapters/system-print";
 import { buildWhatsAppUrl } from "@/lib/services/notifications/whatsapp";
 import { buildUpiPaymentUri } from "@/lib/utils/upi";
 import { getPayableTotal, type BillCharge } from "@/lib/services/orders/billing";
@@ -146,38 +143,10 @@ export function OrderDetailPage({
       : null;
 
   const billActions = useBillActions(toBillOrderData(order), shop);
-  const [printingBill, setPrintingBill] = useState(false);
-  // "Print Invoice" from the Create Order success screen (section 20) lands
-  // here with autoPrint=1 — same lazy-initial-state convention as
-  // showCreatedBanner/paymentOpen above, so the preview opens on first
-  // render instead of needing an effect that would setState during an
-  // effect body.
   const [showPrintPreview, setShowPrintPreview] = useState(!!autoPrint);
 
-  // Opens the preview modal — actual print dispatched from there.
   function handlePrintBill() {
-    if (printingBill) return;
     setShowPrintPreview(true);
-  }
-
-  async function executePrint() {
-    if (printingBill) return;
-    setPrintingBill(true);
-    try {
-      const outcome = await printBill(toBillOrderData(order), shop);
-      if (!outcome.ok) {
-        toast.error(outcome.error ?? "Print failed", {
-          action: { label: "Print via browser", onClick: () => printViaSystemDialog() },
-        });
-      } else if (outcome.queued) {
-        toast.success(`Sent to Local Print Agent — printing on ${outcome.printer?.name}…`);
-      } else if (outcome.printer && outcome.printer.connectionType !== "SYSTEM") {
-        toast.success(`Sent to ${outcome.printer.name}`);
-      }
-      setShowPrintPreview(false);
-    } finally {
-      setPrintingBill(false);
-    }
   }
 
   useEffect(() => {
@@ -419,8 +388,8 @@ export function OrderDetailPage({
                     <DropdownMenuSeparator />
                   </>
                 )}
-                <DropdownMenuItem disabled={printingBill} onClick={handlePrintBill}>
-                  {printingBill ? <Loader2 className="size-4 animate-spin" /> : <Printer className="size-4" />} Print Receipt
+                <DropdownMenuItem onClick={handlePrintBill}>
+                  <Printer className="size-4" /> Print Receipt
                 </DropdownMenuItem>
                 <DropdownMenuItem disabled={billActions.downloadingPdf} onClick={billActions.downloadPdf}>
                   <Download className="size-4" /> Download PDF
@@ -594,7 +563,6 @@ export function OrderDetailPage({
               paymentStatus={paymentStatus}
               nextStatus={nextStatus}
               busy={actionLoading}
-              printing={printingBill}
               onCancel={() => setCancelOpen(true)}
               onConfirm={() => nextStatus && advanceStatus(nextStatus)}
               onAdvance={advanceStatus}
@@ -626,11 +594,9 @@ export function OrderDetailPage({
       <PrintPreviewModal
         open={showPrintPreview}
         onClose={() => setShowPrintPreview(false)}
-        onConfirmPrint={executePrint}
         order={toBillOrderData(order)}
         shop={shop}
         format={shop.printFormat}
-        printing={printingBill}
       />
     </>
   );

@@ -10,7 +10,6 @@ import { OPEN_STATUSES, computeSessionBill } from "@/lib/services/orders/table-s
 import { processOrderPaidRewards } from "@/lib/services/loyalty/rewards";
 import { buildReturnPolicySnapshot } from "@/lib/services/returns/return-eligibility";
 import { writeAuditLog, extractRequestMeta } from "@/lib/services/business/audit-log";
-import { triggerAutoPrintForCompletedOrder } from "@/lib/services/print/auto-print";
 import type { StaffRole, Prisma } from "@/generated/prisma/client";
 
 type TableSessionAction =
@@ -444,12 +443,6 @@ async function closeTable(
   for (const order of completedOrders) {
     publishOrderEvent(shopId, { type: "order.updated", order: toOrderEvent(order) });
   }
-  if (paymentMethod !== "VOID") {
-    for (const order of completedOrders) {
-      triggerAutoPrintForCompletedOrder(shopId, order.id).catch(() => {});
-    }
-  }
-
   writeAuditLog({
     action: paymentMethod === "VOID" ? "TABLE_SESSION_RELEASED" : "TABLE_SESSION_MARKED_PAID",
     ...actorAuditFields(actor),

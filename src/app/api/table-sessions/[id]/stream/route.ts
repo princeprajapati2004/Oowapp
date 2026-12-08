@@ -29,9 +29,7 @@ export async function GET(
     if (
       event.type === "notification.created" ||
       event.type === "return.created" ||
-      event.type === "return.updated" ||
-      event.type === "print.job.created" ||
-      event.type === "print.job.updated"
+      event.type === "return.updated"
     ) {
       return false;
     }

@@ -22,7 +22,6 @@ import { formatOrderDateParts } from "@/lib/utils/date";
 import { cn } from "@/lib/utils";
 import { useOrderEvents } from "@/lib/hooks/use-order-events";
 import { toBillOrderData, type BillShopData } from "@/lib/hooks/use-bill-actions";
-import { printBill } from "@/lib/printing/print-service";
 import {
   STATUS_LABELS,
   STATUS_BADGE_CLASS,
@@ -77,19 +76,15 @@ function OrderCounterCard({
   currency,
   shop,
   updating,
-  printing,
   onRecordPayment,
   onComplete,
-  onPrint,
 }: {
   order: AdminOrderEventOrder;
   currency: string;
   shop: BillShopData;
   updating: boolean;
-  printing: boolean;
   onRecordPayment: (order: AdminOrderEventOrder) => void;
   onComplete: (order: AdminOrderEventOrder) => void;
-  onPrint: (order: AdminOrderEventOrder) => void;
 }) {
   void shop;
   const status = order.status as OrderStatus;
@@ -165,8 +160,13 @@ function OrderCounterCard({
             Mark Complete
           </Button>
         )}
-        <Button size="sm" variant="outline" className="gap-1.5" disabled={printing} onClick={() => onPrint(order)}>
-          {printing ? <Loader2 className="size-3.5 animate-spin" /> : <Printer className="size-3.5" />}
+        <Button
+          size="sm"
+          variant="outline"
+          className="gap-1.5"
+          onClick={() => window.open(`/admin/orders/${order.id}?autoprint=1`, "_blank")}
+        >
+          <Printer className="size-3.5" />
           Print Receipt
         </Button>
         <Button size="sm" variant="ghost" className="ml-auto gap-1.5" render={<Link href={`/admin/orders/${order.id}`} />}>
@@ -220,7 +220,6 @@ export function CashCounter({
   const [completedToday, setCompletedToday] = useState(completedTodayInitial);
   const [query, setQuery] = useState("");
   const [updatingId, setUpdatingId] = useState<string | null>(null);
-  const [printingId, setPrintingId] = useState<string | null>(null);
   const [paymentOrder, setPaymentOrder] = useState<AdminOrderEventOrder | null>(null);
 
   function refetchOrder(id: string) {
@@ -264,22 +263,6 @@ export function CashCounter({
       toast.error(err instanceof ApiError ? err.message : "Failed to update order");
     } finally {
       setUpdatingId(null);
-    }
-  }
-
-  async function handlePrint(order: AdminOrderEventOrder) {
-    setPrintingId(order.id);
-    try {
-      const outcome = await printBill(toBillOrderData(order), shop);
-      if (!outcome.ok) {
-        toast.error(outcome.error ?? "Print failed");
-      } else if (outcome.printer && outcome.printer.connectionType !== "SYSTEM") {
-        toast.success(`Sent to ${outcome.printer.name}`);
-      }
-    } catch {
-      toast.error("Print failed");
-    } finally {
-      setPrintingId(null);
     }
   }
 
@@ -330,10 +313,8 @@ export function CashCounter({
                   currency={currency}
                   shop={shop}
                   updating={updatingId === order.id}
-                  printing={printingId === order.id}
                   onRecordPayment={setPaymentOrder}
                   onComplete={completeOrder}
-                  onPrint={handlePrint}
                 />
               ))}
             </div>
