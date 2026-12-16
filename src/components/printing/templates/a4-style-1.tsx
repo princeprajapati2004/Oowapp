@@ -7,25 +7,43 @@ import type { BillOrderData, BillShopData } from "@/lib/hooks/use-bill-actions";
 
 // A4 Style 1 — Professional Invoice: the traditional business-invoice
 // layout (header block, invoice meta, customer block, itemized table,
-// totals, payment info, signature line).
-export function A4Style1Invoice({ order, shop }: { order: BillOrderData; shop: BillShopData }) {
+// totals, payment info, signature line). Also doubles as the shared layout
+// for A5/A6/Letter/Legal/Custom — widthMm/heightMm let BillDocument resize
+// this same design to any of those paper geometries (see bill-document.tsx)
+// instead of duplicating the markup per size.
+export function A4Style1Invoice({
+  order,
+  shop,
+  widthMm = 210,
+  heightMm = 297,
+}: {
+  order: BillOrderData;
+  shop: BillShopData;
+  widthMm?: number;
+  heightMm?: number;
+}) {
   const { date } = formatOrderDateParts(order.createdAt);
   const { finalTotal, discountAmt, isPaid, paidAmount, balance } = deriveBillFigures(order);
+  const marginMm = shop.printMarginMm ?? 10;
+  const showCustomer = shop.printShowCustomerDetails && (order.customerName || order.customerPhone || order.deliveryAddress);
+
+  const contactParts = [
+    shop.printShowBusinessDetails && shop.phone,
+    shop.printShowGstDetails && shop.gstNumber && `GSTIN: ${shop.gstNumber}`,
+  ].filter(Boolean) as string[];
 
   return (
-    <div className="mx-auto bg-white text-black" style={{ width: "210mm", minHeight: "297mm", padding: "10mm" }}>
+    <div className="mx-auto bg-white text-black" style={{ width: `${widthMm}mm`, minHeight: `${heightMm}mm`, padding: `${marginMm}mm` }}>
       {/* Header */}
       <div className="flex items-start justify-between gap-6 border-b-2 border-black pb-4">
         <div className="flex items-start gap-3">
-          {shop.logoUrl && (
+          {shop.printShowLogo && shop.logoUrl && (
             <Image src={shop.logoUrl} alt="" width={56} height={56} unoptimized className="rounded object-cover" />
           )}
           <div>
             <p className="text-xl font-bold">{shop.businessName}</p>
-            {shop.address && <p className="text-xs text-gray-600">{shop.address}</p>}
-            <p className="text-xs text-gray-600">
-              {[shop.phone, shop.gstNumber && `GSTIN: ${shop.gstNumber}`].filter(Boolean).join("  ·  ")}
-            </p>
+            {shop.printShowBusinessDetails && shop.address && <p className="text-xs text-gray-600">{shop.address}</p>}
+            {contactParts.length > 0 && <p className="text-xs text-gray-600">{contactParts.join("  ·  ")}</p>}
           </div>
         </div>
         <div className="text-right">
@@ -39,7 +57,7 @@ export function A4Style1Invoice({ order, shop }: { order: BillOrderData; shop: B
       </div>
 
       {/* Customer */}
-      {(order.customerName || order.customerPhone || order.deliveryAddress) && (
+      {showCustomer && (
         <div className="mt-4 rounded border border-gray-300 p-3">
           <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">Billed To</p>
           {order.customerName && <p className="text-sm font-medium">{order.customerName}</p>}
@@ -127,10 +145,23 @@ export function A4Style1Invoice({ order, shop }: { order: BillOrderData; shop: B
         </div>
       )}
 
-      {/* Signature */}
+      {/* Terms & Conditions */}
+      {shop.printTermsAndConditions && (
+        <div className="mt-6 border-t border-gray-300 pt-3 text-[10px] text-gray-500" style={{ pageBreakInside: "avoid" }}>
+          <p className="font-semibold text-gray-700">Terms &amp; Conditions</p>
+          <p style={{ whiteSpace: "pre-line" }}>{shop.printTermsAndConditions}</p>
+        </div>
+      )}
+
+      {/* Signature — always shown (matches the pre-existing fixed "Authorized
+          Signature" line); printSignatureText/ImageUrl only customize it. */}
       <div className="mt-16 flex justify-end" style={{ pageBreakInside: "avoid" }}>
         <div className="w-56 text-center">
-          <div className="border-t border-gray-400 pt-1 text-xs text-gray-600">Authorized Signature</div>
+          {shop.printSignatureImageUrl && (
+            // eslint-disable-next-line @next/next/no-img-element -- arbitrary owner-uploaded signature image, not an optimizable site asset
+            <img src={shop.printSignatureImageUrl} alt="" className="mx-auto mb-1 h-10 object-contain" />
+          )}
+          <div className="border-t border-gray-400 pt-1 text-xs text-gray-600">{shop.printSignatureText || "Authorized Signature"}</div>
         </div>
       </div>
     </div>

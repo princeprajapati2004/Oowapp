@@ -4,6 +4,7 @@ import { Banknote } from "lucide-react";
 import { getAdminSession } from "@/lib/middleware/session";
 import { getStaffSession } from "@/lib/middleware/staff-session";
 import { getShopById } from "@/lib/services/business/shop";
+import type { PrintOrientation } from "@/lib/types/print";
 import { db } from "@/lib/database/db";
 import { toAdminOrderEvent } from "@/lib/server/order-events";
 import { Button } from "@/components/ui/button";
@@ -101,6 +102,18 @@ export default async function CounterPage() {
         enableTableNumber: (shopAny.enableTableNumber as boolean) ?? true,
         enableOrderBarcodeLabels: (shopAny.enableOrderBarcodeLabels as boolean) ?? false,
         printFormat: shop.printFormat,
+        printOrientation: (shopAny.printOrientation as PrintOrientation) ?? "PORTRAIT",
+        printMarginMm: (shopAny.printMarginMm as number | null) ?? null,
+        printCustomWidthMm: (shopAny.printCustomWidthMm as number | null) ?? null,
+        printCustomHeightMm: (shopAny.printCustomHeightMm as number | null) ?? null,
+        printFontScale: (shopAny.printFontScale as number) ?? 100,
+        printShowLogo: (shopAny.printShowLogo as boolean) ?? true,
+        printShowBusinessDetails: (shopAny.printShowBusinessDetails as boolean) ?? true,
+        printShowGstDetails: (shopAny.printShowGstDetails as boolean) ?? true,
+        printShowCustomerDetails: (shopAny.printShowCustomerDetails as boolean) ?? true,
+        printTermsAndConditions: (shopAny.printTermsAndConditions as string | null) ?? null,
+        printSignatureText: (shopAny.printSignatureText as string | null) ?? null,
+        printSignatureImageUrl: (shopAny.printSignatureImageUrl as string | null) ?? null,
       }}
     />
   );

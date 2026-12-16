@@ -1,4 +1,4 @@
-import { printFormatPageCss, type PrintFormat } from "@/lib/types/print";
+import { printFormatPageCss, resolvePaperGeometry, type PrintFormat } from "@/lib/types/print";
 import type { BillOrderData, BillShopData } from "@/lib/hooks/use-bill-actions";
 import { ThermalReceipt } from "./templates/thermal-receipt";
 import { A4Style1Invoice } from "./templates/a4-style-1";
@@ -16,7 +16,9 @@ export type BillDocumentProps = {
 // One bill data model (BillOrderData/BillShopData — already the single
 // source used by useBillActions and the PDF download), many presentation
 // templates. Adding a format means adding a case here, never a second bill
-// calculation.
+// calculation. A5/A6/LETTER/LEGAL/CUSTOM all route through A4Style1Invoice
+// parametrized to the resolved paper geometry rather than four new
+// from-scratch designs per size — see resolvePaperGeometry's doc comment.
 function renderTemplate({ format, order, shop }: BillDocumentProps) {
   switch (format) {
     case "THERMAL_58":
@@ -24,7 +26,14 @@ function renderTemplate({ format, order, shop }: BillDocumentProps) {
     case "THERMAL_80":
       return <ThermalReceipt order={order} shop={shop} width="80" />;
     case "A4_STYLE_1":
-      return <A4Style1Invoice order={order} shop={shop} />;
+    case "A5":
+    case "A6":
+    case "LETTER":
+    case "LEGAL":
+    case "CUSTOM": {
+      const g = resolvePaperGeometry(format, shop);
+      return <A4Style1Invoice order={order} shop={shop} widthMm={g.widthMm} heightMm={g.heightMm ?? 297} />;
+    }
     case "A4_STYLE_2":
       return <A4Style2Invoice order={order} shop={shop} />;
     case "A4_STYLE_3":
@@ -67,12 +76,22 @@ const CSS_FALLBACKS = `
 .mt-24 { margin-top: 6rem; }
 `;
 
+// Tailwind's text-* utilities are rem-based (relative to the root/html font
+// size, not the parent), so scaling the root font size at print time scales
+// every template's typography/spacing proportionally without touching each
+// template's className list — this is the entire "Font Size" setting.
+function fontScaleCss(fontScale: number): string {
+  if (fontScale === 100) return "";
+  return `@media print { :root { font-size: ${(16 * fontScale) / 100}px; } }`;
+}
+
 /** Renders the selected format's template plus its matching @page rule. Visible wherever mounted — callers decide on-screen vs print-only placement (see PrintOnlyBill). */
 export function BillDocument(props: BillDocumentProps) {
+  const pageCss = printFormatPageCss(props.format, props.shop) + fontScaleCss(props.shop.printFontScale) + CSS_FALLBACKS;
   return (
     <>
       {/* Static, non-order-derived CSS strings — not user input. */}
-      <style dangerouslySetInnerHTML={{ __html: printFormatPageCss(props.format) + CSS_FALLBACKS }} />
+      <style dangerouslySetInnerHTML={{ __html: pageCss }} />
       {renderTemplate(props)}
     </>
   );

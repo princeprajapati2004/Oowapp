@@ -12,21 +12,22 @@ export function A4Style4Invoice({ order, shop }: { order: BillOrderData; shop: B
   const { date, dayTime } = formatOrderDateParts(order.createdAt);
   const { finalTotal, isPaid } = deriveBillFigures(order);
   const qr = shop.paymentQrImageUrl;
+  const marginMm = shop.printMarginMm ?? 14;
 
   return (
-    <div className="mx-auto bg-white text-black" style={{ width: "210mm", minHeight: "297mm", padding: "14mm" }}>
+    <div className="mx-auto bg-white text-black" style={{ width: "210mm", minHeight: "297mm", padding: `${marginMm}mm` }}>
       <div className="text-center">
-        {shop.logoUrl && (
+        {shop.printShowLogo && shop.logoUrl && (
           <Image src={shop.logoUrl} alt="" width={64} height={64} unoptimized className="mx-auto mb-2 rounded-full object-cover" />
         )}
         <p className="text-2xl font-bold">{shop.businessName}</p>
-        {shop.address && <p className="text-sm text-gray-500">{shop.address}</p>}
-        {shop.phone && <p className="text-sm text-gray-500">{shop.phone}</p>}
+        {shop.printShowBusinessDetails && shop.address && <p className="text-sm text-gray-500">{shop.address}</p>}
+        {shop.printShowBusinessDetails && shop.phone && <p className="text-sm text-gray-500">{shop.phone}</p>}
       </div>
 
       <div className="mt-6 flex justify-between text-sm text-gray-600">
         <span>Bill #{order.billNumber} · {date} · {dayTime.split(" • ")[1]}</span>
-        {order.customerName && <span>{order.customerName}</span>}
+        {shop.printShowCustomerDetails && order.customerName && <span>{order.customerName}</span>}
       </div>
 
       <table className="mt-4 w-full text-base" style={{ borderCollapse: "collapse" }}>
@@ -63,7 +64,24 @@ export function A4Style4Invoice({ order, shop }: { order: BillOrderData; shop: B
         )}
       </div>
 
+      {shop.printTermsAndConditions && (
+        <div className="mt-8 border-t border-gray-200 pt-3 text-xs text-gray-500" style={{ pageBreakInside: "avoid" }}>
+          <p className="font-semibold text-gray-700">Terms &amp; Conditions</p>
+          <p style={{ whiteSpace: "pre-line" }}>{shop.printTermsAndConditions}</p>
+        </div>
+      )}
+
       <p className="mt-10 text-center text-lg font-semibold text-gray-700">Thank you for your business!</p>
+
+      <div className="mt-6 flex justify-end" style={{ pageBreakInside: "avoid" }}>
+        <div className="w-56 text-center">
+          {shop.printSignatureImageUrl && (
+            // eslint-disable-next-line @next/next/no-img-element -- arbitrary owner-uploaded signature image, not an optimizable site asset
+            <img src={shop.printSignatureImageUrl} alt="" className="mx-auto mb-1 h-10 object-contain" />
+          )}
+          <div className="border-t border-gray-300 pt-1 text-xs text-gray-500">{shop.printSignatureText || "Authorized Signature"}</div>
+        </div>
+      </div>
     </div>
   );
 }

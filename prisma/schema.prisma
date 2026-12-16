@@ -49,6 +49,23 @@ enum PrintFormat {
   A4_STYLE_3
   A4_STYLE_4
   A3
+  // A5/A6/LETTER/LEGAL/CUSTOM all render through the Style 1 invoice layout
+  // parametrized to the chosen paper geometry (see resolvePaperGeometry in
+  // src/lib/types/print.ts) rather than four new from-scratch designs per
+  // size — Styles 2-4 and A3 stay fixed at their original size.
+  A5
+  A6
+  LETTER
+  LEGAL
+  CUSTOM
+}
+
+// Portrait/landscape only applies to the resizable format family above
+// (A4_STYLE_1/A5/A6/LETTER/LEGAL/CUSTOM) — Styles 2-4/A3/thermal keep their
+// original fixed layout regardless of this setting.
+enum PrintOrientation {
+  PORTRAIT
+  LANDSCAPE
 }
 
 enum ShopStatus {
@@ -569,6 +586,23 @@ model Shop {
   // OFF by default (print spec §28) — when on, completing payment on an
   // order automatically queues a bill print on the default printer.
   autoPrintCompletedBill Boolean     @default(false)
+
+  // Advanced print settings — orientation/custom size only affect the
+  // resizable format family (see PrintFormat enum doc comment above).
+  // marginMm/fontScale null/100 = use each template's own historical
+  // default rather than an explicit override.
+  printOrientation         PrintOrientation @default(PORTRAIT)
+  printMarginMm            Int?
+  printCustomWidthMm       Float?
+  printCustomHeightMm      Float?
+  printFontScale           Int              @default(100)
+  printShowLogo            Boolean          @default(true)
+  printShowBusinessDetails Boolean          @default(true)
+  printShowGstDetails      Boolean          @default(true)
+  printShowCustomerDetails Boolean          @default(true)
+  printTermsAndConditions  String?          @db.Text
+  printSignatureText       String?
+  printSignatureImageUrl   String?
 
   isPublished Boolean @default(true)
 

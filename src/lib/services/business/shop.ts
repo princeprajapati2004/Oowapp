@@ -2,7 +2,7 @@ import { db } from "@/lib/database/db";
 import { slugify, randomSuffix } from "@/lib/utils/slugify";
 import { isDeliveryFirst, type BusinessType } from "@/lib/config/business-types";
 import { NotFoundError } from "@/lib/middleware/api-utils";
-import type { OrderMode, PrintFormat, Prisma, Shop } from "@/generated/prisma/client";
+import type { OrderMode, PrintFormat, PrintOrientation, Prisma, Shop } from "@/generated/prisma/client";
 
 async function generateUniqueSlug(businessName: string) {
   const base = slugify(businessName) || "shop";
@@ -128,6 +128,18 @@ export type ShopSettingsInput = Partial<{
   billNumberNext: number;
   printFormat: PrintFormat;
   autoPrintCompletedBill: boolean;
+  printOrientation: PrintOrientation;
+  printMarginMm: number | null;
+  printCustomWidthMm: number | null;
+  printCustomHeightMm: number | null;
+  printFontScale: number;
+  printShowLogo: boolean;
+  printShowBusinessDetails: boolean;
+  printShowGstDetails: boolean;
+  printShowCustomerDetails: boolean;
+  printTermsAndConditions: string | null;
+  printSignatureText: string | null;
+  printSignatureImageUrl: string | null;
 }>;
 
 export async function updateShopSettings(shopId: string, data: ShopSettingsInput) {

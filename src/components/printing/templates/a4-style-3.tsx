@@ -10,9 +10,10 @@ import type { BillOrderData, BillShopData } from "@/lib/hooks/use-bill-actions";
 export function A4Style3Invoice({ order, shop }: { order: BillOrderData; shop: BillShopData }) {
   const { date } = formatOrderDateParts(order.createdAt);
   const { finalTotal, discountAmt, isPaid, paidAmount, balance } = deriveBillFigures(order);
+  const marginMm = shop.printMarginMm ?? 10;
 
   return (
-    <div className="mx-auto bg-white text-black" style={{ width: "210mm", minHeight: "297mm", padding: "10mm" }}>
+    <div className="mx-auto bg-white text-black" style={{ width: "210mm", minHeight: "297mm", padding: `${marginMm}mm` }}>
       <div className="text-center border-b-2 border-black pb-3">
         <p className="text-xl font-bold tracking-wide">TAX INVOICE</p>
       </div>
@@ -21,16 +22,18 @@ export function A4Style3Invoice({ order, shop }: { order: BillOrderData; shop: B
         <div className="rounded border border-gray-300 p-3">
           <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">Seller</p>
           <p className="font-semibold">{shop.businessName}</p>
-          {shop.address && <p className="text-xs text-gray-600">{shop.address}</p>}
-          {shop.phone && <p className="text-xs text-gray-600">Ph: {shop.phone}</p>}
-          {shop.gstNumber && <p className="text-xs text-gray-600">GSTIN: {shop.gstNumber}</p>}
+          {shop.printShowBusinessDetails && shop.address && <p className="text-xs text-gray-600">{shop.address}</p>}
+          {shop.printShowBusinessDetails && shop.phone && <p className="text-xs text-gray-600">Ph: {shop.phone}</p>}
+          {shop.printShowGstDetails && shop.gstNumber && <p className="text-xs text-gray-600">GSTIN: {shop.gstNumber}</p>}
         </div>
-        <div className="rounded border border-gray-300 p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">Buyer</p>
-          <p className="font-semibold">{order.customerName || "Walk-in Customer"}</p>
-          {order.customerPhone && <p className="text-xs text-gray-600">Ph: {order.customerPhone}</p>}
-          {order.deliveryAddress && <p className="text-xs text-gray-600">{order.deliveryAddress}</p>}
-        </div>
+        {shop.printShowCustomerDetails && (
+          <div className="rounded border border-gray-300 p-3">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">Buyer</p>
+            <p className="font-semibold">{order.customerName || "Walk-in Customer"}</p>
+            {order.customerPhone && <p className="text-xs text-gray-600">Ph: {order.customerPhone}</p>}
+            {order.deliveryAddress && <p className="text-xs text-gray-600">{order.deliveryAddress}</p>}
+          </div>
+        )}
       </div>
 
       <div className="mt-3 flex justify-between text-xs text-gray-600">
@@ -118,12 +121,18 @@ export function A4Style3Invoice({ order, shop }: { order: BillOrderData; shop: B
 
       <div className="mt-8 border-t border-gray-300 pt-3 text-[10px] text-gray-500" style={{ pageBreakInside: "avoid" }}>
         <p className="font-semibold text-gray-700">Terms &amp; Conditions</p>
-        <p>Goods once sold are not returnable. All disputes subject to local jurisdiction.</p>
+        <p style={{ whiteSpace: "pre-line" }}>
+          {shop.printTermsAndConditions || "Goods once sold are not returnable. All disputes subject to local jurisdiction."}
+        </p>
       </div>
 
       <div className="mt-10 flex justify-end" style={{ pageBreakInside: "avoid" }}>
         <div className="w-56 text-center">
-          <div className="border-t border-gray-400 pt-1 text-xs text-gray-600">Authorized Signature</div>
+          {shop.printSignatureImageUrl && (
+            // eslint-disable-next-line @next/next/no-img-element -- arbitrary owner-uploaded signature image, not an optimizable site asset
+            <img src={shop.printSignatureImageUrl} alt="" className="mx-auto mb-1 h-10 object-contain" />
+          )}
+          <div className="border-t border-gray-400 pt-1 text-xs text-gray-600">{shop.printSignatureText || "Authorized Signature"}</div>
         </div>
       </div>
     </div>

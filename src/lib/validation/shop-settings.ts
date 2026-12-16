@@ -5,9 +5,26 @@ import { PRINT_FORMATS, type PrintFormat } from "@/lib/types/print";
 
 const PRINT_FORMAT_VALUES = PRINT_FORMATS.map((f) => f.value) as [PrintFormat, ...PrintFormat[]];
 
-export const printSettingsSchema = z.object({
-  printFormat: z.enum(PRINT_FORMAT_VALUES),
-});
+export const printSettingsSchema = z
+  .object({
+    printFormat: z.enum(PRINT_FORMAT_VALUES),
+    printOrientation: z.enum(["PORTRAIT", "LANDSCAPE"]).optional(),
+    printMarginMm: z.number().min(0).max(50).nullable().optional(),
+    printCustomWidthMm: z.number().min(20).max(1200).nullable().optional(),
+    printCustomHeightMm: z.number().min(20).max(1200).nullable().optional(),
+    printFontScale: z.number().int().min(70).max(150).optional(),
+    printShowLogo: z.boolean().optional(),
+    printShowBusinessDetails: z.boolean().optional(),
+    printShowGstDetails: z.boolean().optional(),
+    printShowCustomerDetails: z.boolean().optional(),
+    printTermsAndConditions: z.string().trim().max(2000).nullable().optional(),
+    printSignatureText: z.string().trim().max(100).nullable().optional(),
+    printSignatureImageUrl: z.string().trim().max(2000).nullable().optional(),
+  })
+  .refine((data) => data.printFormat !== "CUSTOM" || (data.printCustomWidthMm != null && data.printCustomHeightMm != null), {
+    message: "Custom paper size requires both width and height",
+    path: ["printCustomWidthMm"],
+  });
 export type PrintSettingsInput = z.infer<typeof printSettingsSchema>;
 
 export const businessInfoSchema = z.object({

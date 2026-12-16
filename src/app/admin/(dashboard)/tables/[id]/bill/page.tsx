@@ -6,6 +6,7 @@ import { mergeSessionItems, computeSessionBill } from "@/lib/services/orders/tab
 import { SessionBill } from "@/components/admin/session-bill";
 import type { BillOrderData } from "@/lib/hooks/use-bill-actions";
 import type { OrderStatus } from "@/lib/status/order-status";
+import type { PrintOrientation } from "@/lib/types/print";
 
 // A table session isn't an Order — it has no bill/payment-status fields of
 // its own (see TableSession in schema.prisma) — so this maps its
@@ -119,6 +120,18 @@ export default async function TableSessionBillPage({
         enableTableNumber: (shopAny.enableTableNumber as boolean) ?? true,
         enableOrderBarcodeLabels: (shopAny.enableOrderBarcodeLabels as boolean) ?? false,
         printFormat: shop.printFormat,
+        printOrientation: (shopAny.printOrientation as PrintOrientation) ?? "PORTRAIT",
+        printMarginMm: (shopAny.printMarginMm as number | null) ?? null,
+        printCustomWidthMm: (shopAny.printCustomWidthMm as number | null) ?? null,
+        printCustomHeightMm: (shopAny.printCustomHeightMm as number | null) ?? null,
+        printFontScale: (shopAny.printFontScale as number) ?? 100,
+        printShowLogo: (shopAny.printShowLogo as boolean) ?? true,
+        printShowBusinessDetails: (shopAny.printShowBusinessDetails as boolean) ?? true,
+        printShowGstDetails: (shopAny.printShowGstDetails as boolean) ?? true,
+        printShowCustomerDetails: (shopAny.printShowCustomerDetails as boolean) ?? true,
+        printTermsAndConditions: (shopAny.printTermsAndConditions as string | null) ?? null,
+        printSignatureText: (shopAny.printSignatureText as string | null) ?? null,
+        printSignatureImageUrl: (shopAny.printSignatureImageUrl as string | null) ?? null,
       }}
     />
   );

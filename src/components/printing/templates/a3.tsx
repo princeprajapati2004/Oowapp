@@ -12,20 +12,24 @@ import type { BillOrderData, BillShopData } from "@/lib/hooks/use-bill-actions";
 export function A3Invoice({ order, shop }: { order: BillOrderData; shop: BillShopData }) {
   const { date } = formatOrderDateParts(order.createdAt);
   const { finalTotal, discountAmt, isPaid, paidAmount, balance } = deriveBillFigures(order);
+  const marginMm = shop.printMarginMm ?? 12;
+  const showCustomer = shop.printShowCustomerDetails && (order.customerName || order.customerPhone || order.deliveryAddress);
+  const contactParts = [
+    shop.printShowBusinessDetails && shop.phone,
+    shop.printShowGstDetails && shop.gstNumber && `GSTIN: ${shop.gstNumber}`,
+  ].filter(Boolean) as string[];
 
   return (
-    <div className="mx-auto bg-white text-black" style={{ width: "297mm", minHeight: "420mm", padding: "12mm", fontSize: "13px" }}>
+    <div className="mx-auto bg-white text-black" style={{ width: "297mm", minHeight: "420mm", padding: `${marginMm}mm`, fontSize: "13px" }}>
       <div className="flex items-start justify-between gap-8 border-b-4 border-black pb-6">
         <div className="flex items-start gap-4">
-          {shop.logoUrl && (
+          {shop.printShowLogo && shop.logoUrl && (
             <Image src={shop.logoUrl} alt="" width={80} height={80} unoptimized className="rounded object-cover" />
           )}
           <div>
             <p className="text-3xl font-bold">{shop.businessName}</p>
-            {shop.address && <p className="text-sm text-gray-600 mt-1">{shop.address}</p>}
-            <p className="text-sm text-gray-600">
-              {[shop.phone, shop.gstNumber && `GSTIN: ${shop.gstNumber}`].filter(Boolean).join("  ·  ")}
-            </p>
+            {shop.printShowBusinessDetails && shop.address && <p className="text-sm text-gray-600 mt-1">{shop.address}</p>}
+            {contactParts.length > 0 && <p className="text-sm text-gray-600">{contactParts.join("  ·  ")}</p>}
           </div>
         </div>
         <div className="text-right">
@@ -38,7 +42,7 @@ export function A3Invoice({ order, shop }: { order: BillOrderData; shop: BillSho
         </div>
       </div>
 
-      {(order.customerName || order.customerPhone || order.deliveryAddress) && (
+      {showCustomer && (
         <div className="mt-6 rounded border border-gray-300 p-4" style={{ maxWidth: 420 }}>
           <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Billed To</p>
           {order.customerName && <p className="text-lg font-medium">{order.customerName}</p>}
@@ -109,9 +113,20 @@ export function A3Invoice({ order, shop }: { order: BillOrderData; shop: BillSho
         </div>
       </div>
 
+      {shop.printTermsAndConditions && (
+        <div className="mt-8 border-t border-gray-300 pt-4 text-xs text-gray-500" style={{ pageBreakInside: "avoid" }}>
+          <p className="font-semibold text-gray-700">Terms &amp; Conditions</p>
+          <p style={{ whiteSpace: "pre-line" }}>{shop.printTermsAndConditions}</p>
+        </div>
+      )}
+
       <div className="mt-24 flex justify-end" style={{ pageBreakInside: "avoid" }}>
         <div className="w-72 text-center">
-          <div className="border-t border-gray-400 pt-2 text-sm text-gray-600">Authorized Signature</div>
+          {shop.printSignatureImageUrl && (
+            // eslint-disable-next-line @next/next/no-img-element -- arbitrary owner-uploaded signature image, not an optimizable site asset
+            <img src={shop.printSignatureImageUrl} alt="" className="mx-auto mb-1 h-12 object-contain" />
+          )}
+          <div className="border-t border-gray-400 pt-2 text-sm text-gray-600">{shop.printSignatureText || "Authorized Signature"}</div>
         </div>
       </div>
     </div>

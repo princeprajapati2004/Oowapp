@@ -18,12 +18,15 @@ export function A4Style2Invoice({ order, shop }: { order: BillOrderData; shop: B
   const { finalTotal, discountAmt, orderType, isPaid, paidAmount, balance } = deriveBillFigures(order);
   const statusKey = isPaid ? "PAID" : paidAmount > 0 ? "PARTIAL" : "UNPAID";
   const badge = STATUS_BADGE[statusKey];
+  const marginMm = shop.printMarginMm ?? 10;
+  const showGst = shop.printShowGstDetails && shop.gstNumber;
+  const showCustomer = shop.printShowCustomerDetails;
 
   return (
-    <div className="mx-auto bg-white text-black" style={{ width: "210mm", minHeight: "297mm", padding: "10mm" }}>
+    <div className="mx-auto bg-white text-black" style={{ width: "210mm", minHeight: "297mm", padding: `${marginMm}mm` }}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          {shop.logoUrl && (
+          {shop.printShowLogo && shop.logoUrl && (
             <Image src={shop.logoUrl} alt="" width={44} height={44} unoptimized className="rounded-full object-cover" />
           )}
           <p className="text-lg font-bold">{shop.businessName}</p>
@@ -34,8 +37,8 @@ export function A4Style2Invoice({ order, shop }: { order: BillOrderData; shop: B
       </div>
 
       <div className="mt-6 text-center">
-        <p className="text-3xl font-extrabold tracking-tight">{shop.gstNumber ? "TAX INVOICE" : "INVOICE"}</p>
-        {shop.gstNumber && <p className="text-xs text-gray-500 mt-1">GSTIN {shop.gstNumber}</p>}
+        <p className="text-3xl font-extrabold tracking-tight">{showGst ? "TAX INVOICE" : "INVOICE"}</p>
+        {showGst && <p className="text-xs text-gray-500 mt-1">GSTIN {shop.gstNumber}</p>}
       </div>
 
       <div className="mt-6 grid grid-cols-3 gap-4 rounded-xl p-4 text-sm" style={{ backgroundColor: "#f8fafc" }}>
@@ -51,7 +54,7 @@ export function A4Style2Invoice({ order, shop }: { order: BillOrderData; shop: B
           <p className="text-[10px] uppercase tracking-wide text-gray-500">Order Type</p>
           <p className="font-semibold">{orderType}</p>
         </div>
-        {order.customerName && (
+        {showCustomer && order.customerName && (
           <div>
             <p className="text-[10px] uppercase tracking-wide text-gray-500">Customer</p>
             <p className="font-semibold">{order.customerName}</p>
@@ -63,7 +66,7 @@ export function A4Style2Invoice({ order, shop }: { order: BillOrderData; shop: B
             <p className="font-semibold">{order.tableNumber}</p>
           </div>
         )}
-        {order.customerPhone && (
+        {showCustomer && order.customerPhone && (
           <div>
             <p className="text-[10px] uppercase tracking-wide text-gray-500">Phone</p>
             <p className="font-semibold">{order.customerPhone}</p>
@@ -120,6 +123,23 @@ export function A4Style2Invoice({ order, shop }: { order: BillOrderData; shop: B
               <span>{formatCurrency(balance, shop.currency)}</span>
             </div>
           )}
+        </div>
+      </div>
+
+      {shop.printTermsAndConditions && (
+        <div className="mt-6 border-t border-gray-200 pt-3 text-[10px] text-gray-500" style={{ pageBreakInside: "avoid" }}>
+          <p className="font-semibold text-gray-700">Terms &amp; Conditions</p>
+          <p style={{ whiteSpace: "pre-line" }}>{shop.printTermsAndConditions}</p>
+        </div>
+      )}
+
+      <div className="mt-16 flex justify-end" style={{ pageBreakInside: "avoid" }}>
+        <div className="w-56 text-center">
+          {shop.printSignatureImageUrl && (
+            // eslint-disable-next-line @next/next/no-img-element -- arbitrary owner-uploaded signature image, not an optimizable site asset
+            <img src={shop.printSignatureImageUrl} alt="" className="mx-auto mb-1 h-10 object-contain" />
+          )}
+          <div className="border-t border-gray-300 pt-1 text-xs text-gray-500">{shop.printSignatureText || "Authorized Signature"}</div>
         </div>
       </div>
     </div>

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/middleware/session";
 import { getShopById } from "@/lib/services/business/shop";
-import { PRINT_FORMATS, type PrintFormat } from "@/lib/types/print";
+import { PRINT_FORMATS, type PrintFormat, type PrintOrientation } from "@/lib/types/print";
 import { sampleBillOrder } from "@/lib/utils/sample-bill-data";
 import { PrintPreviewClient } from "@/components/printing/print-preview-client";
 
@@ -50,6 +50,18 @@ export default async function PrintPreviewPage({
         enableTableNumber: (shopAny.enableTableNumber as boolean) ?? true,
         enableOrderBarcodeLabels: (shopAny.enableOrderBarcodeLabels as boolean) ?? false,
         printFormat: format,
+        printOrientation: (shopAny.printOrientation as PrintOrientation) ?? "PORTRAIT",
+        printMarginMm: (shopAny.printMarginMm as number | null) ?? null,
+        printCustomWidthMm: (shopAny.printCustomWidthMm as number | null) ?? null,
+        printCustomHeightMm: (shopAny.printCustomHeightMm as number | null) ?? null,
+        printFontScale: (shopAny.printFontScale as number) ?? 100,
+        printShowLogo: (shopAny.printShowLogo as boolean) ?? true,
+        printShowBusinessDetails: (shopAny.printShowBusinessDetails as boolean) ?? true,
+        printShowGstDetails: (shopAny.printShowGstDetails as boolean) ?? true,
+        printShowCustomerDetails: (shopAny.printShowCustomerDetails as boolean) ?? true,
+        printTermsAndConditions: (shopAny.printTermsAndConditions as string | null) ?? null,
+        printSignatureText: (shopAny.printSignatureText as string | null) ?? null,
+        printSignatureImageUrl: (shopAny.printSignatureImageUrl as string | null) ?? null,
       }}
     />
   );

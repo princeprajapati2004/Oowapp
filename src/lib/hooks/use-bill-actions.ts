@@ -11,7 +11,25 @@ import { toast } from "sonner";
 import { STATUS_LABELS, type OrderStatus } from "@/lib/status/order-status";
 import { formatCurrency } from "@/lib/utils/currency";
 import { deriveBillFigures, isOrderPaid } from "@/lib/utils/bill-figures";
-import type { PrintFormat } from "@/lib/types/print";
+import { formatSupportsOrientation, resolvePaperGeometry, type PrintFormat, type PrintOrientation } from "@/lib/types/print";
+
+const MM_TO_PT = 2.834645669;
+
+// PDF export has always rendered as a Style-1-shaped invoice regardless of
+// the shop's selected template (there is no dedicated PDF renderer per
+// style) — this stays true. What this fixes is page SIZE: formats that are
+// genuinely size variants of that same Style-1 structure (the resizable
+// family + A3) now export at their real paper size/orientation instead of
+// always A4; thermal and Style 2-4 — which need a fundamentally different
+// layout to match their on-screen design — keep exporting as the A4 PDF
+// they always have, since that's a from-scratch renderer per style, not a
+// paper-size fix.
+function pdfPageGeometryMm(shop: Pick<BillShopData, "printFormat" | "printOrientation" | "printMarginMm" | "printCustomWidthMm" | "printCustomHeightMm">) {
+  const usesSelectedSize = formatSupportsOrientation(shop.printFormat) || shop.printFormat === "A3";
+  if (!usesSelectedSize) return { widthMm: 210, heightMm: 297, marginMm: 10 };
+  const g = resolvePaperGeometry(shop.printFormat, shop);
+  return { widthMm: g.widthMm, heightMm: g.heightMm ?? 297, marginMm: g.marginMm };
+}
 import type { AdminOrderEventOrder } from "@/lib/server/order-events";
 
 export { isOrderPaid };
@@ -74,6 +92,18 @@ export type BillShopData = {
   enableTableNumber: boolean;
   enableOrderBarcodeLabels: boolean;
   printFormat: PrintFormat;
+  printOrientation: PrintOrientation;
+  printMarginMm: number | null;
+  printCustomWidthMm: number | null;
+  printCustomHeightMm: number | null;
+  printFontScale: number;
+  printShowLogo: boolean;
+  printShowBusinessDetails: boolean;
+  printShowGstDetails: boolean;
+  printShowCustomerDetails: boolean;
+  printTermsAndConditions: string | null;
+  printSignatureText: string | null;
+  printSignatureImageUrl: string | null;
 };
 
 // Shared AdminOrderEventOrder -> BillOrderData mapping — every screen that
@@ -142,13 +172,16 @@ export function useBillActions(order: BillOrderData, shop: BillShopData) {
     setDownloadingPdf(true);
     try {
       const { jsPDF } = await import("jspdf");
-      const doc = new jsPDF({ unit: "pt", format: "a4" });
+      const geom = pdfPageGeometryMm(shop);
+      const doc = new jsPDF({ unit: "pt", format: [geom.widthMm * MM_TO_PT, geom.heightMm * MM_TO_PT] });
       const pageW = doc.internal.pageSize.getWidth();
-      const margin = 48;
+      const margin = geom.marginMm * MM_TO_PT;
       const contentW = pageW - margin * 2;
+      const fontScale = shop.printFontScale / 100;
+      const fs = (size: number) => size * fontScale;
       let y = margin;
 
-      if (shop.logoUrl) {
+      if (shop.printShowLogo && shop.logoUrl) {
         try {
           const resp = await fetch(shop.logoUrl);
           const blob = await resp.blob();
@@ -165,36 +198,38 @@ export function useBillActions(order: BillOrderData, shop: BillShopData) {
         }
       }
 
-      doc.setFontSize(20);
+      doc.setFontSize(fs(20));
       doc.setFont("helvetica", "bold");
       doc.setTextColor(20, 20, 20);
       doc.text(shop.businessName, pageW / 2, y, { align: "center" });
       y += 22;
 
-      doc.setFontSize(8.5);
+      doc.setFontSize(fs(8.5));
       doc.setFont("helvetica", "normal");
       doc.setTextColor(100, 100, 100);
-      if (shop.address) {
+      if (shop.printShowBusinessDetails && shop.address) {
         const addrLines = doc.splitTextToSize(shop.address, contentW * 0.7);
         doc.text(addrLines, pageW / 2, y, { align: "center" });
         y += addrLines.length * 12;
       }
-      const contactParts: string[] = [];
-      if (shop.phone) contactParts.push(`Tel: ${shop.phone}`);
-      if (shop.whatsappNumber && shop.whatsappNumber !== shop.phone) {
-        contactParts.push(`WhatsApp: ${shop.whatsappNumber}`);
+      if (shop.printShowBusinessDetails) {
+        const contactParts: string[] = [];
+        if (shop.phone) contactParts.push(`Tel: ${shop.phone}`);
+        if (shop.whatsappNumber && shop.whatsappNumber !== shop.phone) {
+          contactParts.push(`WhatsApp: ${shop.whatsappNumber}`);
+        }
+        if (contactParts.length) {
+          doc.text(contactParts.join("  |  "), pageW / 2, y, { align: "center" });
+          y += 12;
+        }
       }
-      if (contactParts.length) {
-        doc.text(contactParts.join("  |  "), pageW / 2, y, { align: "center" });
-        y += 12;
-      }
-      if (shop.gstNumber) {
+      if (shop.printShowGstDetails && shop.gstNumber) {
         doc.text(`GSTIN: ${shop.gstNumber}`, pageW / 2, y, { align: "center" });
         y += 12;
       }
       y += 6;
 
-      doc.setFontSize(13);
+      doc.setFontSize(fs(13));
       doc.setFont("helvetica", "bold");
       doc.setTextColor(20, 20, 20);
       doc.text("INVOICE", pageW / 2, y, { align: "center" });
@@ -204,7 +239,7 @@ export function useBillActions(order: BillOrderData, shop: BillShopData) {
       doc.line(margin, y, pageW - margin, y);
       y += 14;
 
-      doc.setFontSize(8.5);
+      doc.setFontSize(fs(8.5));
       doc.setFont("helvetica", "normal");
       doc.setTextColor(80, 80, 80);
 
@@ -215,10 +250,11 @@ export function useBillActions(order: BillOrderData, shop: BillShopData) {
       const leftX = margin;
       const rightX = pageW / 2 + 10;
 
+      const showCustomer = shop.printShowCustomerDetails && (order.customerName || order.customerPhone);
       doc.setFont("helvetica", "bold");
       doc.setTextColor(20, 20, 20);
       doc.text("Invoice Details", leftX, y);
-      if (order.customerName || order.customerPhone) {
+      if (showCustomer) {
         doc.text("Customer", rightX, y);
       }
       y += 13;
@@ -226,11 +262,11 @@ export function useBillActions(order: BillOrderData, shop: BillShopData) {
       doc.setTextColor(80, 80, 80);
 
       doc.text(`Bill No: ${order.billNumber}${order.tokenNumber ? ` · Token #${order.tokenNumber}` : ""}`, leftX, y);
-      if (order.customerName) doc.text(order.customerName, rightX, y);
+      if (showCustomer && order.customerName) doc.text(order.customerName, rightX, y);
       y += 12;
 
       doc.text(`Date: ${dateStr}`, leftX, y);
-      if (order.customerPhone) doc.text(`Ph: ${order.customerPhone}`, rightX, y);
+      if (showCustomer && order.customerPhone) doc.text(`Ph: ${order.customerPhone}`, rightX, y);
       y += 12;
 
       doc.text(`Time: ${timeStr}`, leftX, y);
@@ -265,7 +301,7 @@ export function useBillActions(order: BillOrderData, shop: BillShopData) {
       y += 12;
 
       doc.setFont("helvetica", "bold");
-      doc.setFontSize(8.5);
+      doc.setFontSize(fs(8.5));
       doc.setTextColor(20, 20, 20);
       const col = {
         item: margin,
@@ -306,7 +342,7 @@ export function useBillActions(order: BillOrderData, shop: BillShopData) {
 
       function totalRow(label: string, value: string, bold = false, color?: [number, number, number]) {
         doc.setFont("helvetica", bold ? "bold" : "normal");
-        doc.setFontSize(bold ? 10 : 8.5);
+        doc.setFontSize(fs(bold ? 10 : 8.5));
         if (color) doc.setTextColor(...color);
         else doc.setTextColor(80, 80, 80);
         doc.text(label, totalLabelX, y);
@@ -349,12 +385,12 @@ export function useBillActions(order: BillOrderData, shop: BillShopData) {
       const hasPayment = shop.upiId || shop.bankAccountNumber || shop.acceptCash || shop.paymentQrImageUrl;
       if (hasPayment) {
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(9);
+        doc.setFontSize(fs(9));
         doc.setTextColor(20, 20, 20);
         doc.text("Payment Information", margin, y);
         y += 13;
         doc.setFont("helvetica", "normal");
-        doc.setFontSize(8.5);
+        doc.setFontSize(fs(8.5));
         doc.setTextColor(80, 80, 80);
 
         if (shop.upiId) {
@@ -400,13 +436,56 @@ export function useBillActions(order: BillOrderData, shop: BillShopData) {
         y += 14;
       }
 
-      doc.setFontSize(10);
+      if (shop.printTermsAndConditions) {
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(fs(8));
+        doc.setTextColor(60, 60, 60);
+        doc.text("Terms & Conditions", margin, y);
+        y += 11;
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(100, 100, 100);
+        const termsLines = doc.splitTextToSize(shop.printTermsAndConditions, contentW);
+        doc.text(termsLines, margin, y);
+        y += termsLines.length * 10 + 8;
+      }
+
+      if (shop.printSignatureText || shop.printSignatureImageUrl) {
+        const sigWidth = 160;
+        const sigX = pageW - margin - sigWidth;
+        if (shop.printSignatureImageUrl) {
+          try {
+            const resp = await fetch(shop.printSignatureImageUrl);
+            const blob = await resp.blob();
+            const dataUrl = await new Promise<string>((resolve) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(reader.result as string);
+              reader.readAsDataURL(blob);
+            });
+            doc.addImage(dataUrl, "PNG", sigX + sigWidth / 2 - 30, y, 60, 30);
+            y += 34;
+          } catch {
+            // skip
+          }
+        } else {
+          y += 20;
+        }
+        doc.setDrawColor(150, 150, 150);
+        doc.line(sigX, y, sigX + sigWidth, y);
+        y += 10;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(fs(8));
+        doc.setTextColor(100, 100, 100);
+        doc.text(shop.printSignatureText || "Authorized Signature", sigX + sigWidth / 2, y, { align: "center" });
+        y += 14;
+      }
+
+      doc.setFontSize(fs(10));
       doc.setFont("helvetica", "bold");
       doc.setTextColor(60, 60, 60);
       doc.text("Thank you for your business!", pageW / 2, y, { align: "center" });
       y += 14;
       doc.setFont("helvetica", "normal");
-      doc.setFontSize(8);
+      doc.setFontSize(fs(8));
       doc.setTextColor(120, 120, 120);
       doc.text(shop.businessName, pageW / 2, y, { align: "center" });
       if (shop.phone) {

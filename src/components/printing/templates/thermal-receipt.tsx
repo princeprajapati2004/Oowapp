@@ -34,12 +34,13 @@ export function ThermalReceipt({
   const { date, dayTime } = formatOrderDateParts(order.createdAt);
   const { finalTotal, discountAmt, orderType, isPaid, paidAmount, balance } = deriveBillFigures(order);
   const fontSize = wide ? 11.5 : 10;
+  const marginMm = shop.printMarginMm ?? (wide ? 3 : 2);
 
   return (
     <div
       style={{
         width: wide ? "80mm" : "58mm",
-        padding: wide ? "3mm" : "2mm",
+        padding: `${marginMm}mm`,
         fontFamily: "'Courier New', ui-monospace, monospace",
         fontSize,
         lineHeight: 1.35,
@@ -50,15 +51,15 @@ export function ThermalReceipt({
     >
       {/* Header */}
       <div style={{ textAlign: "center" }}>
-        {wide && shop.logoUrl && (
+        {wide && shop.printShowLogo && shop.logoUrl && (
           <div style={{ display: "flex", justifyContent: "center", marginBottom: 4 }}>
             <Image src={shop.logoUrl} alt="" width={40} height={40} unoptimized style={{ borderRadius: 4, objectFit: "cover" }} />
           </div>
         )}
         <div style={{ fontWeight: 700, fontSize: fontSize + 2 }}>{shop.businessName}</div>
-        {shop.address && <div>{shop.address}</div>}
-        {shop.phone && <div>Ph: {shop.phone}</div>}
-        {shop.gstNumber && <div>GSTIN: {shop.gstNumber}</div>}
+        {shop.printShowBusinessDetails && shop.address && <div>{shop.address}</div>}
+        {shop.printShowBusinessDetails && shop.phone && <div>Ph: {shop.phone}</div>}
+        {shop.printShowGstDetails && shop.gstNumber && <div>GSTIN: {shop.gstNumber}</div>}
       </div>
 
       <Divider />
@@ -66,7 +67,7 @@ export function ThermalReceipt({
       <Row label="Bill No" value={order.billNumber} />
       <Row label="Date" value={date} />
       <Row label="Time" value={dayTime.split(" • ")[1] ?? ""} />
-      {order.customerName && <Row label="Customer" value={order.customerName} />}
+      {shop.printShowCustomerDetails && order.customerName && <Row label="Customer" value={order.customerName} />}
       {wide && order.tableNumber && shop.enableTableNumber && <Row label="Table" value={order.tableNumber} />}
       <Row label="Order Type" value={orderType} />
 
@@ -125,6 +126,15 @@ export function ThermalReceipt({
       <Row label="Payment Status" value={isPaid ? PAYMENT_LABELS.PAID : (PAYMENT_LABELS[(order.paymentStatus as keyof typeof PAYMENT_LABELS) ?? "PENDING"] ?? "Unpaid")} />
       {wide && order.transactionReference && <Row label="Txn Ref" value={order.transactionReference} />}
       {wide && <Row label="Order Status" value={STATUS_LABELS[order.status]} />}
+
+      {(shop.printTermsAndConditions || shop.printSignatureText) && <Divider />}
+
+      {shop.printTermsAndConditions && (
+        <div style={{ fontSize: fontSize - 1, whiteSpace: "pre-line" }}>{shop.printTermsAndConditions}</div>
+      )}
+      {shop.printSignatureText && (
+        <div style={{ textAlign: "center", marginTop: 4 }}>{shop.printSignatureText}</div>
+      )}
 
       <Divider />
 

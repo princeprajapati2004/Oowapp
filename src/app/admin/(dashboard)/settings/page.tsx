@@ -25,6 +25,7 @@ import { NotificationSettingsForm } from "@/components/admin/settings/notificati
 import { SubscriptionBillingSection } from "@/components/admin/settings/subscription-billing-section";
 import { SettingsAccordion } from "@/components/admin/settings/settings-accordion";
 import type { BusinessInfoInput } from "@/lib/validation/shop-settings";
+import type { PrintOrientation } from "@/lib/types/print";
 
 // Same 7-day window as the (now-removed) dashboard subscription card —
 // EXPIRY_WARNING_DAYS in subscription.ts isn't exported, so it's mirrored
@@ -211,7 +212,26 @@ export default async function SettingsPage() {
       id: "print",
       title: "Print settings",
       description: "Default bill/receipt layout for every print action.",
-      content: <PrintSettingsForm bare defaultFormat={shop.printFormat} />,
+      content: (
+        <PrintSettingsForm
+          bare
+          defaultValues={{
+            printFormat: shop.printFormat,
+            printOrientation: (shopAny.printOrientation as PrintOrientation) ?? "PORTRAIT",
+            printMarginMm: (shopAny.printMarginMm as number | null) ?? null,
+            printCustomWidthMm: (shopAny.printCustomWidthMm as number | null) ?? null,
+            printCustomHeightMm: (shopAny.printCustomHeightMm as number | null) ?? null,
+            printFontScale: (shopAny.printFontScale as number) ?? 100,
+            printShowLogo: (shopAny.printShowLogo as boolean) ?? true,
+            printShowBusinessDetails: (shopAny.printShowBusinessDetails as boolean) ?? true,
+            printShowGstDetails: (shopAny.printShowGstDetails as boolean) ?? true,
+            printShowCustomerDetails: (shopAny.printShowCustomerDetails as boolean) ?? true,
+            printTermsAndConditions: (shopAny.printTermsAndConditions as string | null) ?? null,
+            printSignatureText: (shopAny.printSignatureText as string | null) ?? null,
+            printSignatureImageUrl: (shopAny.printSignatureImageUrl as string | null) ?? null,
+          }}
+        />
+      ),
     },
     {
       id: "restaurant",
